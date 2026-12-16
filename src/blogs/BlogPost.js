@@ -98,6 +98,26 @@ function BlogPost() {
           </Link>
         ))}
 
+        <Link to="/ctet-mastery">
+          → Try Free CTET Mastery Practice Hub
+        </Link>
+
+        <Link to="/courses/ctet">
+          → Explore CTET Preparation Program
+        </Link>
+
+        <Link to="/math-worksheet-generator">
+          → Free Mathematics Worksheet Generator (Grades 3–12)
+        </Link>
+
+        <Link to="/lesson-plan-generator">
+          → Free Lesson Plan Generator for Teachers
+        </Link>
+
+        <Link to="/sainik-school-mastery">
+          → Free Sainik School Entrance Mastery (Class VI & IX OMR Practice)
+        </Link>
+
         <Link to="/courses">
           → Explore AI for Educators Certification Program
         </Link>

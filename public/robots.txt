@@ -1,3 +1,14 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /dashboard
+Disallow: /module/
+Disallow: /quiz/
+Disallow: /certificate
+Disallow: /certificate-payment
+Disallow: /payment
+Disallow: /payment-success
+Disallow: /admin-upload
+Disallow: /test-login
+
+Sitemap: https://scaffolderseducation.in/sitemap.xml

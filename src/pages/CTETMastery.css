@@ -1,0 +1,401 @@
+/* Scoped styles for CTET Mastery Hub (does not alter global site styles) */
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@500;700&family=Noto+Sans:wght@400;500;600&display=swap');
+
+.ctet-mastery-root {
+  --cm-bg: #f7faf6;
+  --cm-sf: #ffffff;
+  --cm-tx: #17251b;
+  --cm-mu: #566a5b;
+  --cm-g: #1f6b3a;
+  --cm-gl: #e3f1e6;
+  --cm-bd: #cfdcd1;
+  --cm-ok: #17703a;
+  --cm-okb: #dff3e5;
+  --cm-no: #a3321f;
+  --cm-nob: #fbe6e1;
+
+  background: var(--cm-bg);
+  color: var(--cm-tx);
+  font: 16px/1.6 "Noto Sans", system-ui, sans-serif;
+  min-height: 85vh;
+  padding-top: 12px;
+}
+
+.ctet-mastery-root *,
+.ctet-mastery-root *::before,
+.ctet-mastery-root *::after {
+  box-sizing: border-box;
+}
+
+.ctet-mastery-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 18px 48px;
+}
+
+.ctet-mastery-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.ctet-mastery-header-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ctet-mastery-root button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  font-weight: inherit;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ctet-mastery-root button:focus-visible,
+.ctet-mastery-root input:focus-visible,
+.ctet-mastery-root a:focus-visible {
+  outline: 3px solid var(--cm-g);
+  outline-offset: 2px;
+}
+
+.ctet-mastery-root h1,
+.ctet-mastery-root h2,
+.ctet-mastery-root h3 {
+  font-family: "Source Serif 4", Georgia, serif;
+  line-height: 1.25;
+  margin: 0 0 0.5em;
+  color: var(--cm-tx);
+}
+
+.ctet-mastery-root .cm-brand {
+  font-family: "Source Serif 4", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--cm-g);
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.ctet-mastery-root .cm-brand:hover {
+  background: none;
+  opacity: 0.88;
+}
+
+.ctet-mastery-root .cm-course-back {
+  font-size: 0.88rem;
+  color: var(--cm-g);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--cm-gl);
+}
+
+.ctet-mastery-root .cm-course-back:hover {
+  text-decoration: underline;
+}
+
+.ctet-mastery-root .cm-header-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ctet-mastery-root .cm-free-badge {
+  background: #ffd700;
+  color: #17251b;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.ctet-mastery-root .cm-streak {
+  background: var(--cm-gl);
+  color: var(--cm-tx);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.ctet-mastery-root .cm-hero {
+  background: var(--cm-g);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 30px 24px;
+  margin-bottom: 22px;
+}
+
+.ctet-mastery-root .cm-hero h1 {
+  font-size: 2rem;
+  color: #ffffff;
+}
+
+.ctet-mastery-root .cm-hero p {
+  margin: 0 0 16px;
+  max-width: 52ch;
+  opacity: 0.95;
+  color: #ffffff;
+}
+
+.ctet-mastery-root .cm-search-label {
+  color: #ffffff;
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+.ctet-mastery-root .cm-search {
+  width: 100%;
+  max-width: 520px;
+  padding: 12px 14px;
+  margin-top: 0;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  font: inherit;
+  background: #ffffff;
+  color: #17251b;
+}
+
+.ctet-mastery-root .cm-search-results {
+  margin-top: 8px;
+}
+
+.ctet-mastery-root .cm-search-item {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: var(--cm-sf);
+  color: var(--cm-tx);
+  border: 1px solid var(--cm-bd);
+  border-radius: 10px;
+  text-align: left;
+  font-weight: 500;
+}
+
+.ctet-mastery-root .cm-search-item:hover {
+  border-color: var(--cm-g);
+  background: var(--cm-gl);
+}
+
+.ctet-mastery-root .cm-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ctet-mastery-root .cm-card {
+  background: var(--cm-sf);
+  border: 1px solid var(--cm-bd);
+  border-radius: 10px;
+  padding: 16px;
+  flex: 1 1 260px;
+  text-align: left;
+  color: var(--cm-tx);
+}
+
+.ctet-mastery-root .cm-card.cm-btn:hover {
+  border-color: var(--cm-g);
+  background: var(--cm-sf);
+}
+
+.ctet-mastery-root .cm-card h3 {
+  font-size: 1.1rem;
+  color: var(--cm-tx);
+}
+
+.ctet-mastery-root .cm-card p {
+  margin: 0 0 8px;
+  color: var(--cm-mu);
+  font-size: 0.93rem;
+}
+
+.ctet-mastery-root .cm-btn-p {
+  background: var(--cm-g);
+  color: #ffffff;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 600;
+}
+
+.ctet-mastery-root .cm-btn-p:hover {
+  background: #18572f;
+}
+
+.ctet-mastery-root .cm-btn-s {
+  background: var(--cm-sf);
+  border: 1px solid var(--cm-g);
+  color: var(--cm-g);
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-weight: 600;
+}
+
+.ctet-mastery-root .cm-btn-s:hover {
+  background: var(--cm-gl);
+}
+
+.ctet-mastery-root .cm-chip {
+  display: inline-block;
+  background: var(--cm-gl);
+  color: var(--cm-tx);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-size: 0.82rem;
+  margin: 2px 4px 2px 0;
+  border: 0;
+}
+
+.ctet-mastery-root .cm-chip-btn {
+  cursor: pointer;
+}
+
+.ctet-mastery-root .cm-chip-btn:hover {
+  background: #cde6d3;
+}
+
+.ctet-mastery-root .cm-sec {
+  margin: 26px 0 10px;
+  font-size: 1.3rem;
+}
+
+.ctet-mastery-root .cm-tabs {
+  display: inline-flex;
+  border: 1px solid var(--cm-g);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 10px 0 14px;
+}
+
+.ctet-mastery-root .cm-tabs button {
+  background: var(--cm-sf);
+  color: var(--cm-tx);
+  border: 0;
+  padding: 8px 16px;
+}
+
+.ctet-mastery-root .cm-tabs button[aria-pressed="true"] {
+  background: var(--cm-g);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.ctet-mastery-root .cm-scroll {
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.ctet-mastery-root table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.93rem;
+  background: var(--cm-sf);
+}
+
+.ctet-mastery-root th,
+.ctet-mastery-root td {
+  border: 1px solid var(--cm-bd);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.ctet-mastery-root th {
+  background: var(--cm-gl);
+}
+
+.ctet-mastery-root .cm-box {
+  background: var(--cm-gl);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+
+.ctet-mastery-root .cm-opt-wrap {
+  margin: 8px 0;
+}
+
+.ctet-mastery-root .cm-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: var(--cm-sf);
+  color: var(--cm-tx);
+  border: 1px solid var(--cm-bd);
+  border-radius: 8px;
+  padding: 11px 14px;
+}
+
+.ctet-mastery-root .cm-opt:hover:not(:disabled) {
+  border-color: var(--cm-g);
+  background: var(--cm-sf);
+}
+
+.ctet-mastery-root .cm-opt:disabled {
+  cursor: default;
+}
+
+.ctet-mastery-root .cm-opt.ok {
+  background: var(--cm-okb);
+  border-color: var(--cm-ok);
+}
+
+.ctet-mastery-root .cm-opt.no {
+  background: var(--cm-nob);
+  border-color: var(--cm-no);
+}
+
+.ctet-mastery-root .cm-why {
+  font-size: 0.9rem;
+  color: var(--cm-mu);
+  margin: 4px 0 0;
+}
+
+.ctet-mastery-root .cm-bar {
+  height: 8px;
+  background: var(--cm-gl);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 10px 0 16px;
+}
+
+.ctet-mastery-root .cm-bar i {
+  display: block;
+  height: 100%;
+  background: var(--cm-g);
+  transition: width 0.2s ease;
+}
+
+.ctet-mastery-root .cm-muted {
+  color: var(--cm-mu);
+}
+
+.ctet-mastery-root .cm-footer {
+  margin-top: 34px;
+  font-size: 0.82rem;
+  color: var(--cm-mu);
+  border-top: 1px solid var(--cm-bd);
+  padding-top: 14px;
+}
+
+@media (max-width: 560px) {
+  .ctet-mastery-root .cm-hero h1 {
+    font-size: 1.6rem;
+  }
+}

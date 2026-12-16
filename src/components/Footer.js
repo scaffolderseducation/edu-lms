@@ -12,7 +12,26 @@ export default function Footer() {
         </p>
 
         <div className="footer-links">
-          
+          <Link to="/courses">
+            Courses
+          </Link>
+
+          <Link to="/ctet-mastery">
+            CTET Mastery
+          </Link>
+
+          <Link to="/math-worksheet-generator">
+            Math Worksheets
+          </Link>
+
+          <Link to="/lesson-plan-generator">
+            Lesson Plans
+          </Link>
+
+          <Link to="/sainik-school-mastery">
+            Sainik Mastery
+          </Link>
+
           <Link to="/privacy-policy">
             Privacy Policy
           </Link>

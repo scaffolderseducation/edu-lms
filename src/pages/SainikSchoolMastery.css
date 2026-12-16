@@ -1,0 +1,240 @@
+/* Scoped styles for Sainik School Entrance Mastery: Worksheet Generator */
+@import url('https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600&family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+
+.ssm-root {
+  --ssm-bg: #f3f5f9;
+  --ssm-card: #ffffff;
+  --ssm-ink: #14254a;
+  --ssm-navy: #14254a;
+  --ssm-gold: #b8901f;
+  --ssm-line: #cdd4e3;
+  --ssm-ok: #17703f;
+  --ssm-no: #a8322b;
+
+  background: var(--ssm-bg);
+  color: var(--ssm-ink);
+  font: 17px/1.5 'Atkinson Hyperlegible', Verdana, sans-serif;
+  min-height: 85vh;
+  padding-bottom: 36px;
+}
+
+.ssm-root *,
+.ssm-root *::before,
+.ssm-root *::after {
+  box-sizing: border-box;
+}
+
+.ssm-header {
+  background: var(--ssm-navy);
+  color: #ffffff;
+  border-bottom: 5px solid var(--ssm-gold);
+  padding: 20px 16px;
+}
+
+.ssm-header-inner,
+.ssm-main {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.ssm-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.ssm-back-link {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ssm-back-link:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.ssm-free-pill {
+  background: var(--ssm-gold);
+  color: #0c1428;
+  border-radius: 99px;
+  padding: 3px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.ssm-root h1,
+.ssm-root h2 {
+  font-family: 'Zilla Slab', Georgia, serif;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.ssm-header h1 {
+  color: #ffffff;
+}
+
+.ssm-main h2 {
+  color: var(--ssm-ink);
+  margin-bottom: 8px;
+}
+
+.ssm-main {
+  padding: 16px;
+}
+
+.ssm-card {
+  background: var(--ssm-card);
+  border: 1px solid var(--ssm-line);
+  border-radius: 6px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.ssm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.ssm-root label.ssm-lbl {
+  display: block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--ssm-ink);
+}
+
+.ssm-root select,
+.ssm-root input[type="text"] {
+  width: 100%;
+  font: inherit;
+  padding: 9px;
+  margin-top: 4px;
+  background: var(--ssm-card);
+  color: var(--ssm-ink);
+  border: 1px solid var(--ssm-line);
+  border-radius: 4px;
+}
+
+.ssm-root button {
+  font: inherit;
+  font-weight: 700;
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ssm-gold);
+  color: #0c1428;
+  cursor: pointer;
+  margin: 12px 8px 0 0;
+}
+
+.ssm-root button:hover:not(:disabled) {
+  background: #cfa428;
+}
+
+.ssm-root button.ssm-sec {
+  background: transparent;
+  border: 2px solid var(--ssm-navy);
+  color: var(--ssm-navy);
+}
+
+.ssm-root button.ssm-sec:hover:not(:disabled) {
+  background: #e7ebf5;
+}
+
+.ssm-root :focus-visible {
+  outline: 3px solid var(--ssm-gold);
+  outline-offset: 2px;
+}
+
+.ssm-opt {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 400;
+  font-size: 1rem;
+  margin-top: 9px;
+  cursor: pointer;
+  position: relative;
+}
+
+.ssm-opt input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.ssm-b {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--ssm-ink);
+  display: grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.ssm-opt input:checked + .ssm-b {
+  background: var(--ssm-ink);
+  color: var(--ssm-card);
+}
+
+.ssm-opt input:focus-visible + .ssm-b {
+  outline: 3px solid var(--ssm-gold);
+}
+
+.ssm-ok {
+  color: var(--ssm-ok);
+  font-weight: 700;
+}
+
+.ssm-no {
+  color: var(--ssm-no);
+  font-weight: 700;
+}
+
+.ssm-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--ssm-bg);
+  padding: 8px 0;
+  font-weight: 700;
+}
+
+.ssm-small {
+  display: block;
+  margin-top: 20px;
+  color: #4a5568;
+}
+
+@media print {
+  .se-header,
+  .footer,
+  .ssm-noprint {
+    display: none !important;
+  }
+  .ssm-root {
+    background: #ffffff;
+  }
+  .ssm-header {
+    color: #000000;
+    background: none;
+  }
+  .ssm-header h1 {
+    color: #000000;
+  }
+  .ssm-card {
+    break-inside: avoid;
+  }
+}

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import CourseInterestForm from "../components/CourseInterestForm";
 
 function AptitudePage() {
@@ -28,6 +29,44 @@ function AptitudePage() {
         Master Arithmetic, Algebra, Data Interpretation, Speed Maths, and Competitive
         Exam Aptitude through expert-led interactive classes and shortcut techniques.
       </p>
+
+      <div
+        style={{
+          marginTop: "20px",
+          padding: "20px",
+          borderRadius: "12px",
+          background: "#e9eeff",
+          border: "1px solid #2d4fd6",
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "12px",
+        }}
+      >
+        <div style={{ flex: "1 1 380px" }}>
+          <strong style={{ color: "#2d4fd6", fontSize: "17px" }}>
+            Free Practice Tool: Mathematics Worksheet Generator (Grades 3–12)
+          </strong>
+          <p style={{ margin: "4px 0 0", color: "#333", fontSize: "14px" }}>
+            Generate unlimited practice worksheets with step-by-step solutions and answer keys for free.
+          </p>
+        </div>
+        <Link
+          to="/math-worksheet-generator"
+          style={{
+            background: "#2d4fd6",
+            color: "#ffffff",
+            padding: "11px 18px",
+            borderRadius: "8px",
+            fontWeight: "700",
+            fontSize: "14px",
+            textDecoration: "none",
+          }}
+        >
+          Open Math Worksheet Generator →
+        </Link>
+      </div>
 
       <h2 style={{ marginTop: "35px", color: "#333" }}>What You Will Learn</h2>
       <ul style={{ color: "#555", lineHeight: "1.8", paddingLeft: "20px" }}>

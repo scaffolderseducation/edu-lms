@@ -15,6 +15,41 @@
   </url>
 
   <url>
+    <loc>https://scaffolderseducation.in/ctet-mastery</loc>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/math-worksheet-generator</loc>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/lesson-plan-generator</loc>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/sainik-school-mastery</loc>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/courses/ctet</loc>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/courses/aptitude</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/courses/sainik-school</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://scaffolderseducation.in/about</loc>
     <priority>0.7</priority>
   </url>
@@ -34,51 +69,82 @@
   <!-- BLOG POSTS -->
 
   <url>
-    <loc>
-      https://scaffolderseducation.in/blog/how-ai-is-transforming-modern-classrooms
-    </loc>
+    <loc>https://scaffolderseducation.in/blog/how-ai-is-transforming-modern-classrooms</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>
-      https://scaffolderseducation.in/blog/21st-century-skills-for-every-teacher
-    </loc>
+    <loc>https://scaffolderseducation.in/blog/21st-century-skills-for-every-teacher</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>
-      https://scaffolderseducation.in/blog/ai-tools-every-teacher-should-know
-    </loc>
+    <loc>https://scaffolderseducation.in/blog/ai-tools-every-teacher-should-know</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>
-      https://scaffolderseducation.in/blog/benefits-of-online-certification-for-teachers
-    </loc>
+    <loc>https://scaffolderseducation.in/blog/benefits-of-online-certification-for-teachers</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>
-      https://scaffolderseducation.in/blog/how-teachers-can-use-chatgpt
-    </loc>
+    <loc>https://scaffolderseducation.in/blog/how-teachers-can-use-chatgpt</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>
-      https://scaffolderseducation.in/blog/future-of-ai-in-indian-education
-    </loc>
+    <loc>https://scaffolderseducation.in/blog/future-of-ai-in-indian-education</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>
-      https://scaffolderseducation.in/blog/best-skills-for-future-classrooms
-    </loc>
+    <loc>https://scaffolderseducation.in/blog/best-skills-for-future-classrooms</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/blog/why-teachers-must-learn-ai</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/blog/personalized-learning-using-ai</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/blog/importance-of-data-analytics-in-education</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/blog/top-educational-technologies-transforming-schools</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/blog/how-to-become-a-future-ready-educator</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/blog/how-i-cleared-ctet-multiple-times</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/blog/biggest-mistakes-students-make-in-ctet</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/blog/how-to-score-highest-in-ctet</loc>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/blog/best-books-and-resources-for-ctet-preparation</loc>
     <priority>0.8</priority>
   </url>
 

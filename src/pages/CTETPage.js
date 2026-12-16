@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import CourseInterestForm from "../components/CourseInterestForm";
 
 function CTETPage() {
@@ -34,6 +35,81 @@ function CTETPage() {
         Prepare confidently for CTET Paper I and Paper II through structured lessons,
         study materials, practice tests, and expert faculty guidance.
       </p>
+
+      {/* FREE CTET MASTERY INTERACTIVE HUB */}
+      <div
+        style={{
+          marginTop: "24px",
+          padding: "24px",
+          borderRadius: "14px",
+          background: "linear-gradient(135deg, #e3f1e6 0%, #f7faf6 100%)",
+          border: "1px solid #1f6b3a",
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "16px",
+        }}
+      >
+        <div style={{ flex: "1 1 420px" }}>
+          <span
+            style={{
+              display: "inline-block",
+              background: "#1f6b3a",
+              color: "#ffffff",
+              padding: "4px 10px",
+              borderRadius: "20px",
+              fontSize: "12px",
+              fontWeight: "700",
+              marginBottom: "8px",
+            }}
+          >
+            FREE INTERACTIVE PRACTICE HUB
+          </span>
+          <h2 style={{ margin: "0 0 8px 0", color: "#1f6b3a", fontSize: "22px" }}>
+            CTET Mastery — Learn. Practise. Assess. Master.
+          </h2>
+          <p style={{ margin: 0, color: "#2c3e50", fontSize: "15px", lineHeight: "1.6" }}>
+            Search CTET topics, switch between Simple learning and Exam preparation modes,
+            practise Daily 5 quizzes with option-by-option explanations, and track your daily streak — free for all learners.
+          </p>
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+          <Link
+            to="/ctet-mastery"
+            style={{
+              display: "inline-block",
+              background: "#1f6b3a",
+              color: "#ffffff",
+              padding: "13px 22px",
+              borderRadius: "10px",
+              fontWeight: "700",
+              fontSize: "15px",
+              textDecoration: "none",
+              textAlign: "center",
+            }}
+          >
+            Open Free CTET Mastery Hub →
+          </Link>
+          <Link
+            to="/lesson-plan-generator"
+            style={{
+              display: "inline-block",
+              background: "#ffffff",
+              color: "#2b3fb0",
+              border: "1px solid #2b3fb0",
+              padding: "9px 16px",
+              borderRadius: "8px",
+              fontWeight: "600",
+              fontSize: "13px",
+              textDecoration: "none",
+              textAlign: "center",
+            }}
+          >
+            Free Teacher Tool: Lesson Plan Generator →
+          </Link>
+        </div>
+      </div>
 
       <h2 style={{ marginTop: "35px", color: "#333" }}>Course Overview</h2>
       <p style={{ color: "#555", lineHeight: "1.7" }}>

@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
 import ScrollToTop from "./components/ScrollToTop";
+import SeoManager from "./components/SeoManager";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./ProtectedRoute";
 import conclusionData from "./modules/conclusion";
@@ -26,8 +27,18 @@ const PaymentPage = React.lazy(() => import("./pages/PaymentPage"));
 const PaymentSuccess = React.lazy(() => import("./pages/PaymentSuccess"));
 const ModulePage = React.lazy(() => import("./pages/ModulePage"));
 const CTETPage = React.lazy(() => import("./pages/CTETPage"));
+const CTETMastery = React.lazy(() => import("./pages/CTETMastery"));
+const MathWorksheetGenerator = React.lazy(() =>
+  import("./pages/MathWorksheetGenerator")
+);
+const LessonPlanGenerator = React.lazy(() =>
+  import("./pages/LessonPlanGenerator")
+);
 const AptitudePage = React.lazy(() => import("./pages/AptitudePage"));
 const SainikSchoolPage = React.lazy(() => import("./pages/SainikSchoolPage"));
+const SainikSchoolMastery = React.lazy(() =>
+  import("./pages/SainikSchoolMastery")
+);
 
 
 const AdminUpload = React.lazy(() => import("./AdminUpload"));
@@ -48,6 +59,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
+      <SeoManager />
       <Header />
 
       <Suspense
@@ -73,7 +85,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
 
           {/* ✅ Blog System */}
-          
+          <Route path="/blog" element={<HomePage />} />
 
           <Route
             path="/blog/:slug"
@@ -86,6 +98,16 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/courses/ctet" element={<CTETPage />} />
           <Route path="/ctet" element={<CTETPage />} />
+          <Route path="/ctet-mastery" element={<CTETMastery />} />
+          <Route path="/courses/ctet/mastery" element={<CTETMastery />} />
+          <Route
+            path="/math-worksheet-generator"
+            element={<MathWorksheetGenerator />}
+          />
+          <Route
+            path="/lesson-plan-generator"
+            element={<LessonPlanGenerator />}
+          />
 
           <Route
             path="/courses/aptitude"
@@ -103,6 +125,14 @@ function App() {
           <Route
             path="/sainik-school"
             element={<SainikSchoolPage />}
+          />
+          <Route
+            path="/sainik-school-mastery"
+            element={<SainikSchoolMastery />}
+          />
+          <Route
+            path="/courses/sainik-school/mastery"
+            element={<SainikSchoolMastery />}
           />
           {/* ⭐ Policies */}
           <Route

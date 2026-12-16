@@ -310,6 +310,24 @@ function Courses() {
             <div style={{ marginTop: "20px", paddingTop: "16px", borderTop: "1px solid #f0f0f0" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 <Link
+                  to="/ctet-mastery"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{
+                    textAlign: "center",
+                    padding: "11px 16px",
+                    background: "#1f6b3a",
+                    color: "#ffffff",
+                    borderRadius: "8px",
+                    textDecoration: "none",
+                    fontWeight: "700",
+                    fontSize: "14px",
+                    display: "block",
+                  }}
+                >
+                  Free Practice: CTET Mastery →
+                </Link>
+
+                <Link
                   to="/courses/ctet"
                   onClick={(e) => e.stopPropagation()}
                   style={{
@@ -528,6 +546,24 @@ function Courses() {
             <div style={{ marginTop: "20px", paddingTop: "16px", borderTop: "1px solid #f0f0f0" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                 <Link
+                  to="/sainik-school-mastery"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{
+                    textAlign: "center",
+                    padding: "11px 16px",
+                    background: "#14254a",
+                    color: "#ffffff",
+                    borderRadius: "8px",
+                    textDecoration: "none",
+                    fontWeight: "700",
+                    fontSize: "14px",
+                    display: "block",
+                  }}
+                >
+                  Free OMR Practice: Sainik Mastery →
+                </Link>
+
+                <Link
                   to="/courses/sainik-school"
                   onClick={(e) => e.stopPropagation()}
                   style={{
@@ -563,6 +599,167 @@ function Courses() {
                   Pre-Register / Inquire
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 3.5 FREE TEACHING & PRACTICE GENERATORS */}
+        <div
+          style={{
+            background: "#ffffff",
+            borderRadius: "18px",
+            padding: "28px 24px",
+            marginBottom: "40px",
+            border: "1px solid #d5dbea",
+            boxShadow: "0 6px 20px rgba(0, 0, 0, 0.05)",
+          }}
+        >
+          <div style={{ textAlign: "center", marginBottom: "20px" }}>
+            <span
+              style={{
+                display: "inline-block",
+                background: "#e9eeff",
+                color: "#2d4fd6",
+                padding: "4px 12px",
+                borderRadius: "20px",
+                fontSize: "12px",
+                fontWeight: "700",
+                textTransform: "uppercase",
+                marginBottom: "8px",
+              }}
+            >
+              Free Tools • Ready to Use for All
+            </span>
+            <h2 style={{ fontSize: "24px", color: "#16213e", margin: "0 0 6px" }}>
+              Free Practice & Teacher Productivity Generators
+            </h2>
+            <p style={{ color: "#555", fontSize: "14px", margin: 0 }}>
+              Open access for teachers, parents, and students — no login required.
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+              gap: "18px",
+            }}
+          >
+            <div
+              style={{
+                background: "#f6f7fb",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #d9deea",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#2d4fd6", marginTop: 0, fontSize: "19px" }}>
+                  Mathematics Worksheet Generator
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  Build Grade 3–12 worksheets across CBSE, ICSE, IB & State Boards with printable
+                  Student Copy and independently verified Teacher Answer Key.
+                </p>
+              </div>
+              <Link
+                to="/math-worksheet-generator"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#2d4fd6",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open Math Worksheet Generator →
+              </Link>
+            </div>
+
+            <div
+              style={{
+                background: "#f3f5fa",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #d5dbea",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#2b3fb0", marginTop: 0, fontSize: "19px" }}>
+                  Lesson Plan Generator
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  Generate complete classroom lesson plans with exact-minute timelines, activities,
+                  assessments, differentiation, and PDF / Word download.
+                </p>
+              </div>
+              <Link
+                to="/lesson-plan-generator"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#2b3fb0",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open Lesson Plan Generator →
+              </Link>
+            </div>
+
+            <div
+              style={{
+                background: "#f3f5f9",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #cdd4e3",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#14254a", marginTop: 0, fontSize: "19px" }}>
+                  Sainik School Entrance Mastery
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  Generate Class VI & IX Mathematics and Intelligence OMR worksheets with timed
+                  practice, instant scoring, and worked solutions.
+                </p>
+              </div>
+              <Link
+                to="/sainik-school-mastery"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#14254a",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open Sainik School Mastery →
+              </Link>
             </div>
           </div>
         </div>
