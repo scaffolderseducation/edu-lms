@@ -50,6 +50,9 @@ function StudentPortal() {
             <Link to="/jee-mains-practice" className="se-portal-btn-light">
               JEE Mains Practice →
             </Link>
+            <Link to="/career-compass" className="se-portal-btn-light">
+              Career Compass →
+            </Link>
             <Link to="/ctet-mastery" className="se-portal-btn-outline">
               CTET Mastery Hub
             </Link>
@@ -237,6 +240,25 @@ function StudentPortal() {
                 style={{ background: "#2557d6" }}
               >
                 Open JEE Mains Practice →
+              </Link>
+            </div>
+
+            <div className="se-portal-card">
+              <div>
+                <span className="se-tag-live">Free Guidance · Classes 8–12</span>
+                <h3>Scaffolders Career Compass</h3>
+                <p>
+                  Discover strengths across 8 career clusters with an interactive
+                  reasoning &amp; work-style check, Class 10/12 stream &amp;
+                  entrance roadmaps, and printable PDF career reports.
+                </p>
+              </div>
+              <Link
+                to="/career-compass"
+                className="se-portal-cta"
+                style={{ background: "#0f6e6a" }}
+              >
+                Open Career Compass →
               </Link>
             </div>
 

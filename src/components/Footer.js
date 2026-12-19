@@ -73,6 +73,9 @@ export default function Footer() {
           <Link to="/jee-mains-practice">
             JEE Mains Practice
           </Link>
+          <Link to="/career-compass">
+            Career Compass
+          </Link>
 
           <Link to="/privacy-policy">
             Privacy Policy

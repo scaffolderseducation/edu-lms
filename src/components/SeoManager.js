@@ -140,6 +140,11 @@ const ROUTE_SEO = {
     description:
       "Original JEE Main Paper 1 practice MCQs and numerical questions across Mathematics, Physics, and Chemistry with instant solutions, +4/−1 timed tests, and chapter-wise review.",
   },
+  "/career-compass": {
+    title: "Free Career Compass – Stream, Exam & Career Guidance | Scaffolders Education",
+    description:
+      "Discover your strengths and explore Class 10/12 streams, JEE/NEET/CLAT/NDA/CA routes, Data & AI careers, and personalised action roadmaps for students.",
+  },
   "/students/mathematics": {
     title: "Free Mathematics OMR Practice Generator (Grades 1–12) | Scaffolders Education",
     description:
@@ -159,6 +164,11 @@ const ROUTE_SEO = {
     title: "JEE Mains Practice (Paper 1 – PCM) | Scaffolders Education",
     description:
       "Independent JEE Main Paper 1 (B.E./B.Tech.) practice for Mathematics, Physics, and Chemistry with Learning Mode instant solutions and +4/−1 Timed Tests.",
+  },
+  "/students/career-compass": {
+    title: "Scaffolders Career Compass – Student Guidance & Streams | Scaffolders Education",
+    description:
+      "Interactive Career Compass for Class 8–12 students with 8 career clusters, reasoning & work-style checks, Indian entrance exam roadmaps, Data/AI careers, and printable reports.",
   },
   "/math-lab-generator": {
     title: "Free Math Lab Activity Generator (Grades 1–12) | Scaffolders Education",

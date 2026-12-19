@@ -41,6 +41,8 @@ Google discovers new pages through sitemaps. Previously, individual course landi
 - `https://scaffolderseducation.in/students/indian-gk` (Priority: 0.90)
 - `https://scaffolderseducation.in/jee-mains-practice` (Priority: 0.95)
 - `https://scaffolderseducation.in/students/jee-mains` (Priority: 0.90)
+- `https://scaffolderseducation.in/career-compass` (Priority: 0.95)
+- `https://scaffolderseducation.in/students/career-compass` (Priority: 0.90)
 - `https://scaffolderseducation.in/courses/ctet` (Priority: 0.9)
 - `https://scaffolderseducation.in/courses/aptitude` (Priority: 0.8)
 - `https://scaffolderseducation.in/courses/sainik-school` (Priority: 0.8)
@@ -83,6 +85,7 @@ Google gives higher search rank and visual badge cards to websites using Schema.
    - *Mathematics Worksheet Generator (Grades 3–12)* (Free, `/math-worksheet-generator`)
    - *Mathematics Mastery – State, Topic & Self-Test Creator (Classes 1–12)* (Free, `/math-mastery`)
    - *JEE Mains Practice (Paper 1 – Mathematics, Physics & Chemistry)* (Free, `/jee-mains-practice`)
+   - *Scaffolders Career Compass (Classes 8–12 Stream & Career Discovery)* (Free, `/career-compass`)
    - *Science Mastery – Physics, Chemistry & Biology OMR Practice* (Free, `/science-mastery`)
    - *Lesson Plan Generator* (Free, `/lesson-plan-generator`)
    - *Math Lab Activity Generator (Grades 1–12)* (Free, `/math-lab-generator`)
@@ -113,6 +116,7 @@ Each page targets high-volume search queries:
 | `/math-blueprint-generator` | Free Mathematics Blueprint & Question Paper Generator | Exam blueprint, CBSE chapters, section OR choices, Word question paper & marking scheme |
 | `/indian-gk` | Free Indian G.K – OMR Practice | Indian General Knowledge MCQs, OMR bubble sheet, History, Geography, Polity, Economy, Science & Defence |
 | `/jee-mains-practice` | Free JEE Mains Practice – Maths, Physics & Chemistry | JEE Main Paper 1 MCQs & numerical questions, Learning Mode instant solutions & +4/-1 Timed Tests |
+| `/career-compass` | Free Career Compass – Stream, Exam & Career Guidance | Career cluster discovery, Class 10/12 streams, JEE/NEET/CLAT/NDA/CA routes & Data/AI careers |
 | `/about` | About Sarika Jain & Scaffolders Education \| Lead Instructor | Sarika Jain educator, IIM Trichy, 4x CTET qualified instructor |
 | `/contact` | Contact Scaffolders Education \| Hyderabad, Telangana | Student inquiries, course admissions, Hyderabad educator |
 

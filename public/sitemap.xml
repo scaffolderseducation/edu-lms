@@ -104,6 +104,14 @@
     <loc>https://scaffolderseducation.in/students/jee-mains</loc>
     <priority>0.90</priority>
   </url>
+  <url>
+    <loc>https://scaffolderseducation.in/career-compass</loc>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://scaffolderseducation.in/students/career-compass</loc>
+    <priority>0.90</priority>
+  </url>
 
   <url>
     <loc>https://scaffolderseducation.in/courses/ctet</loc>

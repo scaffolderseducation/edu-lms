@@ -60,6 +60,9 @@ const MathMastery = lazyWithRetry(() =>
 const JeeMainsPractice = lazyWithRetry(() =>
   import("./pages/JeeMainsPractice")
 );
+const CareerCompass = lazyWithRetry(() =>
+  import("./pages/CareerCompass")
+);
 const AptitudePage = lazyWithRetry(() => import("./pages/AptitudePage"));
 const SainikSchoolPage = lazyWithRetry(() => import("./pages/SainikSchoolPage"));
 const SainikSchoolMastery = lazyWithRetry(() =>
@@ -149,6 +152,10 @@ function App() {
             element={<JeeMainsPractice />}
           />
           <Route
+            path="/students/career-compass"
+            element={<CareerCompass />}
+          />
+          <Route
             path="/students/science"
             element={<ScienceMastery />}
           />
@@ -213,6 +220,10 @@ function App() {
           <Route
             path="/jee-mains-practice"
             element={<JeeMainsPractice />}
+          />
+          <Route
+            path="/career-compass"
+            element={<CareerCompass />}
           />
 
           <Route

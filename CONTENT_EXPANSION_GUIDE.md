@@ -17,6 +17,16 @@ Open [customQuestions.js](file:///D:/sarika/edu-lms/src/data/customQuestions.js)
 
 ---
 
+## 1B. Where to Add New Career Compass Clusters, Reasoning Questions & Tech Tracks
+
+Open [customCareerData.js](file:///D:/sarika/edu-lms/src/data/customCareerData.js) and append items to:
+1. **`CUSTOM_CAREER_CLUSTERS`** -> Adds a scorable career cluster (with Class 10 streams, entrance exams, mini-projects, and Scaffolders practice tool link) directly into [CareerCompass.js](file:///D:/sarika/edu-lms/src/pages/CareerCompass.js).
+2. **`CUSTOM_REASONING_QUESTIONS`** -> Expands the interactive reasoning & pattern check + solution review.
+3. **`CUSTOM_TECH_GROUPS`** -> Adds new tracks under **Data, AI & Tech Explorer**.
+4. **`CUSTOM_CAREER_FAQS`** -> Adds new Student & Parent Guidance FAQ accordion items.
+
+---
+
 ## 2. Where to Add New Math Topics or Chapters for Worksheets & Blueprints
 
 - **Student Math OMR Worksheets (`TOPICS_BY_BAND`)**: [MathWorksheetGenerator.js](file:///D:/sarika/edu-lms/src/pages/MathWorksheetGenerator.js)

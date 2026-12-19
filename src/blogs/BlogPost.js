@@ -143,6 +143,9 @@ function BlogPost() {
         <Link to="/jee-mains-practice">
           → Free JEE Mains Practice (Paper 1 – Maths, Physics &amp; Chemistry)
         </Link>
+        <Link to="/career-compass">
+          → Free Scaffolders Career Compass (Classes 8–12 Stream &amp; Career Discovery)
+        </Link>
 
         <Link to="/courses">
           → Explore AI for Educators Certification Program

@@ -10,6 +10,7 @@ import IndianGkPractice from "./IndianGkPractice";
 import ScienceMastery from "./ScienceMastery";
 import MathMastery from "./MathMastery";
 import JeeMainsPractice from "./JeeMainsPractice";
+import CareerCompass from "./CareerCompass";
 import { generateWorksheetLocally } from "../utils/mathWorksheetEngine";
 import HomePage from "./HomePage";
 
@@ -192,6 +193,11 @@ test("HomePage search surfaces Math Worksheet Generator and Lesson Plan Generato
   expect(
     screen.getAllByRole("link", { name: /Open JEE Mains Practice/i })[0]
   ).toHaveAttribute("href", "/jee-mains-practice");
+
+  fireEvent.change(searchInput, { target: { value: "career compass" } });
+  expect(
+    screen.getAllByRole("link", { name: /Open Career Compass/i })[0]
+  ).toHaveAttribute("href", "/career-compass");
 });
 
 test("SainikSchoolMastery creates Class VI/IX OMR worksheet, confirms submit, and shows solutions", () => {
@@ -533,4 +539,63 @@ test("JeeMainsPractice enforces acknowledgement, supports Learning & Timed Test 
   expect(screen.getByRole("heading", { name: /Subject-wise/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Chapter-wise/i })).toBeInTheDocument();
   expect(screen.getByRole("heading", { name: /Question review/i })).toBeInTheDocument();
+});
+
+test("CareerCompass validates form, scores clusters with directional roadmaps, and switches explorer tabs", () => {
+  render(<CareerCompass />);
+
+  expect(
+    screen.getByRole("heading", { name: /^Career Compass$/i })
+  ).toBeInTheDocument();
+
+  // Submitting before answering warns user
+  fireEvent.click(
+    screen.getByRole("button", { name: /Show my career roadmap & suggestions/i })
+  );
+  expect(
+    screen.getByText(/Please answer every question across all sections/i)
+  ).toBeInTheDocument();
+
+  // Fill student name & stage
+  fireEvent.change(screen.getByLabelText(/Your name/i), {
+    target: { value: "Aarav" },
+  });
+  fireEvent.change(screen.getByLabelText(/Your stage/i), {
+    target: { value: "10" },
+  });
+
+  // Select one radio option per radio group
+  const seenNames = new Set();
+  document.querySelectorAll('input[type="radio"]').forEach((radio) => {
+    if (!seenNames.has(radio.name)) {
+      seenNames.add(radio.name);
+      fireEvent.click(radio);
+    }
+  });
+
+  // Tick acknowledgement checkbox (last checkbox)
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+  fireEvent.click(checkboxes[checkboxes.length - 1]);
+
+  fireEvent.click(
+    screen.getByRole("button", { name: /Show my career roadmap & suggestions/i })
+  );
+
+  expect(
+    screen.getByRole("heading", { name: /Aarav, areas & roadmaps to explore/i })
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(/Top 3 Career Clusters & Directional Action Plan/i)
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText(/Quick Reasoning Solution Review/i)
+  ).toBeInTheDocument();
+
+  // Explore all 8 career streams tab
+  fireEvent.click(
+    screen.getByRole("button", { name: /All 8 Career Streams & Exams/i })
+  );
+  expect(
+    screen.getByText(/Student & Parent Guidance FAQs/i)
+  ).toBeInTheDocument();
 });

@@ -1078,6 +1078,45 @@ function Courses() {
                 Open JEE Mains Practice →
               </Link>
             </div>
+
+            <div
+              style={{
+                background: "#eef4f2",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #c5d8d4",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#0f6e6a", marginTop: 0, fontSize: "19px" }}>
+                  Scaffolders Career Compass
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  Guided career discovery across 8 clusters, Class 10/12 stream
+                  &amp; Indian entrance roadmaps, Data/AI careers, and printable PDF reports.
+                </p>
+              </div>
+              <Link
+                to="/career-compass"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#0f6e6a",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open Career Compass →
+              </Link>
+            </div>
           </div>
         </div>
 

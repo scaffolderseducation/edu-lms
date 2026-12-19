@@ -178,6 +178,17 @@ const SEARCHABLE_PROGRAMS = [
     cta: "Open JEE Mains Practice →",
   },
   {
+    id: "career-compass",
+    badge: "Free Guidance · Classes 8–12",
+    title: "Scaffolders Career Compass (Stream & Career Discovery)",
+    description:
+      "Elaborative career discovery compass for Classes 8–12 covering 8 career clusters, Class 10/12 stream & Indian entrance exam roadmaps, Data & AI explorer, and printable reports.",
+    keywords:
+      "career compass career guidance stream selection class 10 class 12 pcm pcb commerce humanities jee neet clat nda ca data analyst ai engineering free",
+    to: "/career-compass",
+    cta: "Open Career Compass →",
+  },
+  {
     id: "sainik-school-mastery",
     badge: "Free OMR Practice · Class VI & IX",
     title: "Sainik School Entrance Mastery: Worksheet Generator",
@@ -362,6 +373,9 @@ function HomePage() {
                 </Link>
                 <Link to="/jee-mains-practice" className="se-cta-secondary">
                   JEE Mains
+                </Link>
+                <Link to="/career-compass" className="se-cta-secondary">
+                  Career Compass
                 </Link>
               </div>
             </div>
@@ -678,6 +692,26 @@ function HomePage() {
                 style={{ background: "#2557d6" }}
               >
                 Open JEE Mains Practice →
+              </Link>
+            </div>
+
+            <div className="se-card">
+              <div>
+                <span className="se-badge" style={{ background: "#d7eeeb", color: "#0f6e6a" }}>
+                  Free Guidance · Classes 8–12
+                </span>
+                <h3>Scaffolders Career Compass</h3>
+                <p>
+                  Explore strengths, work style, Class 10/12 streams, entrance exams,
+                  Data &amp; AI tracks, and personalised printable roadmaps.
+                </p>
+              </div>
+              <Link
+                to="/career-compass"
+                className="se-card-btn"
+                style={{ background: "#0f6e6a" }}
+              >
+                Open Career Compass →
               </Link>
             </div>
           </div>
