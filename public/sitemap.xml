@@ -10,6 +10,21 @@
   </url>
 
   <url>
+    <loc>https://scaffolderseducation.in/teachers</loc>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/students</loc>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/school-leadership</loc>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
     <loc>https://scaffolderseducation.in/courses</loc>
     <priority>0.9</priority>
   </url>
@@ -25,6 +40,36 @@
   </url>
 
   <url>
+    <loc>https://scaffolderseducation.in/math-mastery</loc>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/students/math-mastery</loc>
+    <priority>0.90</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/science-mastery</loc>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/students/science</loc>
+    <priority>0.90</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/teachers/worksheet-generator</loc>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/math-lab-generator</loc>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
     <loc>https://scaffolderseducation.in/lesson-plan-generator</loc>
     <priority>0.95</priority>
   </url>
@@ -32,6 +77,24 @@
   <url>
     <loc>https://scaffolderseducation.in/sainik-school-mastery</loc>
     <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/english-omr-master</loc>
+    <priority>0.95</priority>
+  </url>
+
+  <url>
+    <loc>https://scaffolderseducation.in/math-blueprint-generator</loc>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://scaffolderseducation.in/indian-gk</loc>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://scaffolderseducation.in/students/indian-gk</loc>
+    <priority>0.90</priority>
   </url>
 
   <url>

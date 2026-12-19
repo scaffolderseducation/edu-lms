@@ -30,7 +30,11 @@ function Header() {
 
       <nav className="se-nav">
         <Link to="/" className={location.pathname === "/" ? "active" : ""}>Home</Link>
-        <Link to="/courses" className={location.pathname === "/courses" ? "active" : ""}>Courses</Link>
+        <Link to="/teachers" className={location.pathname.startsWith("/teachers") ? "active" : ""}>Teachers</Link>
+        <Link to="/students" className={location.pathname.startsWith("/students") ? "active" : ""}>Students</Link>
+        <Link to="/courses" className={location.pathname.startsWith("/courses") ? "active" : ""}>Courses</Link>
+        <Link to="/school-leadership" className={location.pathname.startsWith("/school-leadership") ? "active" : ""}>Schools</Link>
+        <Link to="/blog" className={location.pathname.startsWith("/blog") ? "active" : ""}>Blog</Link>
         <Link to="/about" className={location.pathname === "/about" ? "active" : ""}>About</Link>
         <Link to="/contact" className={location.pathname === "/contact" ? "active" : ""}>Contact</Link>
         

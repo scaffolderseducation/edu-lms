@@ -1,0 +1,190 @@
+/* Scoped styles for Math Lab Activity Generator */
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap');
+
+.mlg-root {
+  --mlg-bg: #eef3fb;
+  --mlg-card: #ffffff;
+  --mlg-ink: #14264a;
+  --mlg-mute: #55627d;
+  --mlg-line: #cbd6ea;
+  --mlg-blue: #1f4fbf;
+  --mlg-on: #ffffff;
+  --mlg-gold: #f2b01e;
+
+  background: var(--mlg-bg)
+    linear-gradient(var(--mlg-line) 1px, transparent 1px) 0 0 / 24px 24px;
+  color: var(--mlg-ink);
+  font: 400 15px/1.6 Lexend, system-ui, sans-serif;
+  min-height: 85vh;
+  padding-bottom: 36px;
+}
+
+.mlg-root *,
+.mlg-root *::before,
+.mlg-root *::after {
+  box-sizing: border-box;
+}
+
+.mlg-main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+.mlg-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.mlg-back-link {
+  background: #ffffff;
+  color: var(--mlg-blue);
+  border: 1px solid var(--mlg-line);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mlg-free-pill {
+  background: var(--mlg-gold);
+  color: #14264a;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.mlg-header {
+  border-left: 8px solid var(--mlg-gold);
+  padding: 12px 16px;
+  background: var(--mlg-card);
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+
+.mlg-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  color: var(--mlg-ink);
+}
+
+.mlg-header p {
+  margin: 4px 0 0;
+  color: var(--mlg-mute);
+}
+
+.mlg-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  align-items: start;
+}
+
+.mlg-card {
+  background: var(--mlg-card);
+  border: 1px solid var(--mlg-line);
+  border-radius: 10px;
+  padding: 18px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mlg-root label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: var(--mlg-ink);
+}
+
+.mlg-root select,
+.mlg-root textarea {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  font: inherit;
+  color: var(--mlg-ink);
+  background: var(--mlg-card);
+  border: 1px solid var(--mlg-line);
+  border-radius: 6px;
+}
+
+.mlg-root button {
+  font: inherit;
+  font-weight: 700;
+  padding: 11px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--mlg-blue);
+  color: var(--mlg-on);
+  cursor: pointer;
+  margin-right: 8px;
+  margin-top: 6px;
+}
+
+.mlg-root button:hover:not(:disabled) {
+  background: #173d96;
+}
+
+.mlg-root button.mlg-sec {
+  background: transparent;
+  color: var(--mlg-blue);
+  border: 1px solid var(--mlg-blue);
+}
+
+.mlg-root button.mlg-sec:hover:not(:disabled) {
+  background: #e9eefb;
+}
+
+.mlg-root button:disabled {
+  opacity: 0.6;
+}
+
+.mlg-diagram {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--mlg-line);
+  border-radius: 6px;
+  background: #ffffff;
+  margin-bottom: 12px;
+}
+
+.mlg-root h2 {
+  margin: 0 0 10px;
+  color: var(--mlg-blue);
+  font-size: 1.3rem;
+}
+
+.mlg-root h3 {
+  margin: 14px 0 4px;
+  font-size: 1rem;
+  color: var(--mlg-ink);
+}
+
+.mlg-root ul,
+.mlg-root ol {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+}
+
+@media print {
+  .se-header,
+  .footer,
+  .mlg-noprint {
+    display: none !important;
+  }
+  .mlg-root {
+    background: #ffffff;
+  }
+  .mlg-card {
+    border: 0;
+    padding: 0;
+  }
+}

@@ -6,9 +6,59 @@ const BASE_URL = "https://scaffolderseducation.in";
 
 const ROUTE_SEO = {
   "/": {
-    title: "Scaffolders Education | AI for Teachers, CTET Mastery & Free Teaching Tools",
+    title: "Scaffolders Education | Learn Better. Teach Smarter. Achieve More.",
     description:
-      "AI-powered learning platform by Scaffolders Education offering free CTET Mastery practice, Mathematics Worksheet & Lesson Plan generators, AI certification, and exam coaching.",
+      "Practical AI-powered tools, learning resources and professional development for teachers, students and schools by Scaffolders Education.",
+  },
+  "/teachers": {
+    title: "Teacher Portal – AI Lesson Plans, Worksheets & Classroom Tools | Scaffolders Education",
+    description:
+      "Save preparation time and create better learning experiences with Lesson Plan Generator, Grades 1–12 Worksheet Generator, and teacher professional development.",
+  },
+  "/teachers/lesson-plan-generator": {
+    title: "Free Lesson Plan Generator for Teachers | Scaffolders Education",
+    description:
+      "Generate classroom-ready lesson plans with exact-minute timelines, teaching notes, activities, assessments, and PDF/Word downloads.",
+  },
+  "/teachers/worksheet-generator": {
+    title: "Teacher Mathematics Worksheet Generator (QP Format) | Scaffolders Education",
+    description:
+      "Create Grade 1–12 Mathematics worksheets with School Logo, School Name, Exam Name & Topics placeholders, editable review warning, Word exports & Answer Key.",
+  },
+  "/teacher-math-worksheet-generator": {
+    title: "Teacher Mathematics Worksheet Generator (QP Format) | Scaffolders Education",
+    description:
+      "Create Grade 1–12 Mathematics worksheets with School Logo, School Name, Exam Name & Topics placeholders and Word exports.",
+  },
+  "/teachers/math-lab-generator": {
+    title: "Free Math Lab Activity Generator (Grades 1–12) | Scaffolders Education",
+    description:
+      "Generate hands-on mathematics lab activities for Grades 1–12 with SVG setup diagrams, low-cost materials, procedures, and quick assessments.",
+  },
+  "/teachers/blueprint-generator": {
+    title: "Mathematics Blueprint & Question Paper Generator | Scaffolders Education",
+    description:
+      "Create weightage-balanced exam blueprints across CBSE/ICSE/State chapters, generate editable question papers, answer keys & marking schemes.",
+  },
+  "/students": {
+    title: "Student & Parent Portal – Practice, Quizzes & Exam Prep | Scaffolders Education",
+    description:
+      "Understand concepts, practise Mathematics (Grades 3–12), CTET Mastery, and Sainik School AISSEE OMR worksheets confidently.",
+  },
+  "/students/english-omr": {
+    title: "English OMR Competition Master (Grades 3–12) | Scaffolders Education",
+    description:
+      "Timed English OMR practice tests and printable paper, OMR sheet, and answer key for Grammar, Vocabulary, Comprehension & Olympiad prep.",
+  },
+  "/students/indian-gk": {
+    title: "Indian G.K – OMR Practice for Students | Scaffolders Education",
+    description:
+      "Free interactive Indian General Knowledge OMR practice across History, Geography, Polity, Economy, Science, Culture, Sports & Defence with Instant Learning and Exam Simulation modes.",
+  },
+  "/school-leadership": {
+    title: "School Leadership & Academic Excellence | Scaffolders Education",
+    description:
+      "Professional development and institutional consulting for schools: Academic Coordinator Training, Assessment Management, Mentoring, Data Analysis, and AI Adoption.",
   },
   "/blog": {
     title: "Education & AI Blogs | Scaffolders Education",
@@ -71,9 +121,54 @@ const ROUTE_SEO = {
       "Free Class VI & Class IX Sainik School (AISSEE) Mathematics and Intelligence OMR worksheet generator with instant scoring and worked solutions.",
   },
   "/math-worksheet-generator": {
-    title: "Free Mathematics Worksheet Generator (Grades 3–12) | Scaffolders Education",
+    title: "Free Mathematics OMR Practice Generator (Grades 1–12) | Scaffolders Education",
     description:
-      "Create printable Grade 3–12 mathematics student worksheets and verified teacher answer keys with step-by-step solutions for CBSE, ICSE, IB & State Boards.",
+      "Interactive Grade 1–12 Mathematics OMR worksheet generator for children with immediate answers, worked solutions, and instant results.",
+  },
+  "/science-mastery": {
+    title: "Free Science Mastery – Physics, Chemistry & Biology OMR Practice | Scaffolders Education",
+    description:
+      "Pick class, board, subject (Physics, Chemistry, Biology), chapter and topic to practise OMR MCQs with instant feedback, exam mode, and weak-area revision.",
+  },
+  "/math-mastery": {
+    title: "Free Mathematics Mastery – State, Topic & Self-Test Creator | Scaffolders Education",
+    description:
+      "Choose state/board, Maths branch, class (1–12) and topics to practise OMR MCQs with instant step-by-step solutions, timed self-tests, and weak-area analytics.",
+  },
+  "/students/mathematics": {
+    title: "Free Mathematics OMR Practice Generator (Grades 1–12) | Scaffolders Education",
+    description:
+      "Interactive Grade 1–12 Mathematics OMR worksheet generator for children with immediate answers and live scoring.",
+  },
+  "/students/science": {
+    title: "Science Mastery – Physics, Chemistry & Biology OMR Practice | Scaffolders Education",
+    description:
+      "Free student OMR practice for Physics, Chemistry & Biology across CBSE, ICSE and State Boards with Instant Learning, Exam Simulation, and topic mastery tracking.",
+  },
+  "/students/math-mastery": {
+    title: "Mathematics Mastery – State, Topic & Self-Test Hub | Scaffolders Education",
+    description:
+      "State-wise, branch-wise, class 1–12 and topic-wise Mathematics OMR practice with Instant Learning step-by-step solutions and timed Self-Test Creator.",
+  },
+  "/math-lab-generator": {
+    title: "Free Math Lab Activity Generator (Grades 1–12) | Scaffolders Education",
+    description:
+      "Generate hands-on mathematics lab activities for Grades 1–12 across CBSE, ICSE & State Boards with visual diagrams and printable activity plans.",
+  },
+  "/english-omr-master": {
+    title: "Free English OMR Competition Master (Grades 3–12) | Scaffolders Education",
+    description:
+      "Timed English OMR test generator for Grades 3–12 covering Grammar, Vocabulary, Comprehension & Olympiad styles with printable OMR sheet & key.",
+  },
+  "/math-blueprint-generator": {
+    title: "Free Mathematics Blueprint & Question Paper Generator | Scaffolders Education",
+    description:
+      "Set marks, chapters, sections and OR choices, approve a blueprint, and generate a Mathematics question paper, answer key & marking scheme.",
+  },
+  "/indian-gk": {
+    title: "Free Indian G.K – OMR Practice | Scaffolders Education",
+    description:
+      "Practise Indian General Knowledge MCQs with interactive OMR bubbles, Instant Learning remember facts, Exam Simulation mode, weak-area retry, and topic-wise analytics.",
   },
   "/lesson-plan-generator": {
     title: "Free Lesson Plan Generator for Teachers | Scaffolders Education",

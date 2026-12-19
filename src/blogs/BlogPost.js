@@ -110,12 +110,35 @@ function BlogPost() {
           → Free Mathematics Worksheet Generator (Grades 3–12)
         </Link>
 
+        <Link to="/math-mastery">
+          → Free Mathematics Mastery – State, Topic &amp; Self-Test Creator
+        </Link>
+
+        <Link to="/science-mastery">
+          → Free Science Mastery – Physics, Chemistry &amp; Biology OMR Practice
+        </Link>
+
         <Link to="/lesson-plan-generator">
           → Free Lesson Plan Generator for Teachers
         </Link>
 
         <Link to="/sainik-school-mastery">
           → Free Sainik School Entrance Mastery (Class VI & IX OMR Practice)
+        </Link>
+
+        <Link to="/math-lab-generator">
+          → Free Math Lab Activity Generator (Grades 1–12)
+        </Link>
+
+        <Link to="/english-omr-master">
+          → Free English OMR Competition Master (Grades 3–12)
+        </Link>
+
+        <Link to="/math-blueprint-generator">
+          → Free Mathematics Blueprint &amp; Question Paper Generator
+        </Link>
+        <Link to="/indian-gk">
+          → Free Indian G.K – OMR Practice (Students &amp; Sainik School)
         </Link>
 
         <Link to="/courses">

@@ -1,0 +1,223 @@
+/* Shared responsive styles for Teacher, Student & School Leadership portals */
+.se-portal {
+  background: #f5f8fa;
+  color: #16213e;
+  font-family: "Source Serif Pro", Georgia, serif;
+  min-height: 85vh;
+  padding-bottom: 56px;
+}
+
+.se-portal *,
+.se-portal *::before,
+.se-portal *::after {
+  box-sizing: border-box;
+}
+
+.se-portal-hero {
+  color: #ffffff;
+  padding: 46px 20px;
+}
+
+.se-portal-hero.teacher {
+  background: linear-gradient(135deg, #14532d 0%, #1f6b3a 100%);
+}
+
+.se-portal-hero.student {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2d4fd6 100%);
+}
+
+.se-portal-hero.school {
+  background: linear-gradient(135deg, #0f1c3a 0%, #14254a 100%);
+  border-bottom: 5px solid #b8901f;
+}
+
+.se-portal-wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.se-portal-hero h1 {
+  color: #ffffff;
+  font-size: clamp(28px, 4.5vw, 42px);
+  margin: 10px 0 12px;
+}
+
+.se-portal-hero p {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 18px;
+  max-width: 680px;
+  line-height: 1.6;
+  margin: 0 0 20px;
+}
+
+.se-portal-kicker {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffe36e;
+}
+
+.se-portal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.se-portal-btn-light {
+  display: inline-block;
+  background: #ffffff;
+  color: #16213e;
+  padding: 11px 20px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.se-portal-btn-light:hover {
+  background: #edf2f8;
+  color: #16213e;
+}
+
+.se-portal-btn-outline {
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.se-portal-btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.se-portal-sec {
+  margin-top: 38px;
+}
+
+.se-portal-sec h2 {
+  font-size: 26px;
+  color: #16213e;
+  margin: 0 0 6px;
+}
+
+.se-portal-sub {
+  color: #55627a;
+  margin: 0 0 20px;
+  font-size: 15px;
+}
+
+.se-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 20px;
+}
+
+.se-portal-card {
+  background: #ffffff;
+  border: 1px solid #dce3ee;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 14px rgba(15, 35, 65, 0.05);
+}
+
+.se-portal-card h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  color: #16213e;
+}
+
+.se-portal-card p {
+  margin: 0 0 14px;
+  color: #4b5873;
+  font-size: 14.5px;
+  line-height: 1.55;
+  flex-grow: 1;
+}
+
+.se-tag-live {
+  display: inline-block;
+  align-self: flex-start;
+  background: #dff3e5;
+  color: #17703a;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.se-tag-soon {
+  display: inline-block;
+  align-self: flex-start;
+  background: #eef2f9;
+  color: #4a5978;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.se-portal-cta {
+  display: inline-block;
+  text-align: center;
+  background: #1f6b3a;
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.se-portal-cta:hover {
+  background: #17542d;
+  color: #ffffff;
+}
+
+.se-portal-cta.blue {
+  background: #2d4fd6;
+}
+
+.se-portal-cta.blue:hover {
+  background: #213cad;
+}
+
+.se-portal-cta.navy {
+  background: #14254a;
+}
+
+.se-portal-cta.navy:hover {
+  background: #0d1933;
+}
+
+.se-portal-notice {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #2d4fd6;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 28px;
+}
+
+.se-portal-blog-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}

@@ -45,6 +45,7 @@ const blogData = [
       "Artificial Intelligence is reshaping education by enabling personalized learning, smart assessments, and data-driven teaching strategies.",
 
     category: "AI in Education",
+    audiences: ["Teachers", "AI in Education", "School Leadership"],
 
     content: `
 Artificial Intelligence (AI) is rapidly transforming the educational landscape across the world.
@@ -72,6 +73,7 @@ At Scaffolders Education, we believe that AI literacy and responsible technology
       "Modern educators must go beyond traditional teaching methods and embrace digital literacy, creativity, critical thinking, and AI-powered learning strategies.",
 
     category: "Teacher Development",
+    audiences: ["Teachers", "AI in Education", "School Leadership"],
 
     content: `
 The role of teachers has evolved dramatically in the 21st century.
@@ -99,6 +101,7 @@ At Scaffolders Education, we believe future-ready educators are built through co
       "Artificial Intelligence tools are helping educators save time, improve classroom engagement, and create smarter learning experiences for students.",
 
     category: "AI in Education",
+    audiences: ["Teachers", "AI in Education"],
 
     content: `
 Artificial Intelligence is becoming one of the most powerful technologies transforming modern education.
@@ -128,6 +131,7 @@ At Scaffolders Education, we believe teachers who understand AI tools today will
       "Online certifications are helping educators upgrade skills, improve career opportunities, and stay relevant in modern education systems.",
 
     category: "Teacher Certification",
+    audiences: ["Teachers", "AI in Education"],
 
     content: `
 The education industry is evolving rapidly, and teachers are expected to continuously upgrade their skills.
@@ -155,6 +159,7 @@ At Scaffolders Education, we believe continuous learning is essential for every 
       "ChatGPT is helping educators simplify lesson planning, generate learning materials, and create more engaging classroom experiences.",
 
     category: "AI in Education",
+    audiences: ["Teachers", "AI in Education"],
 
     content: `
 ChatGPT has quickly become one of the most widely discussed AI tools in education.
@@ -182,6 +187,7 @@ At Scaffolders Education, we encourage educators to combine human creativity wit
       "Artificial Intelligence is expected to transform Indian education through personalized learning and smarter educational systems.",
 
     category: "Future Education",
+    audiences: ["Teachers", "AI in Education", "School Leadership"],
 
     content: `
 Artificial Intelligence is gradually becoming an important part of the Indian education system.
@@ -209,6 +215,7 @@ At Scaffolders Education, we believe AI can improve educational quality, accessi
       "Future classrooms require teachers to combine technology, creativity, emotional intelligence, and innovative teaching practices.",
 
     category: "Teacher Development",
+    audiences: ["Teachers", "School Leadership"],
 
     content: `
 Education is evolving rapidly, and future classrooms require teachers to develop new skills.
@@ -235,6 +242,7 @@ At Scaffolders Education, we believe future-ready educators combine technology, 
     "Artificial Intelligence is becoming an essential skill for modern educators who want to remain effective in future classrooms.",
 
   category: "AI in Education",
+  audiences: ["Teachers", "AI in Education"],
 
   content: `
 Artificial Intelligence is no longer limited to the technology industry. It is rapidly transforming education, healthcare, business, and everyday life. Teachers who understand AI today will be better prepared for the classrooms of tomorrow.
@@ -266,6 +274,7 @@ At Scaffolders Education, we believe teachers who embrace AI today will lead the
     "AI-powered personalized learning is helping students learn at their own pace while improving engagement and academic performance.",
 
   category: "AI in Education",
+  audiences: ["Teachers", "Students", "AI in Education"],
 
   content: `
 Personalized learning is becoming one of the most important innovations in modern education. Artificial Intelligence is making it possible for teachers to provide customized learning experiences for every student.
@@ -299,6 +308,7 @@ At Scaffolders Education, we believe AI-driven personalized learning can create 
     "Data analytics is helping educational institutions make smarter decisions, improve learning outcomes, and personalize student experiences.",
 
   category: "Educational Analytics",
+  audiences: ["Teachers", "School Leadership", "Mathematics"],
 
   content: `
 Data analytics is transforming the way educational institutions understand student performance and improve learning outcomes.
@@ -332,6 +342,7 @@ At Scaffolders Education, we believe data analytics combined with AI can create 
     "Modern technologies such as AI, virtual classrooms, smart boards, and analytics are reshaping the future of education.",
 
   category: "Educational Technology",
+  audiences: ["Teachers", "School Leadership", "AI in Education"],
 
   content: `
 Technology is rapidly transforming classrooms and educational institutions across the world. Modern schools are adopting innovative digital tools to improve teaching, learning, and student engagement.
@@ -365,6 +376,7 @@ At Scaffolders Education, we believe educational technology should be used to em
     "Future-ready educators continuously learn, adapt to technology, and develop innovative teaching strategies for modern classrooms.",
 
   category: "Teacher Development",
+  audiences: ["Teachers", "AI in Education"],
 
   content: `
 The education industry is changing rapidly due to technological advancements, changing student expectations, and evolving classroom environments. Teachers must continuously adapt to remain effective and relevant.
@@ -397,6 +409,7 @@ At Scaffolders Education, we believe future-ready educators combine technology, 
     "Practical CTET preparation strategies, smart study methods, and real exam insights from an educator who has successfully cleared CTET multiple times.",
 
   category: "CTET Preparation",
+  audiences: ["Teachers", "Students", "Mathematics"],
 
   content: `
 Clearing CTET is a dream for thousands of aspiring teachers across India. However, many candidates struggle because they focus only on memorization instead of understanding concepts and exam strategy.
@@ -433,6 +446,7 @@ At Scaffolders Education, we believe future teachers can achieve success through
     "Many CTET aspirants fail not because of lack of effort, but because of common preparation mistakes that can easily be avoided.",
 
   category: "CTET Preparation",
+  audiences: ["Teachers", "Students", "Mathematics"],
 
     content: `
 Every year, thousands of candidates prepare for CTET with great dedication, yet many fail to achieve their target score because of avoidable mistakes during preparation.
@@ -469,6 +483,7 @@ At Scaffolders Education, we believe smart preparation and avoiding common mista
     "Scoring high in CTET requires smart preparation, concept clarity, revision strategy, and effective time management during the exam.",
 
   category: "CTET Preparation",
+  audiences: ["Teachers", "Students", "Mathematics"],
 
   content: `
 Scoring high marks in CTET is possible with the right preparation strategy, disciplined study habits, and conceptual understanding.
@@ -505,6 +520,7 @@ At Scaffolders Education, we believe every aspiring teacher can achieve CTET suc
     "Choosing the right CTET study material can improve preparation quality, save time, and help candidates score higher marks in the examination.",
 
   category: "CTET Preparation",
+  audiences: ["Teachers", "Students", "Mathematics"],
 
   content: `
 One of the biggest challenges faced by CTET aspirants is selecting the right study material. Many students become confused because of the large number of books, YouTube channels, coaching materials, and online resources available today.

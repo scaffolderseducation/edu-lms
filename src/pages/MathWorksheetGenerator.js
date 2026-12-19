@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { generateWorksheetLocally } from "../utils/mathWorksheetEngine";
 import "./MathWorksheetGenerator.css";
 
+const LETTERS = "ABCD";
+
 const BOARDS = [
   "CBSE",
   "ICSE",
@@ -35,27 +37,6 @@ const DIFFS = [
   "Olympiad Level",
   "Competitive Exam Level",
   "Mixed Difficulty",
-];
-
-const TYPES = [
-  "MCQ",
-  "Fill in the Blanks",
-  "True or False",
-  "Match the Following",
-  "One-Word Answer",
-  "Short Answer",
-  "Long Answer",
-  "Numerical Problem",
-  "Word Problem",
-  "Application-Based",
-  "Case Study",
-  "Assertion and Reason",
-  "Competency-Based",
-  "HOTS",
-  "Logical Reasoning",
-  "Proof-Based",
-  "Real-Life Problem",
-  "Olympiad-Style",
 ];
 
 const TOPICS_BY_BAND = {
@@ -107,19 +88,24 @@ const TOPICS_BY_BAND = {
   h: [
     "Sets",
     "Relations and functions",
+    "Inverse trigonometric functions",
     "Trigonometric functions",
     "Complex numbers",
     "Permutations and combinations",
     "Binomial theorem",
     "Sequences and series",
     "Straight lines",
+    "Conic sections",
     "Limits",
     "Derivatives",
+    "Application of derivatives",
     "Integrals",
+    "Differential equations",
     "Matrices",
     "Determinants",
-    "Vectors",
-    "Probability",
+    "Vectors and 3D geometry",
+    "Linear programming",
+    "Conditional probability",
   ],
 };
 
@@ -133,33 +119,18 @@ function getBand(gradeNum) {
 function MathWorksheetGenerator() {
   const paperRef = useRef(null);
 
+  const [studentName, setStudentName] = useState("");
   const [board, setBoard] = useState("CBSE");
   const [grade, setGrade] = useState("Grade 6");
-  const [year, setYear] = useState("2026–27");
   const [topic, setTopic] = useState("Fractions, Equivalent fractions");
   const [nq, setNq] = useState(10);
-  const [dur, setDur] = useState(30);
-  const [lang, setLang] = useState("English");
   const [diff, setDiff] = useState("Moderate");
-  const [mix, setMix] = useState({
-    Easy: 30,
-    Moderate: 40,
-    Advanced: 20,
-    Challenging: 10,
-  });
-
-  const [selectedTypes, setSelectedTypes] = useState([
-    "MCQ",
-    "Short Answer",
-    "Word Problem",
-  ]);
-  const [calc, setCalc] = useState(false);
   const [rl, setRl] = useState(true);
-  const [neg, setNeg] = useState(false);
 
   const [statusMsg, setStatusMsg] = useState(null);
   const [worksheet, setWorksheet] = useState(null);
-  const [mode, setMode] = useState("s"); // "s" student | "t" teacher
+  const [selectedAnswers, setSelectedAnswers] = useState({});
+  const [showSummary, setShowSummary] = useState(false);
 
   const gradeNum = useMemo(
     () => Number(grade.replace(/\D/g, "")) || 6,
@@ -171,14 +142,6 @@ function MathWorksheetGenerator() {
     [gradeNum]
   );
 
-  const toggleType = (typeName) => {
-    setSelectedTypes((prev) =>
-      prev.includes(typeName)
-        ? prev.filter((item) => item !== typeName)
-        : [...prev, typeName]
-    );
-  };
-
   const handleGenerate = () => {
     const trimmedTopic = topic.trim();
     if (!trimmedTopic) {
@@ -188,37 +151,26 @@ function MathWorksheetGenerator() {
       });
       return;
     }
-    if (selectedTypes.length === 0) {
-      setStatusMsg({
-        text: "Select at least one question type.",
-        kind: "warn",
-      });
-      return;
-    }
-
-    const diffText =
-      diff === "Mixed Difficulty"
-        ? `Mixed: Easy ${mix.Easy}%, Moderate ${mix.Moderate}%, Advanced ${mix.Advanced}%, Challenging ${mix.Challenging}%`
-        : diff;
 
     const cfg = {
       board,
       grade: gradeNum,
-      year,
+      year: "2026–27",
       topic: trimmedTopic,
-      diff: diffText,
+      diff,
       nq: Number(nq),
-      dur: Number(dur),
-      lang,
-      types: selectedTypes,
-      calc,
+      dur: Number(nq) * 2,
+      lang: "English",
+      types: ["MCQ"], // OMR-type 4-option MCQs for immediate bubble checking
+      calc: false,
       rl,
-      neg,
+      neg: false,
     };
 
     const generated = generateWorksheetLocally(cfg);
     setWorksheet(generated);
-    setMode("s");
+    setSelectedAnswers({});
+    setShowSummary(false);
     setStatusMsg(null);
 
     setTimeout(() => {
@@ -228,32 +180,106 @@ function MathWorksheetGenerator() {
     }, 60);
   };
 
-  const questions = worksheet?.questions || [];
-  const totalMarks = questions.reduce((acc, q) => acc + (Number(q.marks) || 0), 0);
-  const flagCount = worksheet ? Object.keys(worksheet.flags || {}).length : 0;
+  const questions = useMemo(() => worksheet?.questions || [], [worksheet]);
+  const answeredCount = Object.keys(selectedAnswers).length;
+  const totalMarks = questions.reduce(
+    (acc, q) => acc + (Number(q.marks) || 1),
+    0
+  );
 
-  // Group section headers sequentially like original
-  let lastSection = "";
+  const stats = useMemo(() => {
+    let correctCount = 0;
+    let earnedMarks = 0;
+    const bySubtopic = {};
+
+    questions.forEach((q, idx) => {
+      const chosen = selectedAnswers[idx];
+      const sub = q.subtopic || "Mathematics";
+      if (!bySubtopic[sub]) bySubtopic[sub] = [0, 0];
+      bySubtopic[sub][1] += 1;
+
+      if (chosen !== undefined) {
+        const isCorrect = String(chosen) === String(q.answer);
+        if (isCorrect) {
+          correctCount += 1;
+          earnedMarks += Number(q.marks) || 1;
+          bySubtopic[sub][0] += 1;
+        }
+      }
+    });
+
+    const pct =
+      questions.length > 0
+        ? Math.round((correctCount / questions.length) * 100)
+        : 0;
+    const reviseTopics = Object.keys(bySubtopic).filter(
+      (k) => bySubtopic[k][0] / bySubtopic[k][1] < 0.6
+    );
+
+    return { correctCount, earnedMarks, pct, bySubtopic, reviseTopics };
+  }, [questions, selectedAnswers]);
+
+  const handleChooseBubble = (qIdx, optVal) => {
+    if (selectedAnswers[qIdx] !== undefined) return;
+    const next = { ...selectedAnswers, [qIdx]: optVal };
+    setSelectedAnswers(next);
+    if (Object.keys(next).length === questions.length) {
+      setShowSummary(true);
+    }
+  };
+
+  const allAnswered =
+    questions.length > 0 && answeredCount === questions.length;
+
+  let encouragement = "Keep practising — check the step-by-step solutions below!";
+  if (stats.pct >= 80) {
+    encouragement = "Excellent work! You have mastered these concepts.";
+  } else if (stats.pct >= 50) {
+    encouragement = "Good effort! Review the highlighted explanations to get 100%.";
+  }
 
   return (
     <div className="mwg-root">
       <div className="mwg-wrap">
         <div className="mwg-noprint">
           <div className="mwg-topbar">
-            <Link to="/courses" className="mwg-back-link">
-              ← Back to Courses
-            </Link>
-            <span className="mwg-free-pill">Free Teacher & Student Tool</span>
+            <div style={{ display: "flex", gap: "14px", alignItems: "center", flexWrap: "wrap" }}>
+              <Link to="/students" className="mwg-back-link">
+                ← Back to Student Portal
+              </Link>
+              <Link to="/math-mastery" className="mwg-back-link">
+                Math Mastery (Self-Test) →
+              </Link>
+              <Link to="/science-mastery" className="mwg-back-link">
+                Science Mastery (PCB OMR) →
+              </Link>
+            </div>
+            <span className="mwg-free-pill">
+              Free OMR Practice · Instant Answers
+            </span>
           </div>
 
-          <h1>Mathematics Worksheet Generator</h1>
+          <h1>Mathematics OMR Practice Generator</h1>
           <p className="mwg-sub">
-            Scaffolders Education · Grades 3–12 · Printable Student Worksheet &
-            Verified Teacher Answer Key
+            Scaffolders Education · Grades 1–12 · Click any OMR bubble (A–D) to
+            see the immediate answer, solution, and your live score!
           </p>
 
           <div className="mwg-card">
             <div className="mwg-grid">
+              <div>
+                <label className="mwg-lbl" htmlFor="mwg-student-name">
+                  Student name (optional)
+                </label>
+                <input
+                  id="mwg-student-name"
+                  type="text"
+                  placeholder="Enter your name"
+                  value={studentName}
+                  onChange={(e) => setStudentName(e.target.value)}
+                />
+              </div>
+
               <div>
                 <label className="mwg-lbl" htmlFor="mwg-board">
                   Education board
@@ -280,24 +306,12 @@ function MathWorksheetGenerator() {
                   value={grade}
                   onChange={(e) => setGrade(e.target.value)}
                 >
-                  {[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((g) => (
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((g) => (
                     <option key={g} value={`Grade ${g}`}>
                       Grade {g}
                     </option>
                   ))}
                 </select>
-              </div>
-
-              <div>
-                <label className="mwg-lbl" htmlFor="mwg-year">
-                  Academic year
-                </label>
-                <input
-                  id="mwg-year"
-                  type="text"
-                  value={year}
-                  onChange={(e) => setYear(e.target.value)}
-                />
               </div>
 
               <div>
@@ -308,7 +322,7 @@ function MathWorksheetGenerator() {
                   id="mwg-topic"
                   type="text"
                   list="mwg-topic-list"
-                  placeholder="e.g. Fractions, Equivalent fractions"
+                  placeholder="e.g. Fractions, Percentage"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                 />
@@ -337,38 +351,6 @@ function MathWorksheetGenerator() {
               </div>
 
               <div>
-                <label className="mwg-lbl" htmlFor="mwg-dur">
-                  Duration (minutes)
-                </label>
-                <select
-                  id="mwg-dur"
-                  value={dur}
-                  onChange={(e) => setDur(Number(e.target.value))}
-                >
-                  {[15, 20, 30, 45, 60, 90, 120].map((d) => (
-                    <option key={d} value={d}>
-                      {d}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="mwg-lbl" htmlFor="mwg-lang">
-                  Language
-                </label>
-                <select
-                  id="mwg-lang"
-                  value={lang}
-                  onChange={(e) => setLang(e.target.value)}
-                >
-                  <option value="English">English</option>
-                  <option value="Hindi">Hindi</option>
-                  <option value="Telugu">Telugu</option>
-                </select>
-              </div>
-
-              <div>
                 <label className="mwg-lbl" htmlFor="mwg-diff">
                   Difficulty
                 </label>
@@ -386,76 +368,38 @@ function MathWorksheetGenerator() {
               </div>
             </div>
 
-            {diff === "Mixed Difficulty" && (
-              <div className="mwg-grid" style={{ marginTop: "10px" }}>
-                {Object.keys(mix).map((level) => (
-                  <div key={level}>
-                    <label className="mwg-lbl">{level} %</label>
-                    <input
-                      type="number"
-                      min={0}
-                      max={100}
-                      value={mix[level]}
-                      onChange={(e) =>
-                        setMix((prev) => ({
-                          ...prev,
-                          [level]: Number(e.target.value),
-                        }))
-                      }
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <label className="mwg-lbl" style={{ marginTop: "12px" }}>
-              Question types
-            </label>
-            <div className="mwg-chips">
-              {TYPES.map((t) => (
-                <label key={t}>
-                  <input
-                    type="checkbox"
-                    checked={selectedTypes.includes(t)}
-                    onChange={() => toggleType(t)}
-                  />
-                  {t}
-                </label>
-              ))}
-            </div>
-
-            <div className="mwg-chips" style={{ marginTop: "10px" }}>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={calc}
-                  onChange={(e) => setCalc(e.target.checked)}
-                />
-                Calculator allowed
-              </label>
+            <div className="mwg-chips" style={{ marginTop: "12px" }}>
               <label>
                 <input
                   type="checkbox"
                   checked={rl}
                   onChange={(e) => setRl(e.target.checked)}
                 />
-                Real-life contexts
-              </label>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={neg}
-                  onChange={(e) => setNeg(e.target.checked)}
-                />
-                Negative marking
+                Include real-life word problems
               </label>
             </div>
 
-            <p style={{ margin: "14px 0 0" }}>
+            <div style={{ marginTop: "14px", display: "flex", gap: "10px", flexWrap: "wrap" }}>
               <button type="button" onClick={handleGenerate}>
-                Generate mathematics worksheet
+                Generate OMR practice worksheet
               </button>
-            </p>
+              <Link
+                to="/teachers/worksheet-generator"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  padding: "10px 14px",
+                  borderRadius: "8px",
+                  border: "1px solid #d9deea",
+                  color: "#2d4fd6",
+                  fontWeight: 600,
+                  textDecoration: "none",
+                  background: "#ffffff",
+                }}
+              >
+                Need a Teacher QP Worksheet? →
+              </Link>
+            </div>
 
             {statusMsg && (
               <div className={`mwg-msg ${statusMsg.kind || ""}`}>
@@ -467,212 +411,178 @@ function MathWorksheetGenerator() {
 
         {worksheet && (
           <div>
-            <div className="mwg-tabs mwg-noprint">
-              <button
-                type="button"
-                className={mode === "s" ? "" : "mwg-sec"}
-                onClick={() => setMode("s")}
-              >
-                Student copy
-              </button>
-              <button
-                type="button"
-                className={mode === "t" ? "" : "mwg-sec"}
-                onClick={() => setMode("t")}
-              >
-                Teacher copy + answer key
-              </button>
-              <button
-                type="button"
-                className="mwg-sec"
-                onClick={() => window.print()}
-              >
-                Print / Save as PDF
-              </button>
+            {/* LIVE OMR SCORE BAR */}
+            <div className="mwg-score-bar mwg-noprint" aria-live="polite">
+              <div>
+                <strong>
+                  Answered {answeredCount} of {questions.length}
+                </strong>{" "}
+                &bull; Score: <strong>{stats.earnedMarks}</strong> /{" "}
+                {totalMarks} ({stats.pct}%)
+              </div>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  onClick={() => setShowSummary(true)}
+                  style={{
+                    background: "#ffd700",
+                    color: "#16213e",
+                    borderColor: "#ffd700",
+                    padding: "6px 12px",
+                  }}
+                >
+                  Show Result Summary
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedAnswers({});
+                    setShowSummary(false);
+                  }}
+                  style={{
+                    background: "transparent",
+                    color: "#ffffff",
+                    borderColor: "#ffffff",
+                    padding: "6px 12px",
+                  }}
+                >
+                  Reset OMR
+                </button>
+                <button
+                  type="button"
+                  onClick={() => window.print()}
+                  style={{
+                    background: "transparent",
+                    color: "#ffffff",
+                    borderColor: "#ffffff",
+                    padding: "6px 12px",
+                  }}
+                >
+                  Print
+                </button>
+              </div>
             </div>
 
-            <div className="mwg-msg mwg-noprint">
-              <span
-                className={
-                  worksheet.verified && flagCount === 0
-                    ? "mwg-okc"
-                    : "mwg-warn"
-                }
-              >
-                {worksheet.verified
-                  ? flagCount > 0
-                    ? `${flagCount} question(s) flagged for teacher review. `
-                    : "Independent re-solve agreed on every question. "
-                  : "Automatic verification could not run: review all answers. "}
-              </span>
-              <span>
-                Teachers should review answers and syllabus alignment before
-                classroom use. {worksheet.note}
-              </span>
-            </div>
+            {/* RESULT CARD */}
+            {(showSummary || allAnswered) && (
+              <div className="mwg-result-card" aria-live="polite">
+                <h2 style={{ color: "#127a46", marginTop: 0 }}>
+                  🎉 Your OMR Result: {stats.correctCount} / {questions.length}{" "}
+                  Correct ({stats.pct}%)
+                </h2>
+                <p style={{ margin: "0 0 10px" }}>{encouragement}</p>
+                <div style={{ fontSize: "0.93rem", color: "#333" }}>
+                  {Object.entries(stats.bySubtopic).map(([topicName, [c, tot]]) => (
+                    <div key={topicName}>
+                      {topicName}: <strong>{c}</strong> of {tot}
+                    </div>
+                  ))}
+                </div>
+                {stats.reviseTopics.length > 0 && (
+                  <p style={{ margin: "10px 0 0", color: "#b45309", fontWeight: 600 }}>
+                    Revise next: {stats.reviseTopics.join(", ")}
+                  </p>
+                )}
+              </div>
+            )}
 
             <div className="mwg-paper" ref={paperRef}>
               <div className="mwg-br">SCAFFOLDERS EDUCATION</div>
-              <h3>{worksheet.title}</h3>
+              <h3>{worksheet.title} (OMR Practice)</h3>
 
               <div className="mwg-meta">
                 <div>
-                  <b>Board: </b>
-                  {worksheet.cfg.board}
+                  <b>Student: </b>
+                  {studentName.trim() || "Learner"}
                 </div>
                 <div>
-                  <b>Grade: </b>
-                  {worksheet.cfg.grade}
-                </div>
-                <div>
-                  <b>Academic year: </b>
-                  {worksheet.cfg.year}
-                </div>
-                <div>
-                  <b>Subject: </b>Mathematics
-                </div>
-                <div>
-                  <b>Chapter: </b>
-                  {worksheet.chapter}
+                  <b>Grade &amp; Board: </b>
+                  Grade {worksheet.cfg.grade} ({worksheet.cfg.board})
                 </div>
                 <div>
                   <b>Topics: </b>
                   {worksheet.cfg.topic}
                 </div>
                 <div>
-                  <b>Difficulty: </b>
-                  {worksheet.cfg.diff}
+                  <b>Total Marks: </b>
+                  {totalMarks} ({questions.length} OMR MCQs)
                 </div>
-                <div>
-                  <b>Duration: </b>
-                  {worksheet.cfg.dur} minutes
-                </div>
-                <div>
-                  <b>Total marks: </b>
-                  {totalMarks}
-                </div>
-                <div>
-                  <b>Mode: </b>
-                  {mode === "s" ? "Student copy" : "Teacher copy"}
-                </div>
-                {mode === "s" && (
-                  <>
-                    <div>
-                      <b>Name: </b>______________________
-                    </div>
-                    <div>
-                      <b>Student ID / Date: </b>______________
-                    </div>
-                  </>
-                )}
-              </div>
-
-              <div>
-                <b>Instructions: </b>
-                Read each question carefully. Show all working. Write units
-                where needed.{" "}
-                {worksheet.cfg.calc
-                  ? "Calculators are allowed."
-                  : "Calculators are not allowed."}
-                {worksheet.cfg.neg
-                  ? " Negative marking applies to objective questions."
-                  : ""}
               </div>
 
               {questions.map((q, idx) => {
-                const showSectionHeader = q.section !== lastSection;
-                if (showSectionHeader) lastSection = q.section;
-                const isFlagged =
-                  Boolean(worksheet.flags?.[q.id]) || !worksheet.verified;
+                const chosen = selectedAnswers[idx];
+                const isAnswered = chosen !== undefined;
+                const isCorrect = isAnswered && String(chosen) === String(q.answer);
+                const correctIdx = (q.options || []).indexOf(q.answer);
 
                 return (
-                  <React.Fragment key={q.id}>
-                    {showSectionHeader && (
-                      <div className="mwg-sec-h">{q.section}</div>
-                    )}
-                    <div className="mwg-q">
-                      <span className="mwg-m">
-                        [{q.marks} {q.marks === 1 ? "mark" : "marks"}]
-                      </span>
-                      <span>
-                        {idx + 1}. {q.text}
-                      </span>
+                  <div key={q.id} className="mwg-q">
+                    <span className="mwg-m">
+                      [{q.marks} {q.marks === 1 ? "mark" : "marks"}]
+                    </span>
+                    <span>
+                      <b>{idx + 1}.</b> {q.text}
+                    </span>
 
-                      {q.options && q.options.length > 0 ? (
-                        <div className="mwg-opts">
-                          {q.options.map((optText, j) => (
-                            <div key={j}>
-                              ({"abcd"[j]}) {optText.replace(/^\(?[a-dA-D][).]\s*/, "")}
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        mode === "s" &&
-                        q.type !== "True or False" &&
-                        Array.from({ length: q.marks >= 3 ? 3 : 1 }).map(
-                          (_, k) => <div key={k} className="mwg-lines" />
-                        )
-                      )}
-
-                      {mode === "t" && (
-                        <div
-                          className={`mwg-ans${isFlagged ? " mwg-flag" : ""}`}
-                        >
-                          <div>
-                            <b>Answer: </b>
-                            {q.answer}
-                          </div>
-                          {isFlagged && (
-                            <div className="mwg-warn">
-                              ⚠ Needs teacher review
-                              {worksheet.flags?.[q.id]
-                                ? `: ${worksheet.flags[q.id]}`
-                                : ""}
-                            </div>
-                          )}
-                          {q.formula && (
-                            <div>
-                              <b>Formula: </b>
-                              {q.formula}
-                            </div>
-                          )}
-                          {q.steps && q.steps.length > 0 && (
-                            <div>
-                              <b>Solution:</b>
-                              <ol>
-                                {q.steps.map((st, sIdx) => (
-                                  <li key={sIdx}>{st}</li>
-                                ))}
-                              </ol>
-                            </div>
-                          )}
-                          {q.mistakes && q.mistakes.length > 0 && (
-                            <div>
-                              <b>Common mistakes: </b>
-                              {q.mistakes.join("; ")}
-                            </div>
-                          )}
-                          {q.marking && (
-                            <div>
-                              <b>Marking scheme: </b>
-                              {q.marking}
-                            </div>
-                          )}
-                          <div style={{ opacity: 0.72 }}>
-                            Difficulty: {q.difficulty} · Subtopic: {q.subtopic}
-                          </div>
-                        </div>
-                      )}
+                    <div className="mwg-omr-grid">
+                      {(q.options || []).map((optText, j) => {
+                        const cleanOpt = optText.replace(
+                          /^\(?[a-dA-D][).]\s*/,
+                          ""
+                        );
+                        let optClass = "mwg-omr-opt";
+                        if (isAnswered) {
+                          if (optText === q.answer) optClass += " ok";
+                          else if (optText === chosen) optClass += " no";
+                        }
+                        return (
+                          <button
+                            key={j}
+                            type="button"
+                            className={optClass}
+                            disabled={isAnswered}
+                            aria-pressed={chosen === optText}
+                            onClick={() => handleChooseBubble(idx, optText)}
+                          >
+                            <span className="mwg-bub">{LETTERS[j]}</span>
+                            <span>{cleanOpt}</span>
+                          </button>
+                        );
+                      })}
                     </div>
-                  </React.Fragment>
+
+                    {isAnswered && (
+                      <div className={`mwg-ans${isCorrect ? "" : " wrong"}`}>
+                        <div>
+                          <b>
+                            {isCorrect
+                              ? "✓ Correct!"
+                              : `✗ Incorrect. Correct answer: (${
+                                  LETTERS[correctIdx >= 0 ? correctIdx : 0]
+                                }) ${q.answer}`}
+                          </b>
+                        </div>
+                        {q.formula && (
+                          <div>
+                            <b>Formula: </b>
+                            {q.formula}
+                          </div>
+                        )}
+                        {q.steps && q.steps.length > 0 && (
+                          <div>
+                            <b>Worked Solution:</b>
+                            <ol>
+                              {q.steps.map((st, sIdx) => (
+                                <li key={sIdx}>{st}</li>
+                              ))}
+                            </ol>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
-
-              {mode === "s" && (
-                <div style={{ textAlign: "center", marginTop: "18px" }}>
-                  — End of worksheet —
-                </div>
-              )}
             </div>
           </div>
         )}

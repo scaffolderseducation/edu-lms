@@ -11,6 +11,8 @@ import logo from "./assets/scaffolders-logo.png";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Terms from "./pages/Terms";
 import RefundPolicy from "./pages/RefundPolicy";
+import ErrorBoundary from "./components/ErrorBoundary";
+import { lazyWithRetry } from "./utils/lazyWithRetry";
 
 import HomePage from "./pages/HomePage";
 
@@ -18,42 +20,67 @@ import HomePage from "./pages/HomePage";
 
 
 
-const Login = React.lazy(() => import("./pages/Login"));
-const Signup = React.lazy(() => import("./pages/Signup"));
-const Dashboard = React.lazy(() => import("./pages/Dashboard"));
-const Quiz = React.lazy(() => import("./pages/Quiz"));
-const Certificate = React.lazy(() => import("./pages/Certificate"));
-const PaymentPage = React.lazy(() => import("./pages/PaymentPage"));
-const PaymentSuccess = React.lazy(() => import("./pages/PaymentSuccess"));
-const ModulePage = React.lazy(() => import("./pages/ModulePage"));
-const CTETPage = React.lazy(() => import("./pages/CTETPage"));
-const CTETMastery = React.lazy(() => import("./pages/CTETMastery"));
-const MathWorksheetGenerator = React.lazy(() =>
+const Login = lazyWithRetry(() => import("./pages/Login"));
+const Signup = lazyWithRetry(() => import("./pages/Signup"));
+const Dashboard = lazyWithRetry(() => import("./pages/Dashboard"));
+const Quiz = lazyWithRetry(() => import("./pages/Quiz"));
+const Certificate = lazyWithRetry(() => import("./pages/Certificate"));
+const PaymentPage = lazyWithRetry(() => import("./pages/PaymentPage"));
+const PaymentSuccess = lazyWithRetry(() => import("./pages/PaymentSuccess"));
+const ModulePage = lazyWithRetry(() => import("./pages/ModulePage"));
+const CTETPage = lazyWithRetry(() => import("./pages/CTETPage"));
+const CTETMastery = lazyWithRetry(() => import("./pages/CTETMastery"));
+const MathWorksheetGenerator = lazyWithRetry(() =>
   import("./pages/MathWorksheetGenerator")
 );
-const LessonPlanGenerator = React.lazy(() =>
+const TeacherMathWorksheetGenerator = lazyWithRetry(() =>
+  import("./pages/TeacherMathWorksheetGenerator")
+);
+const LessonPlanGenerator = lazyWithRetry(() =>
   import("./pages/LessonPlanGenerator")
 );
-const AptitudePage = React.lazy(() => import("./pages/AptitudePage"));
-const SainikSchoolPage = React.lazy(() => import("./pages/SainikSchoolPage"));
-const SainikSchoolMastery = React.lazy(() =>
+const MathLabGenerator = lazyWithRetry(() =>
+  import("./pages/MathLabGenerator")
+);
+const EnglishOmrMaster = lazyWithRetry(() =>
+  import("./pages/EnglishOmrMaster")
+);
+const MathBlueprintGenerator = lazyWithRetry(() =>
+  import("./pages/MathBlueprintGenerator")
+);
+const IndianGkPractice = lazyWithRetry(() =>
+  import("./pages/IndianGkPractice")
+);
+const ScienceMastery = lazyWithRetry(() =>
+  import("./pages/ScienceMastery")
+);
+const MathMastery = lazyWithRetry(() =>
+  import("./pages/MathMastery")
+);
+const AptitudePage = lazyWithRetry(() => import("./pages/AptitudePage"));
+const SainikSchoolPage = lazyWithRetry(() => import("./pages/SainikSchoolPage"));
+const SainikSchoolMastery = lazyWithRetry(() =>
   import("./pages/SainikSchoolMastery")
 );
 
 
-const AdminUpload = React.lazy(() => import("./AdminUpload"));
-const ModuleWrapper = React.lazy(() => import("./pages/ModuleWrapper"));
-const TestLogin = React.lazy(() => import("./TestLogin"));
+const AdminUpload = lazyWithRetry(() => import("./AdminUpload"));
+const ModuleWrapper = lazyWithRetry(() => import("./pages/ModuleWrapper"));
+const TestLogin = lazyWithRetry(() => import("./TestLogin"));
 
 // Pages
-const Courses = React.lazy(() => import("./pages/Courses"));
-const About = React.lazy(() => import("./pages/About"));
-const Contact = React.lazy(() => import("./pages/Contact"));
+const Courses = lazyWithRetry(() => import("./pages/Courses"));
+const TeacherPortal = lazyWithRetry(() => import("./pages/TeacherPortal"));
+const StudentPortal = lazyWithRetry(() => import("./pages/StudentPortal"));
+const SchoolLeadership = lazyWithRetry(() => import("./pages/SchoolLeadership"));
+const About = lazyWithRetry(() => import("./pages/About"));
+const Contact = lazyWithRetry(() => import("./pages/Contact"));
 
 // Policies
 
 // ✅ Dynamic Blog System
-const BlogPost = React.lazy(() => import("./blogs/BlogPost"));
+const Blog = lazyWithRetry(() => import("./blogs/Blog"));
+const BlogPost = lazyWithRetry(() => import("./blogs/BlogPost"));
 
 function App() {
   return (
@@ -62,6 +89,7 @@ function App() {
       <SeoManager />
       <Header />
 
+      <ErrorBoundary>
       <Suspense
         fallback={
           <div className="loader-container">
@@ -81,11 +109,54 @@ function App() {
       >
         <Routes>
 
-          {/* ⭐ Home */}
+          {/* ⭐ Home & Two Main Entrances */}
           <Route path="/" element={<HomePage />} />
+          <Route path="/teachers" element={<TeacherPortal />} />
+          <Route
+            path="/teachers/lesson-plan-generator"
+            element={<LessonPlanGenerator />}
+          />
+          <Route
+            path="/teachers/worksheet-generator"
+            element={<TeacherMathWorksheetGenerator />}
+          />
+          <Route
+            path="/teacher-math-worksheet-generator"
+            element={<TeacherMathWorksheetGenerator />}
+          />
+          <Route
+            path="/teachers/math-lab-generator"
+            element={<MathLabGenerator />}
+          />
+          <Route
+            path="/teachers/blueprint-generator"
+            element={<MathBlueprintGenerator />}
+          />
+          <Route path="/students" element={<StudentPortal />} />
+          <Route
+            path="/students/mathematics"
+            element={<MathWorksheetGenerator />}
+          />
+          <Route
+            path="/students/math-mastery"
+            element={<MathMastery />}
+          />
+          <Route
+            path="/students/science"
+            element={<ScienceMastery />}
+          />
+          <Route
+            path="/students/english-omr"
+            element={<EnglishOmrMaster />}
+          />
+          <Route
+            path="/students/indian-gk"
+            element={<IndianGkPractice />}
+          />
+          <Route path="/school-leadership" element={<SchoolLeadership />} />
 
           {/* ✅ Blog System */}
-          <Route path="/blog" element={<HomePage />} />
+          <Route path="/blog" element={<Blog />} />
 
           <Route
             path="/blog/:slug"
@@ -107,6 +178,30 @@ function App() {
           <Route
             path="/lesson-plan-generator"
             element={<LessonPlanGenerator />}
+          />
+          <Route
+            path="/math-lab-generator"
+            element={<MathLabGenerator />}
+          />
+          <Route
+            path="/english-omr-master"
+            element={<EnglishOmrMaster />}
+          />
+          <Route
+            path="/math-blueprint-generator"
+            element={<MathBlueprintGenerator />}
+          />
+          <Route
+            path="/indian-gk"
+            element={<IndianGkPractice />}
+          />
+          <Route
+            path="/science-mastery"
+            element={<ScienceMastery />}
+          />
+          <Route
+            path="/math-mastery"
+            element={<MathMastery />}
           />
 
           <Route
@@ -242,6 +337,7 @@ function App() {
 
         </Routes>
       </Suspense>
+      </ErrorBoundary>
 
       <Footer />
     </Router>

@@ -14,6 +14,9 @@ import { auth, db } from "../firebase";
 import modulesList from "../modulesList";
 import logo from "../assets/scaffolders-logo.png";
 
+// Promotional free-access mode: all courses, modules, and certificates unlocked without charge
+const FREE_ACCESS_FOR_ALL = true;
+
 function resolveName(email, existingName) {
   if (existingName && existingName.trim()) return existingName.trim();
   if (!email) return "Learner";
@@ -130,7 +133,7 @@ function Dashboard() {
 
   // ✅ HANDLE MODULE ACCESS
   const handleModuleAccess = (id) => {
-    if (!entryPaid) {
+    if (!FREE_ACCESS_FOR_ALL && !entryPaid) {
       alert("⚠️ Please pay the entry fee first.");
       navigate("/payment");
     } else {
@@ -142,6 +145,10 @@ function Dashboard() {
   const handleCertificatePayment = () => {
     if (!quizCompleted) {
       alert("Complete all modules first.");
+      return;
+    }
+    if (FREE_ACCESS_FOR_ALL) {
+      navigate("/certificate");
       return;
     }
     navigate("/payment?type=certificate");
@@ -199,27 +206,42 @@ function Dashboard() {
             </p>
           )}
 
-          {/* ENTRY PAYMENT */}
-          {!entryPaid && (
-            <>
-              <h3 style={styles.sectionTitle}>
-                Entry Fee:{" "}
-                {user?.country === "India"
-                  ? "₹99"
-                  : "$10"}
-              </h3>
+          {/* ENTRY PAYMENT / FREE ACCESS BANNER */}
+          {FREE_ACCESS_FOR_ALL ? (
+            <div
+              style={{
+                background: "#e8f5e9",
+                color: "#1b5e20",
+                padding: "12px 16px",
+                borderRadius: "10px",
+                fontWeight: "600",
+                marginBottom: "18px",
+              }}
+            >
+              🎉 All courses, modules, and certificates are currently FREE for all learners!
+            </div>
+          ) : (
+            !entryPaid && (
+              <>
+                <h3 style={styles.sectionTitle}>
+                  Entry Fee:{" "}
+                  {user?.country === "India"
+                    ? "₹99"
+                    : "$10"}
+                </h3>
 
-              <button
-                style={styles.primaryButton}
-                onClick={() => navigate("/payment")}
-              >
-                Pay Entry Fee
-              </button>
-            </>
+                <button
+                  style={styles.primaryButton}
+                  onClick={() => navigate("/payment")}
+                >
+                  Pay Entry Fee
+                </button>
+              </>
+            )
           )}
 
           {/* MODULES */}
-          {entryPaid && (
+          {(FREE_ACCESS_FOR_ALL || entryPaid) && (
             <>
               <h3 style={styles.sectionTitle}>
                 📘 Available Modules
@@ -248,7 +270,7 @@ function Dashboard() {
           )}
 
           {/* CERTIFICATE */}
-          {quizCompleted && !certificatePaid && (
+          {!FREE_ACCESS_FOR_ALL && quizCompleted && !certificatePaid && (
             <>
               <h3 style={styles.sectionTitle}>
                 Certificate Fee
@@ -264,7 +286,7 @@ function Dashboard() {
           )}
 
           {/* VIEW CERTIFICATE */}
-          {certificatePaid && (
+          {(FREE_ACCESS_FOR_ALL ? quizCompleted || certificatePaid : certificatePaid) && (
             <button
               style={styles.viewButton}
               onClick={handleViewCertificate}

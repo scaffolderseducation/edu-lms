@@ -68,20 +68,36 @@ function SainikSchoolPage() {
             optional timed mode, instant scoring, worked solutions, and topic revision guidance — free for all students.
           </p>
         </div>
-        <Link
-          to="/sainik-school-mastery"
-          style={{
-            background: "#14254a",
-            color: "#ffffff",
-            padding: "13px 22px",
-            borderRadius: "10px",
-            fontWeight: "700",
-            fontSize: "15px",
-            textDecoration: "none",
-          }}
-        >
-          Open Sainik School Mastery →
-        </Link>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
+          <Link
+            to="/sainik-school-mastery"
+            style={{
+              background: "#14254a",
+              color: "#ffffff",
+              padding: "13px 22px",
+              borderRadius: "10px",
+              fontWeight: "700",
+              fontSize: "15px",
+              textDecoration: "none",
+            }}
+          >
+            Open Sainik School Mastery →
+          </Link>
+          <Link
+            to="/indian-gk"
+            style={{
+              background: "#145374",
+              color: "#ffffff",
+              padding: "13px 22px",
+              borderRadius: "10px",
+              fontWeight: "700",
+              fontSize: "15px",
+              textDecoration: "none",
+            }}
+          >
+            Indian G.K OMR Practice →
+          </Link>
+        </div>
       </div>
 
       <div

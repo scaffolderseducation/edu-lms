@@ -2,14 +2,30 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import blogData from "./blogData";
 
+const FILTER_OPTIONS = [
+  "All",
+  "Teachers",
+  "Students",
+  "Mathematics",
+  "AI in Education",
+  "School Leadership",
+];
+
 function Blog() {
   const [search, setSearch] = useState("");
+  const [activeFilter, setActiveFilter] = useState("All");
 
-  const filteredBlogs = blogData.filter(
-    (blog) =>
+  const filteredBlogs = blogData.filter((blog) => {
+    const matchesSearch =
       blog.title.toLowerCase().includes(search.toLowerCase()) ||
-      blog.category.toLowerCase().includes(search.toLowerCase())
-  );
+      blog.category.toLowerCase().includes(search.toLowerCase()) ||
+      blog.excerpt.toLowerCase().includes(search.toLowerCase());
+    const matchesFilter =
+      activeFilter === "All" ||
+      blog.category === activeFilter ||
+      (blog.audiences || []).includes(activeFilter);
+    return matchesSearch && matchesFilter;
+  });
 
   return (
     <div style={styles.container}>
@@ -32,6 +48,23 @@ function Blog() {
             onChange={(e) => setSearch(e.target.value)}
             style={styles.searchInput}
           />
+        </div>
+
+        <div style={styles.filterRow}>
+          {FILTER_OPTIONS.map((opt) => (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => setActiveFilter(opt)}
+              style={{
+                ...styles.filterChip,
+                background: activeFilter === opt ? "#1b5e20" : "#ffffff",
+                color: activeFilter === opt ? "#ffffff" : "#1b5e20",
+              }}
+            >
+              {opt}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -132,13 +165,28 @@ const styles = {
     boxShadow: "0 4px 10px rgba(0,0,0,0.05)",
   },
 
-  /* 4 BLOGS PER ROW */
+  /* RESPONSIVE GRID */
   grid: {
     display: "grid",
-    gridTemplateColumns: "repeat(4, 1fr)",
+    gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
     gap: "28px",
-    maxWidth: "1500px",
+    maxWidth: "1400px",
     margin: "0 auto",
+  },
+  filterRow: {
+    display: "flex",
+    flexWrap: "wrap",
+    justifyContent: "center",
+    gap: "10px",
+    marginTop: "16px",
+  },
+  filterChip: {
+    padding: "8px 16px",
+    borderRadius: "999px",
+    border: "1px solid #1b5e20",
+    fontSize: "14px",
+    fontWeight: "600",
+    cursor: "pointer",
   },
 
   card: {

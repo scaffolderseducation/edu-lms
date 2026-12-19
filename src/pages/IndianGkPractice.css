@@ -1,0 +1,395 @@
+/* Scoped styles for Indian G.K – OMR Practice */
+.igk-root {
+  --igk-bg: #f6f4ee;
+  --igk-card: #ffffff;
+  --igk-tx: #1f2430;
+  --igk-mu: #667085;
+  --igk-bd: #d9d6cc;
+  --igk-pr: #d9641f;
+  --igk-ok: #1e9d5a;
+  --igk-okb: #dff5e8;
+  --igk-bad: #d64045;
+  --igk-badb: #fde4e4;
+  --igk-sel: #e8eefc;
+
+  background: var(--igk-bg);
+  color: var(--igk-tx);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 85vh;
+  padding-bottom: 36px;
+}
+
+.igk-root *,
+.igk-root *::before,
+.igk-root *::after {
+  box-sizing: border-box;
+}
+
+.igk-w {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.igk-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.igk-back-link {
+  background: #ffffff;
+  color: var(--igk-pr);
+  border: 1px solid var(--igk-bd);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.igk-free-pill {
+  background: var(--igk-pr);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.igk-root h1 {
+  font-size: 26px;
+  margin: 4px 0;
+  color: var(--igk-tx);
+}
+
+.igk-root h1 span {
+  color: var(--igk-pr);
+}
+
+.igk-root h2 {
+  font-size: 18px;
+  margin: 18px 0 8px;
+  color: var(--igk-tx);
+}
+
+.igk-card {
+  background: var(--igk-card);
+  border: 1px solid var(--igk-bd);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.igk-mu {
+  color: var(--igk-mu);
+  font-size: 14px;
+}
+
+.igk-root label {
+  display: block;
+  font-size: 13px;
+  color: var(--igk-mu);
+  margin: 10px 0 3px;
+  font-weight: 600;
+}
+
+.igk-root select {
+  width: 100%;
+  padding: 11px;
+  border-radius: 10px;
+  border: 1px solid var(--igk-bd);
+  background: var(--igk-card);
+  color: var(--igk-tx);
+  font-size: 16px;
+}
+
+.igk-g2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .igk-g2,
+  .igk-modes {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.igk-root button.igk-btn {
+  border: 0;
+  background: var(--igk-pr);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 16px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.igk-root button.igk-btn:hover:not(:disabled) {
+  background: #bf5315;
+}
+
+.igk-root button.igk-btn.s {
+  background: transparent;
+  color: var(--igk-tx);
+  border: 1px solid var(--igk-bd);
+}
+
+.igk-root button.igk-btn.s:hover:not(:disabled) {
+  background: #eceae2;
+}
+
+.igk-root button.igk-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.igk-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.igk-row .igk-btn {
+  flex: 1;
+}
+
+.igk-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.igk-mode {
+  border: 2px solid var(--igk-bd);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  background: var(--igk-card);
+  text-align: left;
+}
+
+.igk-mode.on {
+  border-color: var(--igk-pr);
+  background: var(--igk-sel);
+}
+
+.igk-mode b {
+  display: block;
+  color: var(--igk-tx);
+}
+
+.igk-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.igk-badge {
+  background: var(--igk-sel);
+  padding: 3px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.igk-bar {
+  height: 6px;
+  background: var(--igk-bd);
+  border-radius: 9px;
+  margin: 8px 0;
+  overflow: hidden;
+}
+
+.igk-bar i {
+  display: block;
+  height: 100%;
+  background: var(--igk-pr);
+}
+
+.igk-q {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 10px 0 14px;
+}
+
+.igk-root button.igk-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  margin: 8px 0;
+  border: 2px solid var(--igk-bd);
+  border-radius: 12px;
+  background: var(--igk-card);
+  color: var(--igk-tx);
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  min-height: 56px;
+}
+
+.igk-root button.igk-opt:hover:not(:disabled) {
+  border-color: var(--igk-pr);
+  background: var(--igk-card);
+}
+
+.igk-bub {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--igk-mu);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.igk-root button.igk-opt.sel {
+  border-color: var(--igk-pr);
+  background: var(--igk-sel);
+}
+
+.igk-root button.igk-opt.sel .igk-bub {
+  background: var(--igk-pr);
+  border-color: var(--igk-pr);
+  color: #ffffff;
+}
+
+.igk-root button.igk-opt.ok {
+  border-color: var(--igk-ok);
+  background: var(--igk-okb);
+}
+
+.igk-root button.igk-opt.ok .igk-bub {
+  background: var(--igk-ok);
+  border-color: var(--igk-ok);
+  color: #ffffff;
+}
+
+.igk-root button.igk-opt.bad {
+  border-color: var(--igk-bad);
+  background: var(--igk-badb);
+}
+
+.igk-root button.igk-opt.bad .igk-bub {
+  background: var(--igk-bad);
+  border-color: var(--igk-bad);
+  color: #ffffff;
+}
+
+.igk-fb {
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+.igk-fb.ok {
+  background: var(--igk-okb);
+}
+
+.igk-fb.bad {
+  background: var(--igk-badb);
+}
+
+.igk-fb b.h {
+  font-size: 17px;
+}
+
+.igk-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.igk-root .igk-nav button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--igk-bd);
+  background: var(--igk-card);
+  color: var(--igk-tx);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.igk-root .igk-nav button.a {
+  background: var(--igk-sel);
+  border-color: var(--igk-pr);
+}
+
+.igk-root .igk-nav button.ok {
+  background: var(--igk-ok);
+  border-color: var(--igk-ok);
+  color: #ffffff;
+}
+
+.igk-root .igk-nav button.bad {
+  background: var(--igk-bad);
+  border-color: var(--igk-bad);
+  color: #ffffff;
+}
+
+.igk-root .igk-nav button.cur {
+  outline: 3px solid var(--igk-pr);
+  outline-offset: 1px;
+}
+
+.igk-st {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.igk-st div {
+  background: var(--igk-bg);
+  border-radius: 10px;
+  padding: 10px;
+  text-align: center;
+}
+
+.igk-st b {
+  display: block;
+  font-size: 22px;
+}
+
+.igk-root table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.igk-root td,
+.igk-root th {
+  padding: 6px;
+  border-bottom: 1px solid var(--igk-bd);
+  text-align: left;
+}
+
+.igk-rv {
+  border-left: 4px solid var(--igk-bd);
+  padding: 4px 12px;
+  margin: 12px 0;
+}
+
+.igk-rv.ok {
+  border-color: var(--igk-ok);
+}
+
+.igk-rv.bad {
+  border-color: var(--igk-bad);
+}

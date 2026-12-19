@@ -7,6 +7,8 @@ import { api } from "../services/api";
 import logo from "../assets/scaffolders-logo.png";
 import "../PaymentPage.css";
 
+const FREE_ACCESS_FOR_ALL = true;
+
 const prices = {
   entry: {
     INR: 99,
@@ -189,6 +191,11 @@ function PaymentPage() {
       return;
     }
 
+    if (FREE_ACCESS_FOR_ALL) {
+      navigate("/dashboard");
+      return;
+    }
+
     if (!email || !country) {
       alert("Please fill all details.");
       return;
@@ -318,10 +325,28 @@ function PaymentPage() {
         />
 
         <h2>
-          {paymentType === "entry"
+          {FREE_ACCESS_FOR_ALL
+            ? "Free Access Enabled"
+            : paymentType === "entry"
             ? "Entry Fee Payment"
             : "Certificate Fee Payment"}
         </h2>
+
+        {FREE_ACCESS_FOR_ALL ? (
+          <div style={{ textAlign: "center", padding: "12px 0" }}>
+            <p style={{ color: "#1b5e20", fontWeight: "700", fontSize: "16px" }}>
+              🎉 Everything on Scaffolders Education is currently FREE! No
+              payment is required right now.
+            </p>
+            <button
+              className="pay-btn"
+              onClick={() => navigate("/dashboard")}
+            >
+              Go to Free Learning Dashboard →
+            </button>
+          </div>
+        ) : (
+          <>
 
         {/* Full Name: Read-only displayed for logged in user */}
         <input
@@ -421,6 +446,8 @@ function PaymentPage() {
             >
               {loading ? "Processing..." : "Pay Now"}
             </button>
+          </>
+        )}
           </>
         )}
 

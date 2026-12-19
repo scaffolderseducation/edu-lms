@@ -1,0 +1,227 @@
+/* Scoped styles for English OMR Competition Master */
+.eom-root {
+  --eom-bg: #fff7f9;
+  --eom-card: #ffffff;
+  --eom-ink: #2a1b33;
+  --eom-rose: #b4235a;
+  --eom-line: #e9b8ca;
+  --eom-ok: #19714a;
+  --eom-mark: #8a5a00;
+
+  background: var(--eom-bg);
+  color: var(--eom-ink);
+  font: 16px/1.55 system-ui, sans-serif;
+  min-height: 85vh;
+  padding-bottom: 36px;
+}
+
+.eom-root *,
+.eom-root *::before,
+.eom-root *::after {
+  box-sizing: border-box;
+}
+
+.eom-main {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.eom-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.eom-back-link {
+  background: #ffffff;
+  color: var(--eom-rose);
+  border: 1.5px solid var(--eom-line);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.eom-free-pill {
+  background: var(--eom-rose);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.eom-root h1 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--eom-rose);
+  margin: 0.2rem 0 0.4rem;
+}
+
+.eom-box {
+  background: var(--eom-card);
+  border: 1.5px solid var(--eom-line);
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 0.8rem 0;
+  white-space: pre-line;
+}
+
+.eom-form {
+  white-space: normal;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 0.8rem;
+}
+
+.eom-root label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.eom-root button,
+.eom-root select {
+  font: inherit;
+  color: var(--eom-ink);
+  background: var(--eom-card);
+  border: 1.5px solid var(--eom-rose);
+  border-radius: 6px;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+
+.eom-root select {
+  width: 100%;
+  font-weight: 400;
+}
+
+.eom-root button.eom-main-btn {
+  background: var(--eom-rose);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.eom-root button.eom-main-btn:hover:not(:disabled) {
+  background: #921b48;
+}
+
+.eom-root button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.eom-opt {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  margin: 0.4rem 0;
+  border-color: var(--eom-line) !important;
+  white-space: normal;
+  font-weight: 400;
+}
+
+.eom-bub {
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border: 2px solid var(--eom-rose);
+  border-radius: 50%;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.eom-opt[aria-pressed="true"] .eom-bub {
+  background: var(--eom-ink);
+  border-color: var(--eom-ink);
+  color: #ffffff;
+}
+
+.eom-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  white-space: normal;
+  margin-top: 0.6rem;
+}
+
+.eom-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.8rem 0;
+}
+
+.eom-nav button {
+  width: 2.6rem;
+  padding: 0.35rem 0;
+  border-color: var(--eom-line);
+}
+
+.eom-nav button.seen {
+  border-style: dashed;
+  border-color: var(--eom-rose);
+}
+
+.eom-nav button.done {
+  background: var(--eom-ink);
+  color: #ffffff;
+}
+
+.eom-nav button.flag {
+  box-shadow: 0 0 0 3px var(--eom-mark);
+}
+
+.eom-nav button.cur {
+  outline: 3px solid var(--eom-rose);
+}
+
+.eom-print-only {
+  display: none;
+}
+
+@media print {
+  .se-header,
+  .footer,
+  .eom-screen-only {
+    display: none !important;
+  }
+  .eom-root {
+    background: #ffffff;
+    color: #000000;
+  }
+  .eom-print-only {
+    display: block;
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 0.5rem;
+  }
+  .eom-page {
+    break-before: page;
+  }
+  .eom-q {
+    break-inside: avoid;
+    white-space: pre-line;
+  }
+  .eom-sheet {
+    columns: 2;
+  }
+  .eom-sheet div {
+    break-inside: avoid;
+    margin: 0.45rem 0;
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+}

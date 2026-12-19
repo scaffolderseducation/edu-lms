@@ -12,8 +12,24 @@ export default function Footer() {
         </p>
 
         <div className="footer-links">
+          <Link to="/teachers">
+            Teachers
+          </Link>
+
+          <Link to="/students">
+            Students
+          </Link>
+
+          <Link to="/school-leadership">
+            School Leadership
+          </Link>
+
           <Link to="/courses">
             Courses
+          </Link>
+
+          <Link to="/blog">
+            Blog
           </Link>
 
           <Link to="/ctet-mastery">
@@ -24,12 +40,35 @@ export default function Footer() {
             Math Worksheets
           </Link>
 
+          <Link to="/math-mastery">
+            Math Mastery
+          </Link>
+
+          <Link to="/science-mastery">
+            Science Mastery
+          </Link>
+
           <Link to="/lesson-plan-generator">
             Lesson Plans
           </Link>
 
           <Link to="/sainik-school-mastery">
             Sainik Mastery
+          </Link>
+
+          <Link to="/math-lab-generator">
+            Math Lab
+          </Link>
+
+          <Link to="/english-omr-master">
+            English OMR
+          </Link>
+
+          <Link to="/math-blueprint-generator">
+            Exam Blueprint
+          </Link>
+          <Link to="/indian-gk">
+            Indian G.K OMR
           </Link>
 
           <Link to="/privacy-policy">

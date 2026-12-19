@@ -1,4 +1,4 @@
-/* Scoped styles for Mathematics Worksheet Generator */
+/* Scoped styles for Student Mathematics OMR Worksheet Generator */
 .mwg-root {
   --mwg-bg: #f6f7fb;
   --mwg-card: #ffffff;
@@ -8,6 +8,9 @@
   --mwg-ac2: #e9eeff;
   --mwg-bd: #d9deea;
   --mwg-ok: #127a46;
+  --mwg-okb: #e7f6ee;
+  --mwg-no: #a8322b;
+  --mwg-nob: #fdecea;
   --mwg-wa: #b45309;
 
   background: var(--mwg-bg);
@@ -24,7 +27,7 @@
 }
 
 .mwg-wrap {
-  max-width: 980px;
+  max-width: 960px;
   margin: 0 auto;
   padding: 16px;
 }
@@ -36,7 +39,7 @@
 }
 
 .mwg-root h2 {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   margin: 0 0 0.6rem;
   color: var(--mwg-tx);
 }
@@ -112,7 +115,7 @@
 .mwg-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .mwg-chips label {
@@ -158,11 +161,6 @@
   background: var(--mwg-ac2);
 }
 
-.mwg-root button:disabled {
-  opacity: 0.5;
-  cursor: wait;
-}
-
 .mwg-tabs {
   display: flex;
   gap: 8px;
@@ -183,17 +181,37 @@
   font-weight: 600;
 }
 
-.mwg-okc {
-  color: var(--mwg-ok);
-  font-weight: 600;
+.mwg-score-bar {
+  position: sticky;
+  top: 6px;
+  z-index: 10;
+  background: #16213e;
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(15, 25, 45, 0.18);
+}
+
+.mwg-result-card {
+  background: #ffffff;
+  border: 2px solid var(--mwg-ok);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 16px;
 }
 
 .mwg-paper {
   background: #ffffff;
   color: #111111;
   border: 1px solid var(--mwg-bd);
-  border-radius: 6px;
-  padding: 24px;
+  border-radius: 8px;
+  padding: 22px;
 }
 
 .mwg-paper h3 {
@@ -214,63 +232,116 @@
   grid-template-columns: 1fr 1fr;
   gap: 4px 16px;
   font-size: 0.9rem;
-  margin: 10px 0;
+  margin: 10px 0 14px;
   border-top: 2px solid #111111;
   border-bottom: 1px solid #111111;
   padding: 8px 0;
 }
 
-.mwg-sec-h {
-  font-weight: 700;
-  background: #eef1fa;
-  padding: 4px 8px;
-  margin: 14px 0 8px;
-}
-
 .mwg-q {
-  margin: 12px 0;
+  margin: 16px 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eaedf4;
   page-break-inside: avoid;
 }
 
 .mwg-q .mwg-m {
   float: right;
   font-weight: 600;
+  color: #4a5568;
 }
 
-.mwg-opts {
+.mwg-omr-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px 16px;
-  margin: 4px 0 0 18px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
 }
 
-.mwg-lines {
-  height: 44px;
-  border-bottom: 1px dotted #888888;
-  margin-top: 4px;
+.mwg-root button.mwg-omr-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  color: var(--mwg-tx);
+  border: 1.5px solid var(--mwg-bd);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 500;
+}
+
+.mwg-root button.mwg-omr-opt:hover:not(:disabled) {
+  border-color: var(--mwg-ac);
+  background: var(--mwg-ac2);
+}
+
+.mwg-root button.mwg-omr-opt.ok {
+  background: var(--mwg-okb);
+  border-color: var(--mwg-ok);
+  color: #0d4b2b;
+  font-weight: 700;
+}
+
+.mwg-root button.mwg-omr-opt.no {
+  background: var(--mwg-nob);
+  border-color: var(--mwg-no);
+  color: #7b1e19;
+  font-weight: 700;
+}
+
+.mwg-root button.mwg-omr-opt:disabled {
+  cursor: default;
+}
+
+.mwg-bub {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--mwg-tx);
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #ffffff;
+  color: var(--mwg-tx);
+}
+
+.mwg-omr-opt.ok .mwg-bub {
+  background: var(--mwg-ok);
+  border-color: var(--mwg-ok);
+  color: #ffffff;
+}
+
+.mwg-omr-opt.no .mwg-bub {
+  background: var(--mwg-no);
+  border-color: var(--mwg-no);
+  color: #ffffff;
 }
 
 .mwg-ans {
   background: #f0faf4;
   border-left: 3px solid #127a46;
-  padding: 8px 10px;
-  margin: 6px 0 0 18px;
+  padding: 8px 12px;
+  margin-top: 10px;
+  border-radius: 4px;
   font-size: 0.92rem;
 }
 
-.mwg-ans.mwg-flag {
-  background: #fff3e0;
-  border-left: 3px solid #b45309;
+.mwg-ans.wrong {
+  background: #fff5f5;
+  border-left-color: #a8322b;
 }
 
 .mwg-ans ol {
-  margin: 2px 0 2px 18px;
+  margin: 4px 0 2px 18px;
   padding: 0;
 }
 
 @media (max-width: 560px) {
-  .mwg-meta,
-  .mwg-opts {
+  .mwg-meta {
     grid-template-columns: 1fr;
   }
   .mwg-paper {

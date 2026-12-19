@@ -26,7 +26,7 @@ function triggerDownload(blob, filename) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function buildLessonPlanPdfBlob(plan) {
+function buildLessonPlanPdfBlob(plan, reviewWarning) {
   const doc = new jsPDF({ unit: "pt", format: "a4" });
   const W = doc.internal.pageSize.getWidth();
   const H = doc.internal.pageSize.getHeight();
@@ -86,6 +86,10 @@ function buildLessonPlanPdfBlob(plan) {
   doc.setFontSize(20);
   doc.text(`Lesson Plan: ${i.topic}`, M, y);
   y += 24;
+
+  if (reviewWarning && reviewWarning.trim()) {
+    para(reviewWarning.trim(), true);
+  }
 
   head("A. Lesson Overview");
   para(`Subject: ${i.subject}`);
@@ -169,7 +173,7 @@ function buildLessonPlanPdfBlob(plan) {
   return doc.output("blob");
 }
 
-function buildLessonPlanWordBlob(plan) {
+function buildLessonPlanWordBlob(plan, reviewWarning) {
   const i = plan._in;
   const esc = (s) =>
     String(s == null ? "" : s)
@@ -197,6 +201,13 @@ function buildLessonPlanWordBlob(plan) {
   <body>
     <h1>Lesson Plan: ${esc(i.topic)}</h1>
     <p><em>Scaffolders Education</em></p>
+    ${
+      reviewWarning && reviewWarning.trim()
+        ? `<div style="background:#fff3e0;border-left:4px solid #b45309;padding:8px 12px;margin:10px 0;">${esc(
+            reviewWarning.trim()
+          )}</div>`
+        : ""
+    }
     <h2>A. Lesson Overview</h2>
     <table>
       <tr><th>Subject</th><td>${esc(i.subject)}</td></tr>
@@ -244,6 +255,9 @@ function buildLessonPlanWordBlob(plan) {
   return new Blob([html], { type: "application/msword" });
 }
 
+const DEFAULT_LESSON_WARNING =
+  "⚠️ Teacher Review Notice: Please check this generated lesson plan, timings, and activities before classroom delivery, as automated/AI-generated content can make mistakes. (Edit or clear this text to remove it before downloading or printing.)";
+
 function LessonPlanGenerator() {
   const planRef = useRef(null);
 
@@ -260,6 +274,7 @@ function LessonPlanGenerator() {
   const [dlMsg, setDlMsg] = useState({ text: "", kind: "" });
   const [sendMsg, setSendMsg] = useState({ text: "", kind: "" });
   const [plan, setPlan] = useState(null);
+  const [reviewWarning, setReviewWarning] = useState(DEFAULT_LESSON_WARNING);
 
   const [teacherName, setTeacherName] = useState("");
   const [recipientEmail, setRecipientEmail] = useState("");
@@ -315,11 +330,11 @@ function LessonPlanGenerator() {
     if (!plan) return false;
     try {
       if (kind === "pdf") {
-        const blob = buildLessonPlanPdfBlob(plan);
+        const blob = buildLessonPlanPdfBlob(plan, reviewWarning);
         triggerDownload(blob, safeFilename(plan._in.topic, "pdf"));
         setter({ text: "PDF saved.", kind: "ok" });
       } else {
-        const blob = buildLessonPlanWordBlob(plan);
+        const blob = buildLessonPlanWordBlob(plan, reviewWarning);
         triggerDownload(blob, safeFilename(plan._in.topic, "doc"));
         setter({ text: "Word document saved.", kind: "ok" });
       }
@@ -538,8 +553,33 @@ function LessonPlanGenerator() {
 
         {plan && (
           <section>
+            <section className="lpg-card lpg-noprint" style={{ background: "#fff3e0", borderLeft: "4px solid #b45309" }}>
+              <label htmlFor="lpg-review-warning">
+                Lesson plan review warning (editable — clear text to remove from PDF/Word/print exports)
+              </label>
+              <textarea
+                id="lpg-review-warning"
+                rows={2}
+                style={{ width: "100%", padding: "8px", borderRadius: "6px", border: "1px solid #d5dbea", font: "inherit" }}
+                value={reviewWarning}
+                onChange={(e) => setReviewWarning(e.target.value)}
+              />
+            </section>
             <section className="lpg-card">
               <div className="lpg-plan" ref={planRef}>
+                {reviewWarning.trim() && (
+                  <div
+                    style={{
+                      background: "#fff3e0",
+                      borderLeft: "4px solid #b45309",
+                      padding: "8px 12px",
+                      marginBottom: "14px",
+                      fontSize: "0.92rem",
+                    }}
+                  >
+                    {reviewWarning.trim()}
+                  </div>
+                )}
                 <h2>Lesson plan: {inputMeta.topic}</h2>
 
                 <h3>A. Lesson overview</h3>

@@ -1,0 +1,318 @@
+/* Scoped styles for Teacher Mathematics Worksheet Generator (with QP placeholders) */
+.tmwg-root {
+  --tmwg-bg: #f4f7f9;
+  --tmwg-card: #ffffff;
+  --tmwg-tx: #17293a;
+  --tmwg-mu: #526375;
+  --tmwg-ac: #0f6b6b;
+  --tmwg-ac2: #e4f1f1;
+  --tmwg-bd: #cbd8df;
+  --tmwg-ok: #127a46;
+  --tmwg-wa: #b45309;
+
+  background: var(--tmwg-bg);
+  color: var(--tmwg-tx);
+  font: 15.5px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 85vh;
+  padding: 12px 0 36px;
+}
+
+.tmwg-root *,
+.tmwg-root *::before,
+.tmwg-root *::after {
+  box-sizing: border-box;
+}
+
+.tmwg-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.tmwg-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tmwg-back-link {
+  color: var(--tmwg-ac);
+  background: #ffffff;
+  border: 1px solid var(--tmwg-bd);
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.tmwg-free-pill {
+  background: var(--tmwg-ac);
+  color: #ffffff;
+  border-radius: 99px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.tmwg-root h1 {
+  font-family: Georgia, serif;
+  font-size: 1.65rem;
+  margin: 0.25rem 0;
+  color: var(--tmwg-tx);
+}
+
+.tmwg-root h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.7rem;
+  color: var(--tmwg-tx);
+}
+
+.tmwg-sub {
+  color: var(--tmwg-mu);
+  margin: 0 0 14px;
+}
+
+.tmwg-card {
+  background: var(--tmwg-card);
+  border: 1px solid var(--tmwg-bd);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.tmwg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 12px;
+}
+
+.tmwg-root label.tmwg-lbl {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--tmwg-mu);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.tmwg-root select,
+.tmwg-root input[type="text"],
+.tmwg-root input[type="number"],
+.tmwg-root input[type="date"],
+.tmwg-root input[type="file"],
+.tmwg-root textarea {
+  width: 100%;
+  padding: 8px 10px;
+  margin-top: 0;
+  border: 1px solid var(--tmwg-bd);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--tmwg-tx);
+  font: inherit;
+}
+
+.tmwg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tmwg-chips label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--tmwg-ac2);
+  color: var(--tmwg-tx);
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+.tmwg-chips input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.tmwg-root button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid var(--tmwg-ac);
+  background: var(--tmwg-ac);
+  color: #ffffff;
+  padding: 9px 16px;
+  font-weight: 600;
+}
+
+.tmwg-root button:hover:not(:disabled) {
+  background: #0b5353;
+}
+
+.tmwg-root button.tmwg-sec {
+  background: transparent;
+  color: var(--tmwg-ac);
+}
+
+.tmwg-root button.tmwg-sec:hover:not(:disabled) {
+  background: var(--tmwg-ac2);
+}
+
+.tmwg-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.tmwg-msg {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--tmwg-ac2);
+  margin: 10px 0;
+}
+
+.tmwg-warn {
+  color: var(--tmwg-wa);
+  font-weight: 600;
+}
+
+.tmwg-okc {
+  color: var(--tmwg-ok);
+  font-weight: 600;
+}
+
+.tmwg-paper {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid var(--tmwg-bd);
+  border-radius: 6px;
+  padding: 24px;
+}
+
+.tmwg-qp-head {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.tmwg-logo-box {
+  display: inline-block;
+  border: 1px dashed #6b7280;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  color: #4b5563;
+  margin-bottom: 6px;
+}
+
+.tmwg-logo-img {
+  max-height: 68px;
+  width: auto;
+  margin-bottom: 6px;
+}
+
+.tmwg-school-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 2px 0;
+}
+
+.tmwg-exam-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--tmwg-ac);
+  margin: 2px 0 6px;
+}
+
+.tmwg-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 16px;
+  font-size: 0.9rem;
+  margin: 10px 0;
+  border-top: 2px solid #111111;
+  border-bottom: 1px solid #111111;
+  padding: 8px 0;
+}
+
+.tmwg-sec-h {
+  font-weight: 700;
+  background: #eef4f4;
+  padding: 5px 8px;
+  margin: 14px 0 8px;
+}
+
+.tmwg-q {
+  margin: 12px 0;
+  page-break-inside: avoid;
+}
+
+.tmwg-q .tmwg-m {
+  float: right;
+  font-weight: 600;
+}
+
+.tmwg-opts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 16px;
+  margin: 4px 0 0 18px;
+}
+
+.tmwg-lines {
+  height: 44px;
+  border-bottom: 1px dotted #888888;
+  margin-top: 4px;
+}
+
+.tmwg-ans {
+  background: #f0faf4;
+  border-left: 3px solid #127a46;
+  padding: 8px 10px;
+  margin: 6px 0 0 18px;
+  font-size: 0.92rem;
+}
+
+.tmwg-ans.tmwg-flag {
+  background: #fff3e0;
+  border-left: 3px solid #b45309;
+}
+
+.tmwg-ans ol {
+  margin: 2px 0 2px 18px;
+  padding: 0;
+}
+
+@media (max-width: 560px) {
+  .tmwg-meta,
+  .tmwg-opts {
+    grid-template-columns: 1fr;
+  }
+  .tmwg-paper {
+    padding: 14px;
+  }
+}
+
+@media print {
+  .se-header,
+  .footer,
+  .tmwg-noprint {
+    display: none !important;
+  }
+  .tmwg-root {
+    background: #ffffff;
+    padding: 0;
+  }
+  .tmwg-wrap {
+    padding: 0;
+    max-width: none;
+  }
+  .tmwg-paper {
+    border: 0;
+    padding: 0;
+  }
+}

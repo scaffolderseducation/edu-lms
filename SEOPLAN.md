@@ -27,8 +27,18 @@ Google discovers new pages through sitemaps. Previously, individual course landi
 - `https://scaffolderseducation.in/courses` (Priority: 0.9)
 - `https://scaffolderseducation.in/ctet-mastery` (Priority: 0.95)
 - `https://scaffolderseducation.in/math-worksheet-generator` (Priority: 0.95)
+- `https://scaffolderseducation.in/math-mastery` (Priority: 0.95)
+- `https://scaffolderseducation.in/students/math-mastery` (Priority: 0.90)
+- `https://scaffolderseducation.in/science-mastery` (Priority: 0.95)
+- `https://scaffolderseducation.in/students/science` (Priority: 0.90)
+- `https://scaffolderseducation.in/teachers/worksheet-generator` (Priority: 0.95)
 - `https://scaffolderseducation.in/lesson-plan-generator` (Priority: 0.95)
 - `https://scaffolderseducation.in/sainik-school-mastery` (Priority: 0.95)
+- `https://scaffolderseducation.in/math-lab-generator` (Priority: 0.95)
+- `https://scaffolderseducation.in/english-omr-master` (Priority: 0.95)
+- `https://scaffolderseducation.in/math-blueprint-generator` (Priority: 0.95)
+- `https://scaffolderseducation.in/indian-gk` (Priority: 0.95)
+- `https://scaffolderseducation.in/students/indian-gk` (Priority: 0.90)
 - `https://scaffolderseducation.in/courses/ctet` (Priority: 0.9)
 - `https://scaffolderseducation.in/courses/aptitude` (Priority: 0.8)
 - `https://scaffolderseducation.in/courses/sainik-school` (Priority: 0.8)
@@ -69,7 +79,13 @@ Google gives higher search rank and visual badge cards to websites using Schema.
    - *Sainik School Entrance Coaching* (Upcoming, AISSEE Class 5 & 9)
    - *Sainik School Entrance Mastery: Worksheet Generator* (Free OMR Practice, Class VI & IX, `/sainik-school-mastery`)
    - *Mathematics Worksheet Generator (Grades 3–12)* (Free, `/math-worksheet-generator`)
+   - *Mathematics Mastery – State, Topic & Self-Test Creator (Classes 1–12)* (Free, `/math-mastery`)
+   - *Science Mastery – Physics, Chemistry & Biology OMR Practice* (Free, `/science-mastery`)
    - *Lesson Plan Generator* (Free, `/lesson-plan-generator`)
+   - *Math Lab Activity Generator (Grades 1–12)* (Free, `/math-lab-generator`)
+   - *English OMR Competition Master (Grades 3–12)* (Free, `/english-omr-master`)
+   - *Mathematics Blueprint & Question Paper Generator (Classes 1–12)* (Free, `/math-blueprint-generator`)
+   - *Indian G.K – OMR Practice (Classes 3–9)* (Free, `/indian-gk`)
 
 ---
 
@@ -86,7 +102,13 @@ Each page targets high-volume search queries:
 | `/sainik-school-mastery` | Sainik School Entrance Mastery – Free OMR Practice & Worksheet Generator | AISSEE Class 6 & 9 OMR worksheet generator, Sainik School Maths & Intelligence mock test |
 | `/ctet-mastery` | CTET Mastery – Free Interactive Practice Hub \| Scaffolders Education | CTET Paper I & II topic search, Piaget, Daily 5 quizzes |
 | `/math-worksheet-generator` | Free Mathematics Worksheet Generator (Grades 3–12) | Printable maths worksheet, CBSE, ICSE, IB, teacher answer key |
+| `/math-mastery` | Free Mathematics Mastery – State, Topic & Self-Test Creator | State-wise & branch-wise Maths practice, chosen topics, countdown timer & worked solutions |
+| `/science-mastery` | Free Science Mastery – Physics, Chemistry & Biology OMR Practice | Class & board Physics, Chemistry, Biology MCQs, Instant Learning, Exam Simulation, weak-area revision |
 | `/lesson-plan-generator` | Free Lesson Plan Generator for Teachers | Classroom lesson plan, teaching timeline, PDF/Word export |
+| `/math-lab-generator` | Free Math Lab Activity Generator (Grades 1–12) | Hands-on mathematics lab activity, SVG setup diagram, low-cost materials |
+| `/english-omr-master` | Free English OMR Competition Master (Grades 3–12) | English Olympiad, Grammar, Comprehension, timed OMR test & answer key |
+| `/math-blueprint-generator` | Free Mathematics Blueprint & Question Paper Generator | Exam blueprint, CBSE chapters, section OR choices, Word question paper & marking scheme |
+| `/indian-gk` | Free Indian G.K – OMR Practice | Indian General Knowledge MCQs, OMR bubble sheet, History, Geography, Polity, Economy, Science & Defence |
 | `/about` | About Sarika Jain & Scaffolders Education \| Lead Instructor | Sarika Jain educator, IIM Trichy, 4x CTET qualified instructor |
 | `/contact` | Contact Scaffolders Education \| Hyderabad, Telangana | Student inquiries, course admissions, Hyderabad educator |
 
@@ -139,4 +161,4 @@ Each page targets high-volume search queries:
   - *"How I Cleared CTET Multiple Times"* ➔ Links to `/courses/ctet` & `/ctet-mastery`
   - *"AI Tools for Teachers"* ➔ Links to `/courses`, `/lesson-plan-generator`, & `/math-worksheet-generator`
   - Blog post sidebar / Recommended Reading ➔ Links to `/sainik-school-mastery` and `/courses/sainik-school`
-- Footer contains links to `/courses`, `/ctet-mastery`, `/math-worksheet-generator`, `/lesson-plan-generator`, `/sainik-school-mastery`, and legal policies.
+- Footer contains links to `/courses`, `/ctet-mastery`, `/math-worksheet-generator`, `/lesson-plan-generator`, `/sainik-school-mastery`, `/math-lab-generator`, `/english-omr-master`, `/math-blueprint-generator`, and legal policies.

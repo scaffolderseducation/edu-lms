@@ -178,17 +178,17 @@ function Courses() {
               }}
             >
               <div style={{ fontSize: "13px", color: "#64748B", fontWeight: "600", textTransform: "uppercase" }}>
-                Special Enrollment Fee
+                Limited-Time Free Access
               </div>
-              <div style={{ fontSize: "36px", fontWeight: "800", color: "#004D40", margin: "6px 0 2px" }}>
-                ₹99
+              <div style={{ fontSize: "34px", fontWeight: "800", color: "#004D40", margin: "6px 0 2px" }}>
+                FREE <span style={{ fontSize: "16px", textDecoration: "line-through", color: "#94a3b8" }}>₹99</span>
               </div>
               <div style={{ fontSize: "12px", color: "#16A34A", fontWeight: "600", marginBottom: "16px" }}>
-                Complete Workshop & Certificate Included
+                Complete Workshop &amp; Certificate Free for All
               </div>
 
               <Link
-                to="/payment"
+                to="/dashboard"
                 style={{
                   display: "block",
                   padding: "14px 20px",
@@ -658,11 +658,11 @@ function Courses() {
             >
               <div>
                 <h3 style={{ color: "#2d4fd6", marginTop: 0, fontSize: "19px" }}>
-                  Mathematics Worksheet Generator
+                  Mathematics OMR Practice (Students)
                 </h3>
                 <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
-                  Build Grade 3–12 worksheets across CBSE, ICSE, IB & State Boards with printable
-                  Student Copy and independently verified Teacher Answer Key.
+                  Interactive Grade 1–12 OMR maths worksheets for children with
+                  immediate answers, worked solutions, and live results.
                 </p>
               </div>
               <Link
@@ -680,7 +680,126 @@ function Courses() {
                   marginTop: "12px",
                 }}
               >
-                Open Math Worksheet Generator →
+                Open Math OMR Practice →
+              </Link>
+            </div>
+
+            <div
+              style={{
+                background: "#eff6ff",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #bfdbfe",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#1d4ed8", marginTop: 0, fontSize: "19px" }}>
+                  Mathematics Mastery (Self-Test Hub)
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  State-board, branch &amp; class 1–12 Maths mastery with Instant
+                  Learning step-by-step solutions, custom chosen-topic Self-Test
+                  Creator &amp; countdown timer.
+                </p>
+              </div>
+              <Link
+                to="/math-mastery"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#1d4ed8",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open Mathematics Mastery →
+              </Link>
+            </div>
+
+            <div
+              style={{
+                background: "#f5f3ff",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #d7cff8",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#5b3fd6", marginTop: 0, fontSize: "19px" }}>
+                  Science Mastery (Students)
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  Physics, Chemistry &amp; Biology OMR practice by class, board,
+                  chapter, and topic with Instant Learning, Exam Simulation &amp;
+                  weak-area revision.
+                </p>
+              </div>
+              <Link
+                to="/science-mastery"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#5b3fd6",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open Science Mastery →
+              </Link>
+            </div>
+
+            <div
+              style={{
+                background: "#f4f7f9",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #cbd8df",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#0f6b6b", marginTop: 0, fontSize: "19px" }}>
+                  Teacher Math Worksheet Generator
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  Create Grades 1–12 worksheets with School Logo, School Name,
+                  Exam Name &amp; Topics placeholders + Word Answer Key.
+                </p>
+              </div>
+              <Link
+                to="/teachers/worksheet-generator"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#0f6b6b",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open Teacher Worksheet →
               </Link>
             </div>
 
@@ -759,6 +878,164 @@ function Courses() {
                 }}
               >
                 Open Sainik School Mastery →
+              </Link>
+            </div>
+
+            <div
+              style={{
+                background: "#eef3fb",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #cbd6ea",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#1f4fbf", marginTop: 0, fontSize: "19px" }}>
+                  Math Lab Activity Generator
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  Generate hands-on Grades 1–12 math lab activities, models, and
+                  puzzles with SVG setup diagrams and printable instructions.
+                </p>
+              </div>
+              <Link
+                to="/math-lab-generator"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#1f4fbf",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open Math Lab Generator →
+              </Link>
+            </div>
+
+            <div
+              style={{
+                background: "#fff7f9",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #e9b8ca",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#b4235a", marginTop: 0, fontSize: "19px" }}>
+                  English OMR Competition Master
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  Timed English OMR tests &amp; printable Paper + OMR + Key for
+                  Grades 3–12 Olympiad, Sainik &amp; Navodaya practice.
+                </p>
+              </div>
+              <Link
+                to="/english-omr-master"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#b4235a",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open English OMR Master →
+              </Link>
+            </div>
+
+            <div
+              style={{
+                background: "#f3f6f8",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #c9d5de",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#0f6b6b", marginTop: 0, fontSize: "19px" }}>
+                  Math Blueprint &amp; Paper Generator
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  Build chapter-weightage exam blueprints, generate question
+                  papers with OR choices, and export Word Answer Keys &amp;
+                  Marking Schemes.
+                </p>
+              </div>
+              <Link
+                to="/math-blueprint-generator"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#0f6b6b",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open Blueprint &amp; Paper Generator →
+              </Link>
+            </div>
+
+            <div
+              style={{
+                background: "#f1f7fb",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #b4d4e4",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#145374", marginTop: 0, fontSize: "19px" }}>
+                  Indian G.K – OMR Practice
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  Practise 40 Indian General Knowledge MCQs across History,
+                  Geography, Polity, Economy, Science &amp; Defence with Instant
+                  Learning and Exam Simulation OMR modes.
+                </p>
+              </div>
+              <Link
+                to="/indian-gk"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#145374",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Start Indian G.K OMR Practice →
               </Link>
             </div>
           </div>
