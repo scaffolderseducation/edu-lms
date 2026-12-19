@@ -140,6 +140,9 @@ function BlogPost() {
         <Link to="/indian-gk">
           → Free Indian G.K – OMR Practice (Students &amp; Sainik School)
         </Link>
+        <Link to="/jee-mains-practice">
+          → Free JEE Mains Practice (Paper 1 – Maths, Physics &amp; Chemistry)
+        </Link>
 
         <Link to="/courses">
           → Explore AI for Educators Certification Program

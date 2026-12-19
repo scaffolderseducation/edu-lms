@@ -70,6 +70,9 @@ export default function Footer() {
           <Link to="/indian-gk">
             Indian G.K OMR
           </Link>
+          <Link to="/jee-mains-practice">
+            JEE Mains Practice
+          </Link>
 
           <Link to="/privacy-policy">
             Privacy Policy

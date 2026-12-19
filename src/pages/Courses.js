@@ -1038,6 +1038,46 @@ function Courses() {
                 Start Indian G.K OMR Practice →
               </Link>
             </div>
+
+            <div
+              style={{
+                background: "#f3f6ff",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #c5d6fb",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#2557d6", marginTop: 0, fontSize: "19px" }}>
+                  JEE Mains Practice (Paper 1)
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  Original JEE Main Paper 1 Maths, Physics &amp; Chemistry MCQs
+                  and numerical questions with Learning Mode instant solutions
+                  and +4/−1 Timed Tests.
+                </p>
+              </div>
+              <Link
+                to="/jee-mains-practice"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#2557d6",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open JEE Mains Practice →
+              </Link>
+            </div>
           </div>
         </div>
 

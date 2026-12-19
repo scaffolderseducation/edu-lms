@@ -47,6 +47,9 @@ function StudentPortal() {
             <Link to="/indian-gk" className="se-portal-btn-light">
               Indian G.K OMR Practice →
             </Link>
+            <Link to="/jee-mains-practice" className="se-portal-btn-light">
+              JEE Mains Practice →
+            </Link>
             <Link to="/ctet-mastery" className="se-portal-btn-outline">
               CTET Mastery Hub
             </Link>
@@ -215,6 +218,25 @@ function StudentPortal() {
                 style={{ background: "#145374" }}
               >
                 Start Indian G.K OMR Practice →
+              </Link>
+            </div>
+
+            <div className="se-portal-card">
+              <div>
+                <span className="se-tag-live">Free Timed + Instant · Paper 1</span>
+                <h3>JEE Mains Practice (Mathematics, Physics &amp; Chemistry)</h3>
+                <p>
+                  Practise JEE Main Paper 1 (B.E./B.Tech.) MCQs &amp; Numerical
+                  questions by subject and chapter with instant worked solutions,
+                  or timed tests with +4/−1 marking and palette review.
+                </p>
+              </div>
+              <Link
+                to="/jee-mains-practice"
+                className="se-portal-cta"
+                style={{ background: "#2557d6" }}
+              >
+                Open JEE Mains Practice →
               </Link>
             </div>
 

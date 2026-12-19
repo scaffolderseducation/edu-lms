@@ -73,3 +73,30 @@ export const CUSTOM_GK_QUESTIONS = [];
  * }
  */
 export const CUSTOM_ENGLISH_QUESTIONS = [];
+
+/**
+ * 5. EXTRA JEE MAIN PRACTICE QUESTIONS (Paper 1: Mathematics, Physics, Chemistry)
+ * Format for MCQ:
+ * {
+ *   id: "JEE-CUSTOM-1",
+ *   s: "Physics",                    // "Mathematics" | "Physics" | "Chemistry"
+ *   ch: "Rotational Motion",         // Chapter name
+ *   t: "mcq",                        // "mcq"
+ *   q: "Question text?",
+ *   o: ["Opt A", "Opt B", "Opt C", "Opt D"],
+ *   a: 0,                            // Correct index (0..3)
+ *   sol: "Step-by-step worked solution."
+ * }
+ *
+ * Format for Numerical Value question:
+ * {
+ *   id: "JEE-CUSTOM-2",
+ *   s: "Mathematics",
+ *   ch: "Differential Equations",
+ *   t: "num",                        // "num"
+ *   q: "Prompt ending with ____.",
+ *   a: 12,                           // Exact numeric answer
+ *   sol: "Step-by-step worked solution."
+ * }
+ */
+export const CUSTOM_JEE_QUESTIONS = [];

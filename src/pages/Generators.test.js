@@ -9,6 +9,7 @@ import MathBlueprintGenerator from "./MathBlueprintGenerator";
 import IndianGkPractice from "./IndianGkPractice";
 import ScienceMastery from "./ScienceMastery";
 import MathMastery from "./MathMastery";
+import JeeMainsPractice from "./JeeMainsPractice";
 import { generateWorksheetLocally } from "../utils/mathWorksheetEngine";
 import HomePage from "./HomePage";
 
@@ -186,6 +187,11 @@ test("HomePage search surfaces Math Worksheet Generator and Lesson Plan Generato
   expect(
     screen.getAllByRole("link", { name: /Open Mathematics Mastery/i })[0]
   ).toHaveAttribute("href", "/math-mastery");
+
+  fireEvent.change(searchInput, { target: { value: "jee mains" } });
+  expect(
+    screen.getAllByRole("link", { name: /Open JEE Mains Practice/i })[0]
+  ).toHaveAttribute("href", "/jee-mains-practice");
 });
 
 test("SainikSchoolMastery creates Class VI/IX OMR worksheet, confirms submit, and shows solutions", () => {
@@ -479,4 +485,52 @@ test("Grade 11-12 MathMastery and shared engine generate authentic senior-level 
   fireEvent.click(screen.getByRole("button", { name: /^Matrices & Determinants$/i }));
   fireEvent.click(screen.getByRole("button", { name: /Start Practice/i }));
   expect(screen.getByText(/^Q1\/10/i)).toBeInTheDocument();
+});
+
+test("JeeMainsPractice enforces acknowledgement, supports Learning & Timed Test (+4/-1), and shows breakdown tables", () => {
+  render(<JeeMainsPractice />);
+
+  expect(
+    screen.getByRole("heading", { name: /JEE Mains Practice/i })
+  ).toBeInTheDocument();
+
+  // Attempting start without acknowledgement warns user
+  fireEvent.click(
+    screen.getByRole("button", { name: /Learning mode \(instant feedback\)/i })
+  );
+  expect(
+    screen.getByText(/Please tick the acknowledgement checkbox above first\./i)
+  ).toBeInTheDocument();
+
+  // Acknowledge and start Timed test (all 15 or subset 5 questions)
+  fireEvent.click(screen.getByRole("checkbox"));
+  fireEvent.change(screen.getByLabelText(/Questions/i), {
+    target: { value: "5" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: /^Timed test$/i }));
+
+  expect(screen.getByText(/^Timed test$/i)).toBeInTheDocument();
+  expect(screen.getByText(/Q1 of 5\./i)).toBeInTheDocument();
+
+  // Answer either MCQ or numerical input on Q1, Save & Next
+  const optButtons = document.querySelectorAll(".jmp-opt");
+  if (optButtons.length > 0) {
+    fireEvent.click(optButtons[0]);
+  } else {
+    fireEvent.change(screen.getByLabelText(/Numerical answer/i), {
+      target: { value: "2" },
+    });
+  }
+  fireEvent.click(screen.getByRole("button", { name: /Save & Next/i }));
+  expect(screen.getByText(/Q2 of 5\./i)).toBeInTheDocument();
+
+  // Submit test and inspect +4/-1 result tables
+  fireEvent.click(screen.getByRole("button", { name: /Submit Test/i }));
+  fireEvent.click(screen.getByRole("button", { name: /Confirm Submit/i }));
+
+  expect(screen.getByRole("heading", { name: /^Results$/i })).toBeInTheDocument();
+  expect(screen.getByText(/\/ 20 marks/i)).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /Subject-wise/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /Chapter-wise/i })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: /Question review/i })).toBeInTheDocument();
 });

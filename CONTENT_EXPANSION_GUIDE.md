@@ -13,6 +13,7 @@ Open [customQuestions.js](file:///D:/sarika/edu-lms/src/data/customQuestions.js)
    - If you introduce a brand-new chapter or topic name for a class, also list its string in `CURRICULUM` inside [MathMastery.js](file:///D:/sarika/edu-lms/src/pages/MathMastery.js) so its chip appears in the topic picker.
 3. **`CUSTOM_GK_QUESTIONS`** -> Automatically included in **Indian G.K – OMR Practice** (`/indian-gk`).
 4. **`CUSTOM_ENGLISH_QUESTIONS`** -> Automatically included in **English OMR Competition Master** (`/english-omr-master`).
+5. **`CUSTOM_JEE_QUESTIONS`** -> Automatically included in **JEE Mains Practice** (`/jee-mains-practice`) for Paper 1 Mathematics, Physics & Chemistry (both `mcq` and `num` types).
 
 ---
 

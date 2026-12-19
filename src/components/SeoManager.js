@@ -135,6 +135,11 @@ const ROUTE_SEO = {
     description:
       "Choose state/board, Maths branch, class (1–12) and topics to practise OMR MCQs with instant step-by-step solutions, timed self-tests, and weak-area analytics.",
   },
+  "/jee-mains-practice": {
+    title: "Free JEE Mains Practice – Maths, Physics & Chemistry | Scaffolders Education",
+    description:
+      "Original JEE Main Paper 1 practice MCQs and numerical questions across Mathematics, Physics, and Chemistry with instant solutions, +4/−1 timed tests, and chapter-wise review.",
+  },
   "/students/mathematics": {
     title: "Free Mathematics OMR Practice Generator (Grades 1–12) | Scaffolders Education",
     description:
@@ -149,6 +154,11 @@ const ROUTE_SEO = {
     title: "Mathematics Mastery – State, Topic & Self-Test Hub | Scaffolders Education",
     description:
       "State-wise, branch-wise, class 1–12 and topic-wise Mathematics OMR practice with Instant Learning step-by-step solutions and timed Self-Test Creator.",
+  },
+  "/students/jee-mains": {
+    title: "JEE Mains Practice (Paper 1 – PCM) | Scaffolders Education",
+    description:
+      "Independent JEE Main Paper 1 (B.E./B.Tech.) practice for Mathematics, Physics, and Chemistry with Learning Mode instant solutions and +4/−1 Timed Tests.",
   },
   "/math-lab-generator": {
     title: "Free Math Lab Activity Generator (Grades 1–12) | Scaffolders Education",

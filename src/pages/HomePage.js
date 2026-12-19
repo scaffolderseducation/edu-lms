@@ -167,6 +167,17 @@ const SEARCHABLE_PROGRAMS = [
     cta: "Start Indian G.K OMR Practice →",
   },
   {
+    id: "jee-mains-practice",
+    badge: "Free Paper 1 Practice · +4/−1",
+    title: "JEE Mains Practice (Mathematics, Physics & Chemistry)",
+    description:
+      "Practise JEE Main Paper 1 MCQs and numerical-value problems by subject & chapter with Learning Mode instant solutions and Timed Tests (+4/−1 marking & question palette).",
+    keywords:
+      "jee mains practice paper 1 nta btech mathematics physics chemistry mcq numerical value +4 -1 timed test instant solution complex numbers kinematics equilibrium free",
+    to: "/jee-mains-practice",
+    cta: "Open JEE Mains Practice →",
+  },
+  {
     id: "sainik-school-mastery",
     badge: "Free OMR Practice · Class VI & IX",
     title: "Sainik School Entrance Mastery: Worksheet Generator",
@@ -348,6 +359,9 @@ function HomePage() {
                 </Link>
                 <Link to="/indian-gk" className="se-cta-secondary">
                   Indian G.K
+                </Link>
+                <Link to="/jee-mains-practice" className="se-cta-secondary">
+                  JEE Mains
                 </Link>
               </div>
             </div>
@@ -644,6 +658,26 @@ function HomePage() {
                 style={{ background: "#145374" }}
               >
                 Start Indian G.K OMR Practice →
+              </Link>
+            </div>
+
+            <div className="se-card">
+              <div>
+                <span className="se-badge" style={{ background: "#e6eeff", color: "#2557d6" }}>
+                  Free Paper 1 · PCM
+                </span>
+                <h3>JEE Mains Practice</h3>
+                <p>
+                  Original JEE Main Paper 1 MCQs &amp; numerical problems across
+                  Maths, Physics &amp; Chemistry with Learning Mode or +4/−1 Timed Tests.
+                </p>
+              </div>
+              <Link
+                to="/jee-mains-practice"
+                className="se-card-btn"
+                style={{ background: "#2557d6" }}
+              >
+                Open JEE Mains Practice →
               </Link>
             </div>
           </div>

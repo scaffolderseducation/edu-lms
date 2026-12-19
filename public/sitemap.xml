@@ -96,6 +96,14 @@
     <loc>https://scaffolderseducation.in/students/indian-gk</loc>
     <priority>0.90</priority>
   </url>
+  <url>
+    <loc>https://scaffolderseducation.in/jee-mains-practice</loc>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://scaffolderseducation.in/students/jee-mains</loc>
+    <priority>0.90</priority>
+  </url>
 
   <url>
     <loc>https://scaffolderseducation.in/courses/ctet</loc>
