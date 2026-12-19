@@ -296,10 +296,10 @@ function HomePage() {
                 </div>
 
                 <ul className="se-entrance-bullets">
-                  <li>✓ AI Lesson Plan Generator</li>
-                  <li>✓ Grades 1–12 Worksheets</li>
-                  <li>✓ Differentiated Learning</li>
-                  <li>✓ Rubrics &amp; Assessments</li>
+                  <li>✓ AI Lesson Plan &amp; Worksheets</li>
+                  <li>✓ Math Lab Activity Generator</li>
+                  <li>✓ Exam Blueprints &amp; Rubrics</li>
+                  <li>✓ CTET Mastery &amp; Prep (Teachers)</li>
                 </ul>
               </div>
 
@@ -313,8 +313,14 @@ function HomePage() {
                 <Link to="/teachers/worksheet-generator" className="se-cta-secondary">
                   Worksheet Tool
                 </Link>
+                <Link to="/teachers/math-lab-generator" className="se-cta-secondary">
+                  Math Lab Activity
+                </Link>
                 <Link to="/math-blueprint-generator" className="se-cta-secondary">
                   Blueprint &amp; Paper
+                </Link>
+                <Link to="/ctet-mastery" className="se-cta-secondary">
+                  CTET Mastery (Teachers)
                 </Link>
               </div>
             </div>
@@ -342,10 +348,10 @@ function HomePage() {
                 </div>
 
                 <ul className="se-entrance-bullets">
-                  <li>✓ Maths Practice (Grades 3–12)</li>
-                  <li>✓ CTET Mastery Hub</li>
-                  <li>✓ Sainik School OMR Practice</li>
-                  <li>✓ Concept Modes &amp; Quizzes</li>
+                  <li>✓ Maths &amp; Science Mastery (1–12)</li>
+                  <li>✓ JEE Mains &amp; Sainik OMR Prep</li>
+                  <li>✓ Free Psychometric Career Compass</li>
+                  <li>✓ Instant Solutions &amp; Quizzes</li>
                 </ul>
               </div>
 
@@ -358,9 +364,6 @@ function HomePage() {
                 </Link>
                 <Link to="/science-mastery" className="se-cta-secondary">
                   Science Mastery
-                </Link>
-                <Link to="/ctet-mastery" className="se-cta-secondary">
-                  CTET Mastery
                 </Link>
                 <Link to="/sainik-school-mastery" className="se-cta-secondary">
                   Sainik Mastery
@@ -375,7 +378,7 @@ function HomePage() {
                   JEE Mains
                 </Link>
                 <Link to="/career-compass" className="se-cta-secondary">
-                  Career Compass
+                  Career Compass (Free Psychometric Test)
                 </Link>
               </div>
             </div>
@@ -698,12 +701,12 @@ function HomePage() {
             <div className="se-card">
               <div>
                 <span className="se-badge" style={{ background: "#d7eeeb", color: "#0f6e6a" }}>
-                  Free Guidance · Classes 8–12
+                  Free Psychometric Test · Classes 8–12
                 </span>
                 <h3>Scaffolders Career Compass</h3>
                 <p>
-                  Explore strengths, work style, Class 10/12 streams, entrance exams,
-                  Data &amp; AI tracks, and personalised printable roadmaps.
+                  Free psychometric career test exploring strengths, work style,
+                  Class 10/12 streams, entrance exams &amp; personalised roadmaps.
                 </p>
               </div>
               <Link

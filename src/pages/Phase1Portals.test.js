@@ -47,14 +47,24 @@ test("TeacherPortal shows all 8 tools and Teacher-filtered blog posts", () => {
   expect(
     screen.getByRole("link", { name: /Launch Math Lab Generator/i })
   ).toHaveAttribute("href", "/teachers/math-lab-generator");
+  expect(
+    screen.getByRole("link", { name: /Open CTET Mastery Hub/i })
+  ).toHaveAttribute("href", "/ctet-mastery");
+  expect(
+    screen.getByRole("link", { name: /CTET Course Details/i })
+  ).toHaveAttribute("href", "/courses/ctet");
   expect(screen.getByText(/Articles & Guides for Teachers/i)).toBeInTheDocument();
 });
 
-test("StudentPortal shows programme cards, minor privacy safeguard, and Student-filtered blogs", () => {
+test("StudentPortal shows Career Compass Free Psychometric Test, minor safeguard, and excludes CTET teacher card", () => {
   render(<StudentPortal />);
 
   expect(screen.getByText(/Student & Parent Portal/i)).toBeInTheDocument();
   expect(screen.getByText(/Mathematics OMR Worksheets – Grades 1–12/i)).toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: /Career Compass \(Free Psychometric Test\)/i })
+  ).toHaveAttribute("href", "/career-compass");
+  expect(screen.queryByRole("heading", { name: /^CTET Mastery$/i })).toBeNull();
   expect(screen.getByText(/Open Exploration & Minor Privacy Safeguards/i)).toBeInTheDocument();
 });
 

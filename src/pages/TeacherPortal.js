@@ -118,6 +118,15 @@ function TeacherPortal() {
             >
               Exam Blueprint &amp; Paper →
             </Link>
+            <Link
+              to="/ctet-mastery"
+              className="se-portal-btn-light"
+            >
+              CTET Mastery Hub →
+            </Link>
+            <Link to="/courses/ctet" className="se-portal-btn-outline">
+              CTET Preparation Course
+            </Link>
             <Link to="/courses" className="se-portal-btn-outline">
               AI for Educators Certification
             </Link>
@@ -193,17 +202,23 @@ function TeacherPortal() {
 
             <div className="se-portal-card">
               <div>
-                <span className="se-tag-live">Free Practice Hub</span>
-                <h3>CTET Mastery &amp; Preparation</h3>
+                <span className="se-tag-live">For Teachers · Free Practice + Coaching</span>
+                <h3>CTET Mastery &amp; Preparation Course (Paper I &amp; II)</h3>
                 <p>
-                  Practise Child Development &amp; Pedagogy, NEP 2020, Piaget
-                  Simple/Exam concept modes, and Daily 5 quizzes with detailed
-                  explanations.
+                  Designed exclusively for aspiring &amp; in-service teachers:
+                  practise Child Development &amp; Pedagogy, NEP 2020, Piaget
+                  Simple/Exam concept modes, Daily 5 quizzes, and structured
+                  4-time CTET qualified coaching.
                 </p>
               </div>
-              <Link to="/ctet-mastery" className="se-portal-cta">
-                Open CTET Mastery Hub →
-              </Link>
+              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                <Link to="/ctet-mastery" className="se-portal-cta">
+                  Open CTET Mastery Hub →
+                </Link>
+                <Link to="/courses/ctet" className="se-portal-cta blue">
+                  CTET Course Details
+                </Link>
+              </div>
             </div>
 
             <div className="se-portal-card">

@@ -16,8 +16,9 @@ function StudentPortal() {
           <h1>Student &amp; Parent Portal</h1>
           <p>
             Understand concepts. Practise confidently. Prepare for success.
-            Explore free Mathematics worksheets, CTET Mastery, and Sainik School
-            AISSEE OMR practice—with or without registration.
+            Explore free Mathematics &amp; Science Mastery, JEE Mains, Sainik
+            School AISSEE OMR practice, and Career Compass (Free Psychometric
+            Test)—with or without registration.
           </p>
           <div className="se-portal-actions">
             <Link
@@ -51,10 +52,7 @@ function StudentPortal() {
               JEE Mains Practice →
             </Link>
             <Link to="/career-compass" className="se-portal-btn-light">
-              Career Compass →
-            </Link>
-            <Link to="/ctet-mastery" className="se-portal-btn-outline">
-              CTET Mastery Hub
+              Career Compass (Free Psychometric Test) →
             </Link>
           </div>
         </div>
@@ -124,25 +122,6 @@ function StudentPortal() {
               >
                 Open Science Mastery →
               </Link>
-            </div>
-
-            <div className="se-portal-card">
-              <div>
-                <span className="se-tag-live">Free Hub + Cohort</span>
-                <h3>CTET Mastery</h3>
-                <p>
-                  Topic search, Simple &amp; Exam concept explanations, Daily 5
-                  quizzes with option-by-option feedback, and practice streaks.
-                </p>
-              </div>
-              <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                <Link to="/ctet-mastery" className="se-portal-cta">
-                  Open CTET Mastery →
-                </Link>
-                <Link to="/courses/ctet" className="se-portal-cta blue">
-                  Course Details
-                </Link>
-              </div>
             </div>
 
             <div className="se-portal-card">
@@ -245,12 +224,12 @@ function StudentPortal() {
 
             <div className="se-portal-card">
               <div>
-                <span className="se-tag-live">Free Guidance · Classes 8–12</span>
+                <span className="se-tag-live">Free Psychometric Test · Classes 8–12</span>
                 <h3>Scaffolders Career Compass</h3>
                 <p>
-                  Discover strengths across 8 career clusters with an interactive
-                  reasoning &amp; work-style check, Class 10/12 stream &amp;
-                  entrance roadmaps, and printable PDF career reports.
+                  Free psychometric test &amp; career discovery across 8
+                  clusters with reasoning and work-style analysis, Class 10/12
+                  stream &amp; entrance roadmaps, and printable PDF reports.
                 </p>
               </div>
               <Link
