@@ -235,7 +235,7 @@ function IndianGkPractice() {
     });
     setSecondsLeft(null);
     setView("result");
-  }, [view, qs, answers, startTime, playMode]);
+  }, [view, qs, answers, startTime, playMode, setHistory]);
 
   useEffect(() => {
     if (view !== "play" || secondsLeft === null) return undefined;

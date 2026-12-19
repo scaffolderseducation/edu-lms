@@ -94,10 +94,14 @@ export default function JeeMainsPractice() {
       .filter((v, i, a) => a.indexOf(v) === i),
   ];
 
+  const sessionDone = session?.done;
+  const sessionMode = session?.mode;
+  const sessionEnd = session?.end;
+
   useEffect(() => {
-    if (!session || session.done || session.mode !== "test") return undefined;
+    if (sessionDone !== false || sessionMode !== "test" || !sessionEnd) return undefined;
     const updateTimer = () => {
-      const leftMs = session.end - Date.now();
+      const leftMs = sessionEnd - Date.now();
       if (leftMs <= 0) {
         setSecondsLeft(0);
         setSession((prev) =>
@@ -117,7 +121,7 @@ export default function JeeMainsPractice() {
     updateTimer();
     const id = setInterval(updateTimer, 500);
     return () => clearInterval(id);
-  }, [session?.done, session?.mode, session?.end]);
+  }, [sessionDone, sessionMode, sessionEnd]);
 
   const startSession = (mode) => {
     if (!ack) {

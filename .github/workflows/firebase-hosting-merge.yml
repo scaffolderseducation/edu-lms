@@ -16,16 +16,21 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 20
           cache: 'npm'
 
       - name: Install Dependencies
         run: npm ci
 
+      - name: Run Unit Tests
+        run: npm test -- --watchAll=false src/pages/CTETMastery.test.js src/pages/Generators.test.js src/pages/Phase1Portals.test.js
+        env:
+          CI: true
+
       - name: Build Production Bundle
         run: npm run build
         env:
-          CI: false
+          CI: true
           REACT_APP_API_URL: ${{ secrets.REACT_APP_API_URL || 'https://scaffolders-backend.onrender.com' }}
           REACT_APP_RAZORPAY_KEY_ID: ${{ secrets.REACT_APP_RAZORPAY_KEY_ID || 'rzp_live_TCWSSqubwb2DYq' }}
           REACT_APP_FIREBASE_API_KEY: ${{ secrets.REACT_APP_FIREBASE_API_KEY || 'AIzaSyD9t4KYj1IIoETGxaYxRcCjbXPf07Z7Iyg' }}
@@ -36,7 +41,20 @@ jobs:
           REACT_APP_FIREBASE_APP_ID: ${{ secrets.REACT_APP_FIREBASE_APP_ID || '1:239638054705:web:f2808ab0c5c93d3e8c9210' }}
           REACT_APP_FIREBASE_MEASUREMENT_ID: ${{ secrets.REACT_APP_FIREBASE_MEASUREMENT_ID || 'G-4SW5ZKJGNE' }}
 
+      - name: Check Firebase deploy secret
+        id: check_secret
+        run: |
+          if [ -n "$FIREBASE_SA" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping automated deploy: FIREBASE_SERVICE_ACCOUNT_EDUAI_5D594 secret is not configured."
+          fi
+        env:
+          FIREBASE_SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_EDUAI_5D594 }}
+
       - name: Deploy to Firebase Hosting
+        if: steps.check_secret.outputs.enabled == 'true'
         uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
