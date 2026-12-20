@@ -210,6 +210,17 @@ const SEARCHABLE_PROGRAMS = [
     cta: "View Sainik School Course →",
   },
   {
+    id: "english-story-studio",
+    badge: "100% Free · Ages 4–15",
+    title: "English Story & Speaking Studio (With Indian History)",
+    description:
+      "Read illustrated Panchatantra, Culture, Science & Indian History stories with voice pronunciation practice, syllable coaching, comprehension quizzes, and child-safe My Story Corner.",
+    keywords:
+      "english story speaking studio pronunciation reading aloud kids indian history panchatantra rudrama devi ashoka free",
+    to: "/student/english-story-studio",
+    cta: "Open Story & Speaking Studio →",
+  },
+  {
     id: "school-leadership",
     badge: "School Solutions",
     title: "School Leadership & Academic Excellence",
@@ -715,6 +726,27 @@ function HomePage() {
                 style={{ background: "#0f6e6a" }}
               >
                 Open Career Compass →
+              </Link>
+            </div>
+
+            <div className="se-card">
+              <div>
+                <span className="se-badge" style={{ background: "#dbeafe", color: "#1d4ed8" }}>
+                  100% Free · Ages 4–15 · Voices &amp; History
+                </span>
+                <h3>English Story &amp; Speaking Studio</h3>
+                <p>
+                  Illustrated stories across Panchatantra, Science &amp; Indian
+                  History with interactive pronunciation coaching, slow-learner audio,
+                  and My Story Corner.
+                </p>
+              </div>
+              <Link
+                to="/student/english-story-studio"
+                className="se-card-btn"
+                style={{ background: "#1d4ed8" }}
+              >
+                Open Story &amp; Speaking Studio →
               </Link>
             </div>
           </div>

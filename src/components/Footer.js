@@ -76,6 +76,9 @@ export default function Footer() {
           <Link to="/career-compass">
             Career Compass
           </Link>
+          <Link to="/student/english-story-studio">
+            Story &amp; Speaking Studio
+          </Link>
 
           <Link to="/privacy-policy">
             Privacy Policy

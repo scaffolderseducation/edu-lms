@@ -9,6 +9,7 @@ Disallow: /certificate-payment
 Disallow: /payment
 Disallow: /payment-success
 Disallow: /admin-upload
+Disallow: /admin/story-generator
 Disallow: /test-login
 Disallow: /owner-analytics
 

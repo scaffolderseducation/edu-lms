@@ -222,6 +222,20 @@ const ROUTE_SEO = {
     title: "Owner Analytics | Scaffolders Education",
     description: "Private owner analytics dashboard.",
   },
+  "/student/english-story-studio": {
+    title: "English Story & Speaking Studio (Free Reading & Pronunciation) | Scaffolders Education",
+    description:
+      "100% free English reading and speaking studio for children ages 4–15 with illustrated Panchatantra, Science, and Indian History stories, syllable coaching, and Read-Along voice feedback.",
+  },
+  "/english-story-studio": {
+    title: "English Story & Speaking Studio | Scaffolders Education",
+    description:
+      "Free child-friendly English reading, speaking, and pronunciation studio with Indian History stories.",
+  },
+  "/admin/story-generator": {
+    title: "Story Generator & Moderation Queue | Scaffolders Education",
+    description: "Restricted teacher/owner story curation workspace.",
+  },
 };
 
 function upsertMeta(selector, createAttrs, content) {
@@ -286,6 +300,7 @@ function SeoManager() {
     const isPrivateRoute =
       pathname.startsWith("/owner-analytics") ||
       pathname.startsWith("/admin-upload") ||
+      pathname.startsWith("/admin/story-generator") ||
       pathname.startsWith("/test-login") ||
       pathname.startsWith("/dashboard");
     upsertMeta(

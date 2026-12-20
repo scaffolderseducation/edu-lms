@@ -72,6 +72,12 @@ const SainikSchoolMastery = lazyWithRetry(() =>
 
 const AdminUpload = lazyWithRetry(() => import("./AdminUpload"));
 const OwnerAnalytics = lazyWithRetry(() => import("./pages/OwnerAnalytics"));
+const EnglishStoryStudio = lazyWithRetry(() =>
+  import("./pages/EnglishStoryStudio")
+);
+const StoryGeneratorAdmin = lazyWithRetry(() =>
+  import("./pages/StoryGeneratorAdmin")
+);
 const ModuleWrapper = lazyWithRetry(() => import("./pages/ModuleWrapper"));
 const TestLogin = lazyWithRetry(() => import("./TestLogin"));
 
@@ -155,6 +161,19 @@ function App() {
           <Route
             path="/students/career-compass"
             element={<CareerCompass />}
+          />
+
+          <Route
+            path="/student/english-story-studio"
+            element={<EnglishStoryStudio />}
+          />
+          <Route
+            path="/english-story-studio"
+            element={<EnglishStoryStudio />}
+          />
+          <Route
+            path="/admin/story-generator"
+            element={<StoryGeneratorAdmin />}
           />
           <Route
             path="/students/science"

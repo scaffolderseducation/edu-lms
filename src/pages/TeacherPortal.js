@@ -75,6 +75,15 @@ const TEACHER_TOOLS = [
     to: "/teachers/math-lab-generator",
     cta: "Launch Math Lab Generator →",
   },
+  {
+    id: "story-generator-admin",
+    tag: "Editorial & Story Studio",
+    title: "English Story Generator & Curriculum Queue",
+    description:
+      "Generate curriculum story drafts across the 500-story plan, inspect 4 SVG illustrations per story, run safety & readability gates, and moderate student stories.",
+    to: "/admin/story-generator",
+    cta: "Open Story Generator →",
+  },
 ];
 
 function TeacherPortal() {

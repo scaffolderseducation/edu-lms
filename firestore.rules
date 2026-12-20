@@ -102,6 +102,44 @@ service cloud.firestore {
     }
 
     /* =========================================
+       ENGLISH STORY & SPEAKING STUDIO
+    ========================================= */
+    match /stories/{storyId} {
+      allow read:
+        if (resource != null && resource.data.status == "published") || isOwnerAdmin();
+
+      allow create, update, delete:
+        if isOwnerAdmin();
+    }
+
+    match /storyProgress/{uid} {
+      allow read, write:
+        if (request.auth != null && request.auth.uid == uid) || isOwnerAdmin();
+    }
+
+    match /studentSubmissions/{subId} {
+      allow read:
+        if (resource != null && resource.data.status == "approved")
+        || (request.auth != null && resource != null && resource.data.userId == request.auth.uid)
+        || isOwnerAdmin();
+
+      allow create:
+        if request.resource.data.status == "submitted"
+        && request.resource.data.parentConsentConfirmed == true;
+
+      allow update, delete:
+        if isOwnerAdmin();
+    }
+
+    match /generationBatches/{batchId} {
+      allow read, write: if isOwnerAdmin();
+    }
+
+    match /auditLog/{logId} {
+      allow read, write: if isOwnerAdmin();
+    }
+
+    /* =========================================
        DEFAULT DENY EVERYTHING ELSE
     ========================================= */
     match /{document=**} {

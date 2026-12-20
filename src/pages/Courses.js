@@ -1117,6 +1117,46 @@ function Courses() {
                 Open Career Compass →
               </Link>
             </div>
+
+            <div
+              style={{
+                background: "#eff6ff",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #bfdbfe",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#1d4ed8", marginTop: 0, fontSize: "19px" }}>
+                  English Story &amp; Speaking Studio
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  100% free interactive story reading and pronunciation studio for
+                  ages 4–15 featuring illustrated Indian History, Panchatantra, and
+                  Read-Along voice coaching.
+                </p>
+              </div>
+              <Link
+                to="/student/english-story-studio"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#1d4ed8",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open Story &amp; Speaking Studio →
+              </Link>
+            </div>
           </div>
         </div>
 

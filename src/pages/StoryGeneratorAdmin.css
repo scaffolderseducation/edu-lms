@@ -1,0 +1,167 @@
+.sga-page {
+  min-height: 100vh;
+  background: #f1f5f9;
+  color: #0f172a;
+  padding: 24px 16px 64px;
+}
+
+.sga-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sga-header {
+  background: #0f172a;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 22px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.sga-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.55rem;
+}
+
+.sga-header p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.sga-card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+.sga-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sga-metric {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.sga-metric strong {
+  display: block;
+  font-size: 1.45rem;
+  color: #1d4ed8;
+}
+
+.sga-table-wrap {
+  overflow-x: auto;
+}
+
+.sga-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.sga-table th,
+.sga-table td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 9px 10px;
+  text-align: left;
+}
+
+.sga-table th {
+  background: #f8fafc;
+  font-weight: 700;
+}
+
+.sga-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.sga-btn {
+  border: none;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.sga-btn-primary {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+.sga-btn-emerald {
+  background: #059669;
+  color: #ffffff;
+}
+
+.sga-btn-amber {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.sga-btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.sga-btn-neutral {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.sga-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.sga-badge.pass {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.sga-badge.warn {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.sga-badge.fail {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.sga-auth-box {
+  max-width: 440px;
+  margin: 48px auto;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.sga-review-item {
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #f8fafc;
+}

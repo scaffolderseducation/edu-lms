@@ -167,6 +167,21 @@ function StudentPortal() {
 
             <div className="se-portal-card">
               <div>
+                <span className="se-tag-live">100% Free · Ages 4–15 · Voices &amp; Art</span>
+                <h3>English Story &amp; Speaking Studio</h3>
+                <p>
+                  Read illustrated stories (Panchatantra, Science, and{" "}
+                  <strong>Indian History</strong>), listen in Indian/British/American
+                  English, and practise pronunciation sentence by sentence.
+                </p>
+              </div>
+              <Link to="/student/english-story-studio" className="se-portal-cta emerald">
+                Open Story &amp; Speaking Studio →
+              </Link>
+            </div>
+
+            <div className="se-portal-card">
+              <div>
                 <span className="se-tag-live">Free OMR · Grades 3–12</span>
                 <h3>English OMR Competition Master</h3>
                 <p>

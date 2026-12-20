@@ -25,6 +25,10 @@ Open [customCareerData.js](file:///D:/sarika/edu-lms/src/data/customCareerData.j
 3. **`CUSTOM_TECH_GROUPS`** -> Adds new tracks under **Data, AI & Tech Explorer**.
 4. **`CUSTOM_CAREER_FAQS`** -> Adds new Student & Parent Guidance FAQ accordion items.
 
+## 1C. Where to Add New English Story & Speaking Studio Stories & Pronunciations
+
+Open [customStoriesRegistry.js](file:///D:/sarika/edu-lms/src/data/englishStoryStudio/customStoriesRegistry.js) or use the Teacher/Owner batch generator at `/admin/story-generator` (with optional `GEMINI_API_KEY` / `OPENAI_API_KEY` configured on `scaffolders-backend`) to add stories across Categories A–K (up to and beyond the 500-story roadmap) and custom Indian pronunciation entries.
+
 ---
 
 ## 2. Where to Add New Math Topics or Chapters for Worksheets & Blueprints
