@@ -530,6 +530,67 @@ function HomePage() {
           <div className="se-grid-4">
             <div className="se-card">
               <div>
+                <span className="se-badge" style={{ background: "#ccfbf1", color: "#0f766e" }}>
+                  New · Free Practice · 50 Daily Tests
+                </span>
+                <h3>NEET (UG) Practice Generator</h3>
+                <p>
+                  50 distinct daily tests &amp; custom topic-wise/mixed drills across
+                  all 50 NMC Physics, Chemistry &amp; Biology units with NCERT solutions.
+                </p>
+              </div>
+              <Link
+                to="/neet-practice"
+                className="se-card-btn"
+                style={{ background: "#0f766e" }}
+              >
+                Open NEET Practice →
+              </Link>
+            </div>
+
+            <div className="se-card">
+              <div>
+                <span className="se-badge" style={{ background: "#e0e7ff", color: "#4338ca" }}>
+                  New · 80 Games · Multi-Device Sync
+                </span>
+                <h3>NCERT Math Games &amp; Discovery Lab</h3>
+                <p>
+                  16 NCERT Class 1–8 Maths topics × 5 unique games each (Visual Builders,
+                  Error Detectives &amp; Stories) with live multi-device challenge rooms.
+                </p>
+              </div>
+              <Link
+                to="/math-games"
+                className="se-card-btn"
+                style={{ background: "#4f46e5" }}
+              >
+                Play NCERT Math Games →
+              </Link>
+            </div>
+
+            <div className="se-card">
+              <div>
+                <span className="se-badge" style={{ background: "#dbeafe", color: "#1d4ed8" }}>
+                  New · 100% Free · Ages 4–15
+                </span>
+                <h3>English Story &amp; Speaking Studio</h3>
+                <p>
+                  Illustrated stories across Panchatantra, Science &amp; Indian
+                  History with interactive pronunciation coaching, slow-learner audio,
+                  and My Story Corner.
+                </p>
+              </div>
+              <Link
+                to="/student/english-story-studio"
+                className="se-card-btn"
+                style={{ background: "#1d4ed8" }}
+              >
+                Open Story &amp; Speaking Studio →
+              </Link>
+            </div>
+
+            <div className="se-card">
+              <div>
                 <span className="se-badge">Free Tool · Educators</span>
                 <h3>Lesson Plan Generator</h3>
                 <p>
@@ -758,67 +819,6 @@ function HomePage() {
                 style={{ background: "#0f6e6a" }}
               >
                 Open Career Compass →
-              </Link>
-            </div>
-
-            <div className="se-card">
-              <div>
-                <span className="se-badge" style={{ background: "#dbeafe", color: "#1d4ed8" }}>
-                  100% Free · Ages 4–15 · Voices &amp; History
-                </span>
-                <h3>English Story &amp; Speaking Studio</h3>
-                <p>
-                  Illustrated stories across Panchatantra, Science &amp; Indian
-                  History with interactive pronunciation coaching, slow-learner audio,
-                  and My Story Corner.
-                </p>
-              </div>
-              <Link
-                to="/student/english-story-studio"
-                className="se-card-btn"
-                style={{ background: "#1d4ed8" }}
-              >
-                Open Story &amp; Speaking Studio →
-              </Link>
-            </div>
-
-            <div className="se-card">
-              <div>
-                <span className="se-badge" style={{ background: "#e0e7ff", color: "#4338ca" }}>
-                  Free · 80 Games · Multi-Device Sync
-                </span>
-                <h3>NCERT Math Games &amp; Discovery Lab</h3>
-                <p>
-                  16 NCERT Class 1–8 Maths topics × 5 unique games each (Visual Builders,
-                  Error Detectives &amp; Stories) with live multi-device challenge rooms.
-                </p>
-              </div>
-              <Link
-                to="/math-games"
-                className="se-card-btn"
-                style={{ background: "#4f46e5" }}
-              >
-                Play NCERT Math Games →
-              </Link>
-            </div>
-
-            <div className="se-card">
-              <div>
-                <span className="se-badge" style={{ background: "#ccfbf1", color: "#0f766e" }}>
-                  Free Practice · 50 Daily Tests · PCB
-                </span>
-                <h3>NEET (UG) Practice Generator</h3>
-                <p>
-                  50 distinct daily tests &amp; custom topic-wise/mixed drills across
-                  all 50 NMC Physics, Chemistry &amp; Biology units with NCERT solutions.
-                </p>
-              </div>
-              <Link
-                to="/neet-practice"
-                className="se-card-btn"
-                style={{ background: "#0f766e" }}
-              >
-                Open NEET Practice →
               </Link>
             </div>
           </div>
