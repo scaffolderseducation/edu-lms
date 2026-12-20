@@ -71,6 +71,7 @@ const SainikSchoolMastery = lazyWithRetry(() =>
 
 
 const AdminUpload = lazyWithRetry(() => import("./AdminUpload"));
+const OwnerAnalytics = lazyWithRetry(() => import("./pages/OwnerAnalytics"));
 const ModuleWrapper = lazyWithRetry(() => import("./pages/ModuleWrapper"));
 const TestLogin = lazyWithRetry(() => import("./TestLogin"));
 
@@ -275,6 +276,10 @@ function App() {
           <Route
             path="/admin-upload"
             element={<AdminUpload />}
+          />
+          <Route
+            path="/owner-analytics"
+            element={<OwnerAnalytics />}
           />
 
           <Route

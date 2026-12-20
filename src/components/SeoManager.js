@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import blogData from "../blogs/blogData";
+import { recordSiteVisit } from "../utils/visitorTracker";
 
 const BASE_URL = "https://scaffolderseducation.in";
 
@@ -217,6 +218,10 @@ const ROUTE_SEO = {
     title: "Refund Policy | Scaffolders Education",
     description: "Refund and cancellation policy for Scaffolders Education courses.",
   },
+  "/owner-analytics": {
+    title: "Owner Analytics | Scaffolders Education",
+    description: "Private owner analytics dashboard.",
+  },
 };
 
 function upsertMeta(selector, createAttrs, content) {
@@ -277,6 +282,19 @@ function SeoManager() {
       document.head.appendChild(canonicalLink);
     }
     canonicalLink.setAttribute("href", canonicalUrl);
+
+    const isPrivateRoute =
+      pathname.startsWith("/owner-analytics") ||
+      pathname.startsWith("/admin-upload") ||
+      pathname.startsWith("/test-login") ||
+      pathname.startsWith("/dashboard");
+    upsertMeta(
+      'meta[name="robots"]',
+      { name: "robots" },
+      isPrivateRoute ? "noindex, nofollow" : "index, follow"
+    );
+
+    recordSiteVisit(pathname);
   }, [pathname]);
 
   return null;

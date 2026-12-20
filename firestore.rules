@@ -3,47 +3,60 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    function isOwnerAdmin() {
+      return request.auth != null &&
+        request.auth.token.email_verified == true &&
+        (
+          request.auth.token.email == "sarikakjjain@gmail.com" ||
+          request.auth.token.email == "scaffolders.sj@gmail.com"
+        );
+    }
+
     /* =========================================
-       USERS
+       USERS (Own profile OR Verified Owner Admin)
     ========================================= */
     match /users/{userId} {
+      allow read:
+        if (request.auth != null && request.auth.uid == userId) || isOwnerAdmin();
 
-      // Only logged-in owner can access own profile
-      allow read, write:
-        if request.auth != null &&
-        request.auth.uid == userId;
+      allow write:
+        if request.auth != null && request.auth.uid == userId;
+    }
+
+    /* =========================================
+       VISITOR LOGS (Anonymous write-once per day, strictly readable by Verified Owner Admin ONLY)
+    ========================================= */
+    match /visitLogs/{visitId} {
+      allow create:
+        if request.resource.data.keys().hasOnly(["date", "visitorId", "firstPath", "isLoggedIn", "createdAt"]) &&
+           request.resource.data.date is string &&
+           request.resource.data.date.size() == 10 &&
+           request.resource.data.visitorId is string &&
+           request.resource.data.visitorId.size() >= 8 &&
+           request.resource.data.visitorId.size() <= 80 &&
+           request.resource.data.firstPath is string &&
+           request.resource.data.firstPath.size() <= 160 &&
+           request.resource.data.isLoggedIn is bool;
+
+      allow read: if isOwnerAdmin();
+      allow update, delete: if false;
     }
 
     /* =========================================
        COURSES
-       Future scalable LMS structure
     ========================================= */
     match /courses/{courseId} {
-
-      // Any logged-in user can read published courses
       allow read: if request.auth != null;
+      allow write: if isOwnerAdmin();
 
-      // Only admins can create/edit courses later
-      allow write: if false;
-
-      /* =====================================
-         MODULES INSIDE COURSES
-      ===================================== */
       match /modules/{moduleId} {
-
         allow read: if request.auth != null;
-
-        allow write: if false;
+        allow write: if isOwnerAdmin();
       }
 
-      /* =====================================
-         QUIZZES INSIDE COURSES
-      ===================================== */
       match /quizzes/{quizId} {
-
         allow read: if request.auth != null;
-
-        allow write: if false;
+        allow write: if isOwnerAdmin();
       }
     }
 
@@ -51,14 +64,12 @@ service cloud.firestore {
        QUIZ ATTEMPTS
     ========================================= */
     match /quizAttempts/{attemptId} {
-
       allow create:
         if request.auth != null &&
-        request.auth.uid == request.resource.data.userId;
+        request.resource.data.userId == request.auth.uid;
 
       allow read:
-        if request.auth != null &&
-        request.auth.uid == resource.data.userId;
+        if (request.auth != null && resource.data.userId == request.auth.uid) || isOwnerAdmin();
 
       allow update, delete: if false;
     }
@@ -67,14 +78,12 @@ service cloud.firestore {
        CERTIFICATES
     ========================================= */
     match /certificates/{certificateId} {
-
       allow read:
-        if request.auth != null &&
-        request.auth.uid == resource.data.userId;
+        if (request.auth != null && resource.data.userId == request.auth.uid) || isOwnerAdmin();
 
       allow create:
         if request.auth != null &&
-        request.auth.uid == request.resource.data.userId;
+        request.resource.data.userId == request.auth.uid;
 
       allow update, delete: if false;
     }
@@ -83,10 +92,8 @@ service cloud.firestore {
        PAYMENTS
     ========================================= */
     match /payments/{paymentId} {
-
       allow read:
-        if request.auth != null &&
-        request.auth.uid == resource.data.userId;
+        if (request.auth != null && resource.data.userId == request.auth.uid) || isOwnerAdmin();
 
       allow create:
         if request.auth != null;

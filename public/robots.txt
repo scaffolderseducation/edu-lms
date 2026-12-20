@@ -10,5 +10,6 @@ Disallow: /payment
 Disallow: /payment-success
 Disallow: /admin-upload
 Disallow: /test-login
+Disallow: /owner-analytics
 
 Sitemap: https://scaffolderseducation.in/sitemap.xml

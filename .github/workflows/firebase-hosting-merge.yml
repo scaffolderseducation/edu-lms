@@ -23,7 +23,7 @@ jobs:
         run: npm ci
 
       - name: Run Unit Tests
-        run: npm test -- --watchAll=false src/pages/CTETMastery.test.js src/pages/Generators.test.js src/pages/Phase1Portals.test.js
+        run: npm test -- --watchAll=false src/pages/CTETMastery.test.js src/pages/Generators.test.js src/pages/Phase1Portals.test.js src/pages/OwnerAnalytics.test.js
         env:
           CI: true
 
