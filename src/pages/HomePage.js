@@ -1028,8 +1028,8 @@ function HomePage() {
                 <span className="se-badge">About Scaffolders Education</span>
                 <h3>Led by Sarika Jain</h3>
                 <p>
-                  MSc (Statistics), MBA, IIM Trichy (Business Analytics), 4-time
-                  CTET qualified, UGC NET &amp; APS-CSB qualified educator with
+                  MSc (Statistics), MBA, B.Ed (Topper), IIM Trichy (Business Analytics),
+                  4-time CTET qualified, UGC NET &amp; APS-CSB qualified educator with
                   10+ years of teaching experience including Army Public School.
                 </p>
               </div>

@@ -31,7 +31,7 @@ import aiToolsTeachers from "../assets/blogs/ai-tools-every-teacher-should-know.
 import skills21stCentury from "../assets/blogs/21st-century-skills-for-every-teacher.jpg";// src/blogs/blogData.js
 
 const authorInfo =
-  "Sarika Jain | MSc (Statistics), MBA, IIM Trichy (Business Analytics) | Educator with 10+ years of teaching experience including Army Public School | Passionate about AI-driven learning, analytics, and future-ready education";
+  "Sarika Jain | MSc (Statistics), MBA, B.Ed (Topper), IIM Trichy (Business Analytics) | Educator with 10+ years of teaching experience including Army Public School | Passionate about AI-driven learning, analytics, and future-ready education";
 
 const blogData = [
   {

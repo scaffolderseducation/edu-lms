@@ -199,7 +199,7 @@ const ROUTE_SEO = {
   "/about": {
     title: "About Sarika Jain & Scaffolders Education | Lead Instructor",
     description:
-      "Learn about Scaffolders Education and founder Sarika Jain (MSc Statistics, MBA, IIM Trichy, 4x CTET qualified educator).",
+      "Learn about Scaffolders Education and founder Sarika Jain (MSc Statistics, MBA, B.Ed Topper, IIM Trichy, 4x CTET qualified educator).",
   },
   "/contact": {
     title: "Contact Scaffolders Education | Hyderabad, Telangana",

@@ -166,6 +166,19 @@ function About() {
               </span>
               <span
                 style={{
+                  background: "#fef3c7",
+                  color: "#92400e",
+                  padding: "6px 14px",
+                  borderRadius: "20px",
+                  fontSize: "14px",
+                  fontWeight: "600",
+                  border: "1px solid #fcd34d",
+                }}
+              >
+                🏆 B.Ed (Topper)
+              </span>
+              <span
+                style={{
                   background: "#fff3e0",
                   color: "#e65100",
                   padding: "6px 14px",
