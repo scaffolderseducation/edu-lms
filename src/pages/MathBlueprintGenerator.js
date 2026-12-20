@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { generatePaperFromBlueprint } from "../utils/mathBlueprintEngine";
+import { buildDocumentWatermarkHtml } from "../utils/printWatermark";
 import "./MathBlueprintGenerator.css";
 
 const DIFFS = ["Easy", "Moderate", "Difficult"];
@@ -481,6 +482,7 @@ function MathBlueprintGenerator() {
       }
       <hr/>
       ${bodyHtml}
+      ${buildDocumentWatermarkHtml("Mathematics Examination Paper")}
     </body>
     </html>`;
 

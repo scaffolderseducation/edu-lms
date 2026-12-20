@@ -8,7 +8,8 @@ export default function Footer() {
       <div className="footer-content">
 
         <p>
-          © {new Date().getFullYear()} Scaffolders Education
+          © {new Date().getFullYear()} Scaffolders Education · Original Educational Content &amp; Tools.
+          Automated scraping, mirroring, or commercial resale strictly prohibited.
         </p>
 
         <div className="footer-links">

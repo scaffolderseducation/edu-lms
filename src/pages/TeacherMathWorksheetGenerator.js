@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { generateWorksheetLocally } from "../utils/mathWorksheetEngine";
+import { buildDocumentWatermarkHtml } from "../utils/printWatermark";
 import "./TeacherMathWorksheetGenerator.css";
 
 const DEFAULT_TEACHER_WS_WARNING =
@@ -368,6 +369,7 @@ function TeacherMathWorksheetGenerator() {
     }</p>
       <hr/>
       ${qsHtml}
+      ${buildDocumentWatermarkHtml("Teacher Mathematics Worksheet")}
     </body>
     </html>`;
 

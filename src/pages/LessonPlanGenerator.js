@@ -2,6 +2,10 @@ import React, { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { jsPDF } from "jspdf";
 import {
+  buildDocumentWatermarkHtml,
+  buildDocumentWatermarkText,
+} from "../utils/printWatermark";
+import {
   durLabel,
   generateLessonPlanLocally,
 } from "../utils/lessonPlanEngine";
@@ -165,9 +169,14 @@ function buildLessonPlanPdfBlob(plan, reviewWarning) {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.setTextColor(120);
-    doc.text(`Page ${p} of ${pageCount} · Scaffolders Education`, W / 2, H - 24, {
-      align: "center",
-    });
+    doc.text(
+      `Page ${p} of ${pageCount} · ${buildDocumentWatermarkText("Lesson Plan")}`,
+      W / 2,
+      H - 24,
+      {
+        align: "center",
+      }
+    );
   }
 
   return doc.output("blob");
@@ -249,6 +258,7 @@ function buildLessonPlanWordBlob(plan, reviewWarning) {
     <p>${esc(plan.homework)}</p>
     <h2>K. Teacher's Closing Script</h2>
     <p>${esc(plan.closing)}</p>
+    ${buildDocumentWatermarkHtml("Lesson Plan")}
   </body>
   </html>`;
 
