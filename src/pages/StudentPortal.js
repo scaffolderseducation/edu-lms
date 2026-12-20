@@ -54,6 +54,9 @@ function StudentPortal() {
             <Link to="/career-compass" className="se-portal-btn-light">
               Career Compass (Free Psychometric Test) →
             </Link>
+            <Link to="/student/english-story-studio" className="se-portal-btn-light">
+              Story &amp; Speaking Studio →
+            </Link>
           </div>
         </div>
       </section>

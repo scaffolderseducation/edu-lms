@@ -362,6 +362,7 @@ function HomePage() {
                   <li>✓ Maths &amp; Science Mastery (1–12)</li>
                   <li>✓ JEE Mains &amp; Sainik OMR Prep</li>
                   <li>✓ Free Psychometric Career Compass</li>
+                  <li>✓ English Story &amp; Speaking Studio (4–15)</li>
                   <li>✓ Instant Solutions &amp; Quizzes</li>
                 </ul>
               </div>
@@ -390,6 +391,9 @@ function HomePage() {
                 </Link>
                 <Link to="/career-compass" className="se-cta-secondary">
                   Career Compass (Free Psychometric Test)
+                </Link>
+                <Link to="/student/english-story-studio" className="se-cta-secondary">
+                  Story &amp; Speaking Studio
                 </Link>
               </div>
             </div>
