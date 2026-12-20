@@ -2,10 +2,22 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   JEE_2027_UNITS,
+  JEE_30_CBTS,
   buildFull3HourCbtPaper,
   buildJeeCustomSession,
 } from "../data/jeePracticeEngine";
 import "./JeeMainsPractice.css";
+
+const LS_CBT_DONE_KEY = "scaffolders_jee_30cbts_done_v1";
+
+function loadCompletedCbts() {
+  try {
+    const raw = localStorage.getItem(LS_CBT_DONE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch (e) {
+    return [];
+  }
+}
 
 // Authentic JEE Main 2027 Paper 1 Configuration (+4 / -1 for both Section A MCQ & Section B Numerical)
 const PATTERN = {
@@ -47,6 +59,8 @@ export default function JeeMainsPractice() {
   const [unitFilter, setUnitFilter] = useState("ALL");
   const [cnt, setCnt] = useState(15);
   const [warnMsg, setWarnMsg] = useState("");
+  const [cbtMix, setCbtMix] = useState("ALL_MPC"); // ALL_MPC | MP | PC | MC | SINGLE
+  const [completedCbts, setCompletedCbts] = useState(loadCompletedCbts);
 
   // Active exam / practice session
   const [session, setSession] = useState(null);
@@ -100,14 +114,38 @@ export default function JeeMainsPractice() {
     return true;
   };
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(LS_CBT_DONE_KEY, JSON.stringify(completedCbts));
+    } catch (e) {
+      // ignore storage write error
+    }
+  }, [completedCbts]);
+
   // Start Authentic 3-Hour Full Paper 1 CBT (75 Questions, 300 Marks, 180:00)
-  const startFull3HourCbt = () => {
+  const startFull3HourCbt = ({
+    seed = Date.now(),
+    title = "JEE (Main) 2027 Paper 1 — Full 3-Hour Free CBT Mock",
+    cbtNumber = null,
+    subjectsOverride = null,
+    unitOverride = "ALL",
+  } = {}) => {
     if (!ensureAck()) return;
-    const qs = buildFull3HourCbtPaper(Date.now());
+    let subjects = subjectsOverride;
+    if (!subjects) {
+      if (cbtMix === "MP") subjects = ["Mathematics", "Physics"];
+      else if (cbtMix === "PC") subjects = ["Physics", "Chemistry"];
+      else if (cbtMix === "MC") subjects = ["Mathematics", "Chemistry"];
+      else if (cbtMix === "SINGLE" && subFilter !== "All") subjects = [subFilter];
+      else subjects = ["Mathematics", "Physics", "Chemistry"];
+    }
+    const qs = buildFull3HourCbtPaper(seed, { subjects, unitId: unitOverride });
     const durationMs = PATTERN.fullCbtDurationMs;
     setSession({
       mode: "cbt",
-      title: "JEE (Main) 2027 Paper 1 — Full 3-Hour Free CBT Mock",
+      cbtNumber,
+      cbtSubjects: subjects,
+      title,
       qs,
       ans: {},
       vis: { 0: true },
@@ -195,6 +233,9 @@ export default function JeeMainsPractice() {
 
   const submitFinalTest = () => {
     if (!session || session.done) return;
+    if (session.cbtNumber && !completedCbts.includes(session.cbtNumber)) {
+      setCompletedCbts((prev) => [...prev, session.cbtNumber]);
+    }
     setSession({
       ...session,
       done: true,
@@ -283,12 +324,12 @@ export default function JeeMainsPractice() {
               )}
             </div>
 
-            {/* PROMINENT 3-HOUR FREE CBT BANNER (ALWAYS ACCESSIBLE) */}
+            {/* PROMINENT 3-HOUR FREE CBT BANNER & MIXED SUBJECT CREATOR */}
             <section className="jmp-cbt-banner">
               <span className="jmp-tag" style={{ background: "rgba(255,255,255,0.18)", color: "#fde68a", borderColor: "transparent" }}>
-                Authentic Paper 1 CBT · Zero Cost
+                Authentic 3-Hr Paper 1 CBT · 30+ Mixed Exams · Zero Cost
               </span>
-              <h2>Full 3-Hour JEE Main Paper 1 CBT Simulation</h2>
+              <h2>Full 3-Hour JEE Main Paper 1 CBT Simulation (Mixed Subjects or Topic)</h2>
               <p>
                 Actual exam structure: <strong>75 Questions · 300 Marks · 180 Minutes (03:00:00)</strong>{" "}
                 covering <strong>Mathematics (20 MCQ + 5 Numerical)</strong>,{" "}
@@ -297,6 +338,23 @@ export default function JeeMainsPractice() {
                 Section Switching, Mark-for-Review, +4/−1 marking, and comprehensive post-submission
                 diagnostic feedback &amp; worked solutions.
               </p>
+
+              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center", marginBottom: "12px" }}>
+                <label style={{ fontSize: "0.9rem", fontWeight: 700, color: "#e0e7ff" }}>
+                  CBT Subject Mix:{" "}
+                  <select
+                    value={cbtMix}
+                    onChange={(e) => setCbtMix(e.target.value)}
+                    style={{ padding: "8px 10px", borderRadius: "8px", border: "none", fontWeight: 700 }}
+                  >
+                    <option value="ALL_MPC">All 3 Subjects Mixed (Mathematics + Physics + Chemistry — 75 Qs)</option>
+                    <option value="MP">Mixed: Mathematics + Physics (75 Qs · 3 Hrs)</option>
+                    <option value="PC">Mixed: Physics + Chemistry (75 Qs · 3 Hrs)</option>
+                    <option value="MC">Mixed: Mathematics + Chemistry (75 Qs · 3 Hrs)</option>
+                  </select>
+                </label>
+              </div>
+
               <button
                 type="button"
                 style={{
@@ -308,20 +366,20 @@ export default function JeeMainsPractice() {
                   fontWeight: 800,
                   cursor: "pointer",
                 }}
-                onClick={startFull3HourCbt}
+                onClick={() => startFull3HourCbt()}
               >
                 Launch Free 3-Hour Full CBT (75 Qs) →
               </button>
             </section>
 
-            {/* MODE TABS: TOPIC PRACTICE vs COMPLETE 54-UNIT SYLLABUS */}
+            {/* MODE TABS: 30 MIXED 3-HR CBTs + TOPIC PRACTICE vs COMPLETE 54-UNIT SYLLABUS */}
             <div className="jmp-tabs" role="tablist">
               <button
                 type="button"
                 className={`jmp-tab-btn ${homeTab !== "syllabus" ? "active" : ""}`}
-                onClick={() => setHomeTab("custom")}
+                onClick={() => setHomeTab("cbt")}
               >
-                Topic-Wise Practice &amp; Quick Timed Tests
+                30 Full 3-Hour Mixed CBTs &amp; Topic Drills
               </button>
               <button
                 type="button"
@@ -333,8 +391,56 @@ export default function JeeMainsPractice() {
             </div>
 
             {homeTab !== "syllabus" && (
-              <section className="jmp-card">
-                <h2 style={{ marginTop: 0 }}>Topic-Wise &amp; Subject-Wise Mastery Practice</h2>
+              <>
+                {/* 30 DISTINCT MIXED-SUBJECT 3-HOUR CBTs */}
+                <section className="jmp-card">
+                  <div className="jmp-row" style={{ justifyContent: "space-between", marginBottom: "10px" }}>
+                    <div>
+                      <h2 style={{ margin: 0 }}>30 Full-Syllabus Mixed 3-Hour CBTs (CBT #1 – #30)</h2>
+                      <p className="jmp-mu" style={{ margin: "2px 0 0" }}>
+                        Every test mixes Mathematics, Physics &amp; Chemistry (75 Qs · 300 Marks · 180 Min) with unique paper sets.
+                      </p>
+                    </div>
+                    <span className="jmp-pill">{completedCbts.length}/30 Completed</span>
+                  </div>
+                  <div className="jmp-cbt-30-grid">
+                    {JEE_30_CBTS.map((cbt) => {
+                      const isDone = completedCbts.includes(cbt.cbtNumber);
+                      return (
+                        <div
+                          key={cbt.cbtNumber}
+                          className={`jmp-cbt-30-card ${isDone ? "done" : ""}`}
+                        >
+                          <div>
+                            <span className="jmp-tag">Mixed MPC · 3 Hrs</span>
+                            {isDone && <span className="jmp-tag" style={{ color: "#15803d", borderColor: "#16a34a" }}>Done ✓</span>}
+                            <h4 style={{ margin: "6px 0 4px" }}>{cbt.title}</h4>
+                            <p className="jmp-mu" style={{ margin: 0, fontSize: "0.78rem" }}>
+                              {cbt.subtitle} · 75 Qs · 300 Marks
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            className="jmp-p"
+                            onClick={() =>
+                              startFull3HourCbt({
+                                seed: cbt.seed,
+                                title: cbt.title,
+                                cbtNumber: cbt.cbtNumber,
+                                subjectsOverride: cbt.subjects,
+                              })
+                            }
+                          >
+                            Start 3-Hr CBT #{cbt.cbtNumber} →
+                          </button>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
+
+                <section className="jmp-card">
+                  <h2 style={{ marginTop: 0 }}>Topic-Wise &amp; Mixed Subject Custom Practice</h2>
                 <div className="jmp-row" style={{ marginBottom: "12px" }}>
                   <label>
                     Subject{" "}
@@ -390,8 +496,27 @@ export default function JeeMainsPractice() {
                   >
                     Timed test
                   </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      startFull3HourCbt({
+                        title:
+                          unitFilter === "ALL"
+                            ? `3-Hr Custom CBT (${subFilter === "All" ? "Mixed MPC" : subFilter})`
+                            : `3-Hr CBT Leading with ${unitFilter}`,
+                        subjectsOverride:
+                          subFilter === "All"
+                            ? ["Mathematics", "Physics", "Chemistry"]
+                            : [subFilter],
+                        unitOverride: unitFilter,
+                      })
+                    }
+                  >
+                    Create 3-Hr CBT from This Selection
+                  </button>
                 </div>
               </section>
+              </>
             )}
 
             {homeTab === "syllabus" && (
@@ -471,7 +596,7 @@ export default function JeeMainsPractice() {
                 {/* SUBJECT SECTION TABS IN CBT */}
                 {session.mode === "cbt" && (
                   <div className="jmp-tabs" style={{ marginTop: "10px", marginBottom: 0 }}>
-                    {["Mathematics", "Physics", "Chemistry"].map((sub) => (
+                    {(session.cbtSubjects || ["Mathematics", "Physics", "Chemistry"]).map((sub) => (
                       <button
                         key={sub}
                         type="button"

@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import {
   JEE_2027_UNITS,
+  JEE_30_CBTS,
   buildJeeMasterPool,
   buildFull3HourCbtPaper,
   buildJeeCustomSession,
@@ -70,12 +71,42 @@ test("custom JEE unit filter targets specific 2027 syllabus chapters cleanly", (
   expect(practicalPhysics[0].unitId).toBe("P20");
 });
 
+test("provides 30 distinct 3-hour mixed-subject CBTs (75 Qs / 300 marks each) and custom 2-subject mix", () => {
+  expect(JEE_30_CBTS.length).toBe(30);
+
+  const paperSignatures = [];
+  JEE_30_CBTS.forEach((cbt) => {
+    expect(cbt.questionCount).toBe(75);
+    expect(cbt.maxMarks).toBe(300);
+    expect(cbt.durationMinutes).toBe(180);
+
+    const paper = buildFull3HourCbtPaper(cbt.seed, { subjects: cbt.subjects });
+    expect(paper.length).toBe(75);
+    expect(paper.filter((q) => q.s === "Mathematics").length).toBe(25);
+    expect(paper.filter((q) => q.s === "Physics").length).toBe(25);
+    expect(paper.filter((q) => q.s === "Chemistry").length).toBe(25);
+    paperSignatures.push(paper.map((x) => x.id).join(","));
+  });
+
+  // Verify the 30 CBTs generate varied orderings/papers
+  expect(new Set(paperSignatures).size).toBe(30);
+
+  // Verify mixed 2-subject 3-hour CBT (Maths + Physics)
+  const mpPaper = buildFull3HourCbtPaper(424242, { subjects: ["Mathematics", "Physics"] });
+  expect(mpPaper.length).toBe(75);
+  expect(mpPaper.some((q) => q.s === "Mathematics")).toBe(true);
+  expect(mpPaper.some((q) => q.s === "Physics")).toBe(true);
+});
+
 test("JeeMainsPractice launches 3-Hour CBT with NTA sections, submission dialog, feedback and solution key", () => {
   render(<JeeMainsPractice />);
 
   expect(
     screen.getByText(/JEE Mains Practice & 3-Hour 2027 Paper 1 CBT/i)
   ).toBeInTheDocument();
+  expect(screen.getByText(/30 Full-Syllabus Mixed 3-Hour CBTs \(CBT #1 – #30\)/i)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /^Start 3-Hr CBT #1 →$/i })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /^Start 3-Hr CBT #30 →$/i })).toBeInTheDocument();
   expect(screen.getByText(/jeemain\.nta\.nic\.in/i)).toBeInTheDocument();
 
   // Clicking launch before ack warns cleanly

@@ -742,16 +742,26 @@ export function buildJeeMasterPool(seed = Date.now()) {
   }));
 
   const genQuestions = [];
-  for (let i = 0; i < 18; i += 1) {
+  for (let i = 0; i < 80; i += 1) {
     genQuestions.push(MATH_GENS[i % MATH_GENS.length](rng, i + 1));
     genQuestions.push(CLEAN_PHY_GENS[i % CLEAN_PHY_GENS.length](rng, i + 1));
     genQuestions.push(CHEM_GENS[i % CHEM_GENS.length](rng, i + 1));
   }
 
-  return [...CLEAN_STATIC_BANK, ...genQuestions, ...customMapped].map((q) => ({
-    sourceKind: q.sourceKind || "Original Competition Practice",
-    ...q,
-  }));
+  // Deduplicate identical prompt texts cleanly so every 75-Q CBT contains unique questions
+  const seenPrompts = new Set();
+  const deduped = [];
+  for (const item of [...CLEAN_STATIC_BANK, ...genQuestions, ...customMapped]) {
+    const key = `${item.s}::${item.q}`;
+    if (!seenPrompts.has(key)) {
+      seenPrompts.add(key);
+      deduped.push({
+        sourceKind: item.sourceKind || "Original Competition Practice",
+        ...item,
+      });
+    }
+  }
+  return deduped;
 }
 
 /**
@@ -759,44 +769,93 @@ export function buildJeeMasterPool(seed = Date.now()) {
  * Guaranteed structure per Subject (Mathematics, Physics, Chemistry):
  *  - 20 MCQs (Section A) + 5 Numericals (Section B) = 25 Qs per Subject
  */
-export function buildFull3HourCbtPaper(seed = Date.now()) {
+export function buildFull3HourCbtPaper(seed = Date.now(), { subjects = ["Mathematics", "Physics", "Chemistry"], unitId = "ALL" } = {}) {
   const rng = createJeeRng(seed);
   const fullPool = buildJeeMasterPool(seed);
+  const activeSubjects = subjects && subjects.length ? subjects : ["Mathematics", "Physics", "Chemistry"];
+  const perSubjectTotal = Math.round(75 / activeSubjects.length);
+  const numCount = Math.max(1, Math.round(perSubjectTotal * 0.2));
+  const mcqCount = Math.max(1, perSubjectTotal - numCount);
 
-  const pickSubjectSection = (subjName) => {
-    const subItems = fullPool.filter((q) => q.s === subjName);
-    const mcqs = shuf(rng, subItems.filter((q) => q.t === "mcq"));
-    const nums = shuf(rng, subItems.filter((q) => q.t === "num"));
+  const pickSubjectSection = (subjName, targetMcq, targetNum) => {
+    const subItems = fullPool.filter(
+      (q) => q.s === subjName && (unitId === "ALL" || q.unitId === unitId)
+    );
+    const fallbackSub = fullPool.filter((q) => q.s === subjName);
+    const sourceList = subItems.length >= 4 ? subItems : fallbackSub;
+
+    // Put unit-matched items first when unitId !== "ALL", then pad cleanly from subject pool
+    const mcqsPool = shuf(rng, sourceList.filter((q) => q.t === "mcq"));
+    const fallbackMcqs = shuf(
+      rng,
+      fallbackSub.filter((q) => q.t === "mcq" && !mcqsPool.some((m) => m.id === q.id))
+    );
+    const mergedMcqs = [...mcqsPool, ...fallbackMcqs];
+
+    const numsPool = shuf(rng, sourceList.filter((q) => q.t === "num"));
+    const fallbackNums = shuf(
+      rng,
+      fallbackSub.filter((q) => q.t === "num" && !numsPool.some((n) => n.id === q.id))
+    );
+    const mergedNums = [...numsPool, ...fallbackNums];
 
     const secA = [];
-    for (let i = 0; i < 20; i += 1) {
-      const base = mcqs[i % mcqs.length];
+    for (let i = 0; i < targetMcq; i += 1) {
+      const base = mergedMcqs[i % mergedMcqs.length];
       secA.push({
         ...base,
         cbtSection: "Section A (MCQ)",
-        uid: `${base.id}-A-${i + 1}`,
+        uid: `${base.id}-A-${subjName}-${i + 1}`,
       });
     }
 
     const secB = [];
-    for (let i = 0; i < 5; i += 1) {
-      const base = nums.length ? nums[i % nums.length] : mcqs[i % mcqs.length];
+    for (let i = 0; i < targetNum; i += 1) {
+      const base = mergedNums.length
+        ? mergedNums[i % mergedNums.length]
+        : mergedMcqs[i % mergedMcqs.length];
       secB.push({
         ...base,
         cbtSection: "Section B (Numerical)",
-        uid: `${base.id}-B-${i + 1}`,
+        uid: `${base.id}-B-${subjName}-${i + 1}`,
       });
     }
 
     return [...secA, ...secB];
   };
 
-  return [
-    ...pickSubjectSection("Mathematics"),
-    ...pickSubjectSection("Physics"),
-    ...pickSubjectSection("Chemistry"),
-  ];
+  let paper = [];
+  activeSubjects.forEach((subj) => {
+    paper = paper.concat(pickSubjectSection(subj, mcqCount, numCount));
+  });
+  return paper.slice(0, 75);
 }
+
+/**
+ * 30 PRE-PLANNED FULL 3-HOUR MIXED-SUBJECT PAPER 1 CBTs (CBT #1 to CBT #30)
+ * Every CBT delivers 75 Questions (25 Maths + 25 Physics + 25 Chemistry) · 300 Marks · 180 Mins
+ */
+const CBT_THEMES = [
+  "Full Syllabus Mixed Mock · Balanced MPC Paper 1",
+  "Grand Mixed Mock · High-Yield Calculus, Mechanics & Physical Chem",
+  "Grand Mixed Mock · Vectors/3D, Electrodynamics & Organic Focus",
+  "Grand Mixed Mock · Speed, Accuracy & Multi-Concept Drills",
+  "Grand Mixed Mock · Practical Skills (P20/C20) + Core Concepts",
+];
+
+export const JEE_30_CBTS = Array.from({ length: 30 }, (_, idx) => {
+  const num = idx + 1;
+  return {
+    cbtNumber: num,
+    seed: 20270100 + num * 104729,
+    title: `JEE Main Paper 1 — 3-Hour Full CBT #${num}`,
+    subtitle: CBT_THEMES[idx % CBT_THEMES.length],
+    subjects: ["Mathematics", "Physics", "Chemistry"],
+    questionCount: 75,
+    maxMarks: 300,
+    durationMinutes: 180,
+  };
+});
 
 /**
  * Custom Chapter / Unit / Subject / Mixed Drill Builder

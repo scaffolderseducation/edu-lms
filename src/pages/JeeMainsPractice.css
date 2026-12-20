@@ -335,3 +335,28 @@ button.jmp-opt.bad {
   justify-content: space-between;
   gap: 8px;
 }
+
+.jmp-cbt-30-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 10px;
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.jmp-cbt-30-card {
+  border: 1px solid var(--jmp-bd);
+  border-radius: 10px;
+  padding: 12px;
+  background: #f8faff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.jmp-cbt-30-card.done {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
