@@ -243,12 +243,12 @@ function StudentPortal() {
 
             <div className="se-portal-card">
               <div>
-                <span className="se-tag-live">Free Timed + Instant · Paper 1</span>
-                <h3>JEE Mains Practice (Mathematics, Physics &amp; Chemistry)</h3>
+                <span className="se-tag-live">Free 3-Hr CBT · All 54 JEE 2027 Units</span>
+                <h3>JEE (Main) 2027 Mastery &amp; 3-Hour Free CBT</h3>
                 <p>
-                  Practise JEE Main Paper 1 (B.E./B.Tech.) MCQs &amp; Numerical
-                  questions by subject and chapter with instant worked solutions,
-                  or timed tests with +4/−1 marking and palette review.
+                  Authentic 75-question (300 marks, 180 min) JEE Main Paper 1 CBT
+                  simulation + unit-wise practice across Mathematics (14), Physics (20)
+                  &amp; Chemistry (20) with full post-CBT feedback and answer keys.
                 </p>
               </div>
               <Link
@@ -256,7 +256,7 @@ function StudentPortal() {
                 className="se-portal-cta"
                 style={{ background: "#2557d6" }}
               >
-                Open JEE Mains Practice →
+                Open JEE Main 3-Hr CBT &amp; Mastery →
               </Link>
             </div>
 

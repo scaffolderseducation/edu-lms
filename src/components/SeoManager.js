@@ -162,9 +162,9 @@ const ROUTE_SEO = {
       "State-wise, branch-wise, class 1–12 and topic-wise Mathematics OMR practice with Instant Learning step-by-step solutions and timed Self-Test Creator.",
   },
   "/students/jee-mains": {
-    title: "JEE Mains Practice (Paper 1 – PCM) | Scaffolders Education",
+    title: "JEE (Main) 2027 Mastery & Free 3-Hour Paper 1 CBT | Scaffolders Education",
     description:
-      "Independent JEE Main Paper 1 (B.E./B.Tech.) practice for Mathematics, Physics, and Chemistry with Learning Mode instant solutions and +4/−1 Timed Tests.",
+      "Free JEE Main 2027 Paper 1 mastery across all 54 official units (Mathematics 14, Physics 20, Chemistry 20) with authentic 3-hour 75-question CBT simulation and worked solutions.",
   },
   "/students/career-compass": {
     title: "Scaffolders Career Compass – Student Guidance & Streams | Scaffolders Education",

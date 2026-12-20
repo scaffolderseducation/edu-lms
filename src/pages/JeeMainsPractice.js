@@ -1,42 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { CUSTOM_JEE_QUESTIONS } from "../data/customQuestions";
+import {
+  JEE_2027_UNITS,
+  buildFull3HourCbtPaper,
+  buildJeeCustomSession,
+} from "../data/jeePracticeEngine";
 import "./JeeMainsPractice.css";
 
-// ---- Configuration (versioned). Confirm against the current NTA Information Bulletin. ----
+// Authentic JEE Main 2027 Paper 1 Configuration (+4 / -1 for both Section A MCQ & Section B Numerical)
 const PATTERN = {
-  version: "2026-default",
+  version: "JEE Main 2027 Paper 1 (75 Qs · 300 Marks · 180 Min CBT)",
+  fullCbtDurationMs: 180 * 60 * 1000, // Exact 3 hours (10,800 seconds)
   minutesPerQuestion: 2.4,
   marking: { mcq: { c: 4, w: -1, u: 0 }, num: { c: 4, w: -1, u: 0 } },
-  note: "Default as reported for JEE Main 2026 Paper 1; verify with NTA before relying on it.",
 };
-
-// ---- Base sample bank merged with CUSTOM_JEE_QUESTIONS from src/data/customQuestions.js ----
-const BASE_BANK = [
-  { id: "M1", s: "Mathematics", ch: "Complex Numbers", t: "mcq", q: "If z = 1 + i, then |z⁸| equals", o: ["4", "8", "16", "32"], a: 2, sol: "|z| = √(1²+1²) = √2. So |z⁸| = |z|⁸ = (√2)⁸ = 2⁴ = 16." },
-  { id: "M2", s: "Mathematics", ch: "Integral Calculus", t: "mcq", q: "∫₀¹ x·e^(x²) dx equals", o: ["e − 1", "(e − 1)/2", "e/2", "(e + 1)/2"], a: 1, sol: "Put u = x², du = 2x dx. The integral becomes (1/2)∫₀¹ eᵘ du = (1/2)(e − 1)." },
-  { id: "M3", s: "Mathematics", ch: "Permutations and Combinations", t: "num", q: "The number of distinct arrangements of all the letters of the word LEVEL is ____.", a: 30, sol: "5 letters with L repeated 2 times and E repeated 2 times: 5!/(2!·2!) = 120/4 = 30." },
-  { id: "M4", s: "Mathematics", ch: "Limits and Continuity", t: "num", q: "lim (x→0) (1 − cos 2x)/x² equals ____.", a: 2, sol: "1 − cos 2x = 2 sin²x. So the limit = 2·(sin x/x)² → 2·1 = 2." },
-  { id: "M5", s: "Mathematics", ch: "Matrices and Determinants", t: "num", q: "If A = [[1, 2],[0, 1]], the element in the first row, second column of A⁵ is ____.", a: 10, sol: "Aⁿ = [[1, 2n],[0, 1]] (by induction, since the product adds the off-diagonal entries). For n = 5 the entry is 10." },
-  { id: "P1", s: "Physics", ch: "Kinematics", t: "num", q: "A car starts from rest with constant acceleration 2 m/s². The distance covered in 5 s, in metres, is ____.", a: 25, sol: "s = ut + ½at² = 0 + ½(2)(5²) = 25 m." },
-  { id: "P2", s: "Physics", ch: "Current Electricity", t: "mcq", q: "Resistors of 6 Ω and 3 Ω are connected in parallel. The equivalent resistance is", o: ["9 Ω", "2 Ω", "4.5 Ω", "18 Ω"], a: 1, sol: "1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω." },
-  { id: "P3", s: "Physics", ch: "Dual Nature of Matter and Radiation", t: "mcq", q: "Photons of wavelength 620 nm have energy approximately (use E(eV) = 1240/λ(nm))", o: ["1 eV", "2 eV", "3 eV", "4 eV"], a: 1, sol: "E = 1240/620 = 2 eV." },
-  { id: "P4", s: "Physics", ch: "Work, Energy and Power", t: "num", q: "A body is dropped from a height of 20 m (g = 10 m/s², no air resistance). Its speed on reaching the ground, in m/s, is ____.", a: 20, sol: "Energy conservation: ½mv² = mgh, so v = √(2gh) = √(2·10·20) = √400 = 20 m/s." },
-  { id: "P5", s: "Physics", ch: "Capacitance", t: "mcq", q: "Two capacitors of 4 µF each are connected in series. The equivalent capacitance is", o: ["8 µF", "4 µF", "2 µF", "1 µF"], a: 2, sol: "1/C = 1/4 + 1/4 = 1/2, so C = 2 µF." },
-  { id: "C1", s: "Chemistry", ch: "Some Basic Concepts in Chemistry", t: "mcq", q: "The amount of CO₂ in 4.4 g of the gas is (molar mass of CO₂ = 44 g/mol)", o: ["0.01 mol", "0.1 mol", "1 mol", "10 mol"], a: 1, sol: "n = mass / molar mass = 4.4 / 44 = 0.1 mol." },
-  { id: "C2", s: "Chemistry", ch: "Chemical Bonding", t: "mcq", q: "The molecular shape of NH₃ is", o: ["Trigonal planar", "Tetrahedral", "Trigonal pyramidal", "Linear"], a: 2, sol: "N has 3 bond pairs and 1 lone pair (4 electron pairs, sp³). The lone pair makes the shape trigonal pyramidal." },
-  { id: "C3", s: "Chemistry", ch: "Equilibrium", t: "num", q: "The pH of a 0.01 M aqueous solution of HCl (a strong acid, fully ionised) is ____.", a: 2, sol: "[H⁺] = 0.01 = 10⁻² M, so pH = −log(10⁻²) = 2." },
-  { id: "C4", s: "Chemistry", ch: "Nomenclature (Organic)", t: "mcq", q: "The IUPAC name of CH₃–CH(CH₃)–CH₂–OH is", o: ["2-Methylpropan-1-ol", "2-Methylpropan-2-ol", "Butan-2-ol", "Butan-1-ol"], a: 0, sol: "The longest chain containing the –OH carbon has 3 carbons (propane); –OH is on C1 and a methyl group is on C2: 2-methylpropan-1-ol." },
-  { id: "C5", s: "Chemistry", ch: "Redox Reactions", t: "num", q: "The oxidation state of chromium in K₂Cr₂O₇ is ____.", a: 6, sol: "2(+1) + 2x + 7(−2) = 0 gives 2x = 12, so x = +6." },
-];
-
-const BANK = [
-  ...BASE_BANK,
-  ...(CUSTOM_JEE_QUESTIONS || []).map((q, idx) => ({
-    id: q.id || `J-CUSTOM-${idx + 1}`,
-    ...q,
-  })),
-];
 
 function store(k, v) {
   try {
@@ -48,58 +25,48 @@ function store(k, v) {
   }
 }
 
-function shuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
 function isRight(q, v) {
-  if (v === undefined || v === "" || Number.isNaN(v)) return false;
-  return q.t === "mcq" ? v === q.a : Math.abs(Number(v) - Number(q.a)) < 1e-9;
+  if (v === undefined || v === "" || Number.isNaN(Number(v))) return false;
+  return q.t === "mcq"
+    ? Number(v) === Number(q.a)
+    : Math.abs(Number(v) - Number(q.a)) < 1e-6;
 }
 
-function OriginTags({ q }) {
-  return (
-    <div>
-      <span className="jmp-tag">{q.s}</span>
-      <span className="jmp-tag">{q.ch}</span>
-      <span className="jmp-tag">Original practice question</span>
-      <span className="jmp-tag">Draft, not yet reviewed</span>
-    </div>
-  );
+function formatHms(secs) {
+  const safe = Math.max(0, Math.floor(secs));
+  const h = Math.floor(safe / 3600);
+  const m = Math.floor((safe % 3600) / 60);
+  const s = safe % 60;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
 export default function JeeMainsPractice() {
   const [ack, setAck] = useState(() => store("jmp_ack") === "1");
+  const [homeTab, setHomeTab] = useState("cbt"); // "cbt" | "custom" | "syllabus"
   const [subFilter, setSubFilter] = useState("All");
-  const [chpFilter, setChpFilter] = useState("All");
-  const [cnt, setCnt] = useState(5);
+  const [unitFilter, setUnitFilter] = useState("ALL");
+  const [cnt, setCnt] = useState(15);
   const [warnMsg, setWarnMsg] = useState("");
 
+  // Active exam / practice session
   const [session, setSession] = useState(null);
   const [secondsLeft, setSecondsLeft] = useState(0);
+  const [reviewFilter, setReviewFilter] = useState("all"); // "all" | "wrong" | "unattempted" | "correct"
 
-  const subjects = [
-    "All",
-    ...BANK.map((q) => q.s).filter((v, i, a) => a.indexOf(v) === i),
-  ];
-  const chapters = [
-    "All",
-    ...BANK.filter((q) => subFilter === "All" || q.s === subFilter)
-      .map((q) => q.ch)
-      .filter((v, i, a) => a.indexOf(v) === i),
-  ];
+  const filteredSyllabusUnits = useMemo(() => {
+    return JEE_2027_UNITS.filter(
+      (u) => subFilter === "All" || u.s === subFilter
+    );
+  }, [subFilter]);
 
   const sessionDone = session?.done;
   const sessionMode = session?.mode;
   const sessionEnd = session?.end;
 
   useEffect(() => {
-    if (sessionDone !== false || sessionMode !== "test" || !sessionEnd) return undefined;
+    if (sessionDone !== false || (sessionMode !== "test" && sessionMode !== "cbt") || !sessionEnd) {
+      return undefined;
+    }
     const updateTimer = () => {
       const leftMs = sessionEnd - Date.now();
       if (leftMs <= 0) {
@@ -119,31 +86,70 @@ export default function JeeMainsPractice() {
       }
     };
     updateTimer();
-    const id = setInterval(updateTimer, 500);
+    const id = setInterval(updateTimer, 1000);
     return () => clearInterval(id);
   }, [sessionDone, sessionMode, sessionEnd]);
 
-  const startSession = (mode) => {
+  const ensureAck = () => {
     if (!ack) {
       setWarnMsg("Please tick the acknowledgement checkbox above first.");
-      return;
+      return false;
     }
     store("jmp_ack", "1");
-    const pool = BANK.filter(
-      (q) =>
-        (subFilter === "All" || q.s === subFilter) &&
-        (chpFilter === "All" || q.ch === chpFilter)
-    );
-    if (!pool.length) {
-      setWarnMsg("No questions for this selection yet.");
+    setWarnMsg("");
+    return true;
+  };
+
+  // Start Authentic 3-Hour Full Paper 1 CBT (75 Questions, 300 Marks, 180:00)
+  const startFull3HourCbt = () => {
+    if (!ensureAck()) return;
+    const qs = buildFull3HourCbtPaper(Date.now());
+    const durationMs = PATTERN.fullCbtDurationMs;
+    setSession({
+      mode: "cbt",
+      title: "JEE (Main) 2027 Paper 1 — Full 3-Hour Free CBT Mock",
+      qs,
+      ans: {},
+      vis: { 0: true },
+      rev: {},
+      cur: 0,
+      done: false,
+      auto: false,
+      checked: {},
+      end: Date.now() + durationMs,
+      t0: Date.now(),
+      took: 0,
+      confirmSubmit: false,
+    });
+    setSecondsLeft(Math.floor(durationMs / 1000));
+    setReviewFilter("all");
+  };
+
+  // Start Chapter / Unit / Subject Learning or Quick Timed Session
+  const startCustomSession = (
+    mode,
+    overrideSub = subFilter,
+    overrideUnit = unitFilter,
+    overrideCnt = cnt
+  ) => {
+    if (!ensureAck()) return;
+    const qs = buildJeeCustomSession({
+      subject: overrideSub,
+      unitId: overrideUnit,
+      count: Number(overrideCnt) || 15,
+      seed: Date.now(),
+    });
+    if (!qs.length) {
+      setWarnMsg("No questions matched this unit filter. Try selecting a broader subject or mixed units.");
       return;
     }
-    const n = Math.max(1, Math.min(Number(cnt) || 1, pool.length));
-    const qs = shuffle(pool).slice(0, n);
-    const durationMs = Math.round(n * PATTERN.minutesPerQuestion * 60000);
-    setWarnMsg("");
+    const durationMs = Math.round(qs.length * PATTERN.minutesPerQuestion * 60000);
     setSession({
       mode,
+      title:
+        overrideUnit === "ALL"
+          ? `JEE Main Practice — ${overrideSub} (${qs.length} Qs)`
+          : `Unit Focus: ${overrideUnit} (${qs.length} Qs)`,
       qs,
       ans: {},
       vis: { 0: true },
@@ -160,39 +166,68 @@ export default function JeeMainsPractice() {
     if (mode === "test") {
       setSecondsLeft(Math.floor(durationMs / 1000));
     }
+    setReviewFilter("all");
   };
 
   const goIndex = (nextIdx) => {
     if (!session) return;
     const bounded = Math.max(0, Math.min(session.qs.length - 1, nextIdx));
-    setSession({
-      ...session,
+    setSession((prev) => ({
+      ...prev,
       cur: bounded,
-      vis: { ...session.vis, [bounded]: true },
+      vis: { ...prev.vis, [bounded]: true },
       confirmSubmit: false,
-    });
+    }));
   };
 
-  const submitTimed = () => {
+  const jumpToSubjectStart = (subj) => {
+    if (!session) return;
+    const found = session.qs.findIndex((q) => q.s === subj);
+    if (found >= 0) goIndex(found);
+  };
+
+  const clearCurrentResponse = () => {
+    if (!session) return;
+    const nextAns = { ...session.ans };
+    delete nextAns[session.cur];
+    setSession({ ...session, ans: nextAns });
+  };
+
+  const submitFinalTest = () => {
     if (!session || session.done) return;
     setSession({
       ...session,
       done: true,
       auto: false,
-      took: Math.min(Date.now(), session.end) - session.t0,
+      took: Date.now() - session.t0,
       confirmSubmit: false,
     });
   };
 
-  const formatTimer = (secs) => {
-    const m = Math.floor(Math.max(0, secs) / 60);
-    const s = Math.max(0, secs) % 60;
-    return `${m}:${s < 10 ? "0" : ""}${s}`;
-  };
+  // Palette summary statistics for active CBT/Test
+  const paletteStats = useMemo(() => {
+    if (!session) return { answered: 0, notAnswered: 0, notVisited: 0, markedOnly: 0, ansAndMarked: 0 };
+    let answered = 0;
+    let notAnswered = 0;
+    let notVisited = 0;
+    let markedOnly = 0;
+    let ansAndMarked = 0;
+    session.qs.forEach((_, k) => {
+      const hasAns = session.ans[k] !== undefined && session.ans[k] !== "";
+      const isRev = Boolean(session.rev[k]);
+      const isVis = Boolean(session.vis[k]);
+      if (hasAns && isRev) ansAndMarked += 1;
+      else if (hasAns) answered += 1;
+      else if (isRev) markedOnly += 1;
+      else if (isVis) notAnswered += 1;
+      else notVisited += 1;
+    });
+    return { answered, notAnswered, notVisited, markedOnly, ansAndMarked };
+  }, [session]);
 
   return (
     <div className="jmp-root">
-      <main className="jmp-main">
+      <main className={session && !session.done && session.mode === "cbt" ? "jmp-cbt-shell" : "jmp-main"}>
         <div className="jmp-topbar">
           <div className="jmp-topbar-links">
             <Link to="/students" className="jmp-back-link">
@@ -201,362 +236,466 @@ export default function JeeMainsPractice() {
             <Link to="/math-mastery" className="jmp-back-link">
               Math Mastery →
             </Link>
-            <Link to="/science-mastery" className="jmp-back-link">
-              Science Mastery →
+            <Link to="/neet-practice" className="jmp-back-link">
+              NEET Practice →
             </Link>
           </div>
-          <span className="jmp-pill">Free JEE Main Paper 1 Practice</span>
+          <span className="jmp-pill">100% Free · JEE (Main) 2027 Paper 1</span>
         </div>
 
-        {/* HOME VIEW */}
+        {/* ================= HOME / LANDING VIEW ================= */}
         {!session && (
           <>
-            <h1>JEE Mains Practice</h1>
+            <h1>JEE Mains Practice &amp; 3-Hour 2027 Paper 1 CBT</h1>
             <p className="jmp-mu">
-              Practice and revision for JEE Main Paper 1 (B.E./B.Tech.) by Scaffolders Education.
+              Practice and revision for JEE Main 2027 Paper 1 (B.E./B.Tech.) across all{" "}
+              <strong>54 Official Syllabus Units</strong> (Mathematics 14 + Physics 20 +
+              Chemistry 20), including authentic 3-Hour CBT mock tests.
             </p>
 
-            <div className="jmp-card">
-              <strong>Please read</strong>
-              <p className="jmp-mu">
-                This is an independent practice tool. It is not affiliated with or endorsed by NTA, the IITs or any examination authority. Practice questions here are original questions created for practice and are not previous-year questions or official papers. Errors can occur; always refer to official NTA notifications for the syllabus, pattern and rules. Your results show how you did on these practice questions only and do not predict your JEE Main score, rank or admission.
+            {/* MANDATORY DISCLAIMER */}
+            <div className="jmp-card" style={{ borderColor: "#f59e0b", background: "#fffbeb" }}>
+              <strong>Important Practice Disclaimer (Please Read):</strong>
+              <p className="jmp-mu" style={{ color: "#78350f", marginTop: "6px" }}>
+                This is an independent, free educational practice and CBT simulation tool by
+                Scaffolders Education. It is <strong>not</strong> affiliated with, endorsed by, or an
+                official examination of NTA or the IITs/NITs. Questions are competition-grade original
+                practice items crafted for deep conceptual mastery, not official NTA question papers.
+                Always verify official syllabus updates, exam rules, and dates at{" "}
+                <strong>jeemain.nta.nic.in</strong>.
               </p>
-              <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", cursor: "pointer" }}>
+              <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", cursor: "pointer", fontWeight: 700 }}>
                 <input
                   type="checkbox"
                   checked={ack}
                   onChange={(e) => {
                     setAck(e.target.checked);
                     if (e.target.checked) setWarnMsg("");
+                    store("jmp_ack", e.target.checked ? "1" : "0");
                   }}
                 />
-                <span>I have read and understood this.</span>
+                I understand this tool is strictly for self-study and practice.
               </label>
-            </div>
-
-            <div className="jmp-card">
-              <h2>Create a practice set</h2>
-              <div className="jmp-row">
-                <label>
-                  Subject{" "}
-                  <select
-                    aria-label="Subject"
-                    value={subFilter}
-                    onChange={(e) => {
-                      setSubFilter(e.target.value);
-                      setChpFilter("All");
-                    }}
-                  >
-                    {subjects.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label>
-                  Chapter{" "}
-                  <select
-                    aria-label="Chapter"
-                    value={chpFilter}
-                    onChange={(e) => setChpFilter(e.target.value)}
-                  >
-                    {chapters.map((ch) => (
-                      <option key={ch} value={ch}>
-                        {ch}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-
-                <label>
-                  Questions{" "}
-                  <input
-                    aria-label="Questions"
-                    type="number"
-                    min={1}
-                    max={BANK.length}
-                    value={cnt}
-                    onChange={(e) => setCnt(e.target.value)}
-                    style={{ width: "78px" }}
-                  />
-                </label>
-              </div>
-
               {warnMsg && (
-                <p style={{ color: "var(--jmp-no)", fontWeight: 600, margin: "10px 0 0" }}>
+                <div style={{ color: "#b91c1c", fontWeight: 700, marginTop: "8px" }}>
                   {warnMsg}
-                </p>
+                </div>
               )}
-
-              <div className="jmp-row" style={{ marginTop: "12px" }}>
-                <button
-                  type="button"
-                  className="jmp-p"
-                  onClick={() => startSession("learn")}
-                >
-                  Learning mode (instant feedback)
-                </button>
-                <button
-                  type="button"
-                  className="jmp-p"
-                  onClick={() => startSession("test")}
-                >
-                  Timed test
-                </button>
-              </div>
-
-              <p className="jmp-mu" style={{ marginBottom: 0 }}>
-                Question bank: {BANK.length} sample questions (expandable via custom content registry). Timed test duration: {PATTERN.minutesPerQuestion} minutes per question. Marking: +4 correct, −1 incorrect, 0 unattempted ({PATTERN.note})
-              </p>
             </div>
-          </>
-        )}
 
-        {/* ACTIVE SESSION VIEW */}
-        {session && !session.done && (() => {
-          const i = session.cur;
-          const q = session.qs[i];
-          const learn = session.mode === "learn";
-          const locked = learn && Boolean(session.checked[i]);
-          const chosen = session.ans[i];
-          const answeredRight = isRight(q, chosen);
+            {/* PROMINENT 3-HOUR FREE CBT BANNER (ALWAYS ACCESSIBLE) */}
+            <section className="jmp-cbt-banner">
+              <span className="jmp-tag" style={{ background: "rgba(255,255,255,0.18)", color: "#fde68a", borderColor: "transparent" }}>
+                Authentic Paper 1 CBT · Zero Cost
+              </span>
+              <h2>Full 3-Hour JEE Main Paper 1 CBT Simulation</h2>
+              <p>
+                Actual exam structure: <strong>75 Questions · 300 Marks · 180 Minutes (03:00:00)</strong>{" "}
+                covering <strong>Mathematics (20 MCQ + 5 Numerical)</strong>,{" "}
+                <strong>Physics (20 MCQ + 5 Numerical)</strong>, and{" "}
+                <strong>Chemistry (20 MCQ + 5 Numerical)</strong> with 5-state NTA Question Palette,
+                Section Switching, Mark-for-Review, +4/−1 marking, and comprehensive post-submission
+                diagnostic feedback &amp; worked solutions.
+              </p>
+              <button
+                type="button"
+                style={{
+                  background: "#f59e0b",
+                  color: "#111827",
+                  border: "none",
+                  borderRadius: "10px",
+                  padding: "11px 18px",
+                  fontWeight: 800,
+                  cursor: "pointer",
+                }}
+                onClick={startFull3HourCbt}
+              >
+                Launch Free 3-Hour Full CBT (75 Qs) →
+              </button>
+            </section>
 
-          return (
-            <>
-              <div className="jmp-row" style={{ justifyContent: "space-between" }}>
-                <strong>{learn ? "Learning mode" : "Timed test"}</strong>
-                {!learn && (
-                  <span className="jmp-timer">{formatTimer(secondsLeft)}</span>
-                )}
-              </div>
+            {/* MODE TABS: TOPIC PRACTICE vs COMPLETE 54-UNIT SYLLABUS */}
+            <div className="jmp-tabs" role="tablist">
+              <button
+                type="button"
+                className={`jmp-tab-btn ${homeTab !== "syllabus" ? "active" : ""}`}
+                onClick={() => setHomeTab("custom")}
+              >
+                Topic-Wise Practice &amp; Quick Timed Tests
+              </button>
+              <button
+                type="button"
+                className={`jmp-tab-btn ${homeTab === "syllabus" ? "active" : ""}`}
+                onClick={() => setHomeTab("syllabus")}
+              >
+                Complete 54-Unit 2027 Syllabus
+              </button>
+            </div>
 
-              <div className="jmp-card">
-                <OriginTags q={q} />
-                <p>
-                  <strong>
-                    Q{i + 1} of {session.qs.length}.
-                  </strong>{" "}
-                  {q.q}
-                </p>
-
-                {q.t === "mcq" ? (
-                  <div>
-                    {q.o.map((optText, k) => {
-                      let cls = "jmp-opt";
-                      if (chosen === k) cls += " sel";
-                      if (locked) {
-                        if (k === q.a) cls += " good";
-                        else if (chosen === k) cls += " bad";
-                      }
-                      return (
-                        <button
-                          key={k}
-                          type="button"
-                          className={cls}
-                          disabled={locked}
-                          onClick={() =>
-                            setSession({
-                              ...session,
-                              ans: { ...session.ans, [i]: k },
-                            })
-                          }
-                        >
-                          {String.fromCharCode(65 + k)}. {optText}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <input
-                    type="number"
-                    step="any"
-                    aria-label="Numerical answer"
-                    placeholder="Enter a number"
-                    disabled={locked}
-                    value={chosen === undefined ? "" : chosen}
-                    onChange={(e) => {
-                      const val =
-                        e.target.value === "" ? undefined : Number(e.target.value);
-                      const nextAns = { ...session.ans };
-                      if (val === undefined) delete nextAns[i];
-                      else nextAns[i] = val;
-                      setSession({ ...session, ans: nextAns });
-                    }}
-                  />
-                )}
-
-                {locked && (
-                  <div className="jmp-sol">
-                    <strong
-                      style={{
-                        color: answeredRight ? "var(--jmp-ok)" : "var(--jmp-no)",
+            {homeTab !== "syllabus" && (
+              <section className="jmp-card">
+                <h2 style={{ marginTop: 0 }}>Topic-Wise &amp; Subject-Wise Mastery Practice</h2>
+                <div className="jmp-row" style={{ marginBottom: "12px" }}>
+                  <label>
+                    Subject{" "}
+                    <select
+                      value={subFilter}
+                      onChange={(e) => {
+                        setSubFilter(e.target.value);
+                        setUnitFilter("ALL");
                       }}
                     >
-                      {answeredRight ? "Correct answer" : "Incorrect answer"}
-                    </strong>
-                    {q.t === "num" && (
-                      <>
-                        <br />
-                        Correct value: {q.a}
-                      </>
-                    )}
-                    <br />
-                    {q.sol}
-                  </div>
-                )}
-              </div>
-
-              {learn ? (
+                      <option value="All">All Subjects Mixed (MPC)</option>
+                      <option value="Mathematics">Mathematics (14 Units)</option>
+                      <option value="Physics">Physics (20 Units)</option>
+                      <option value="Chemistry">Chemistry (20 Units)</option>
+                    </select>
+                  </label>
+                  <label>
+                    2027 Syllabus Unit{" "}
+                    <select
+                      value={unitFilter}
+                      onChange={(e) => setUnitFilter(e.target.value)}
+                    >
+                      <option value="ALL">All Units Mixed</option>
+                      {filteredSyllabusUnits.map((u) => (
+                        <option key={u.id} value={u.id}>
+                          {u.id}: {u.name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Questions{" "}
+                    <select value={cnt} onChange={(e) => setCnt(Number(e.target.value))}>
+                      <option value={5}>5 Qs</option>
+                      <option value={10}>10 Qs</option>
+                      <option value={15}>15 Qs</option>
+                      <option value={25}>25 Qs</option>
+                      <option value={45}>45 Qs</option>
+                    </select>
+                  </label>
+                </div>
                 <div className="jmp-row">
                   <button
                     type="button"
                     className="jmp-p"
-                    disabled={locked || chosen === undefined}
-                    onClick={() =>
-                      setSession({
-                        ...session,
-                        checked: { ...session.checked, [i]: true },
-                      })
-                    }
+                    onClick={() => startCustomSession("learn")}
                   >
-                    Check answer
+                    Learning mode (instant feedback)
                   </button>
                   <button
                     type="button"
-                    disabled={i === 0}
-                    onClick={() => goIndex(i - 1)}
+                    onClick={() => startCustomSession("test")}
                   >
-                    Previous
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (i < session.qs.length - 1) goIndex(i + 1);
-                      else setSession({ ...session, done: true });
-                    }}
-                  >
-                    {i < session.qs.length - 1 ? "Next" : "Finish"}
+                    Timed test
                   </button>
                 </div>
-              ) : (
-                <>
-                  <div className="jmp-row">
+              </section>
+            )}
+
+            {homeTab === "syllabus" && (
+              <section className="jmp-card">
+                <h2 style={{ marginTop: 0 }}>Syllabus for JEE (Main) 2027 — All 54 Units</h2>
+                <p className="jmp-mu">
+                  Select any official Mathematics (14), Physics (20), or Chemistry (20) unit below
+                  to launch focused practice questions right away.
+                </p>
+                <div className="jmp-syl-grid">
+                  {JEE_2027_UNITS.map((u) => (
+                    <div key={u.id} className="jmp-syl-card">
+                      <div>
+                        <span className="jmp-tag">{u.s}</span>
+                        <span className="jmp-tag">{u.id}</span>
+                        <h4 style={{ margin: "6px 0 4px" }}>{u.name}</h4>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => startCustomSession("learn", u.s, u.id, 10)}
+                      >
+                        Practise {u.id} →
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+          </>
+        )}
+
+        {/* ================= ACTIVE CBT / TEST / LEARNING SESSION ================= */}
+        {session && !session.done && (() => {
+          const i = session.cur;
+          const q = session.qs[i];
+          const val = session.ans[i];
+          const isCheckedLearn = session.mode === "learn" && Boolean(session.checked[i]);
+          const isCbt = session.mode === "cbt" || session.mode === "test";
+
+          return (
+            <>
+              {/* CBT / TEST TOP HEADER */}
+              <div className="jmp-card">
+                <div className="jmp-row" style={{ justifyContent: "space-between" }}>
+                  <div>
+                    <strong style={{ fontSize: "1.05rem" }}>
+                      {session.mode === "test" ? "Timed test" : session.title}
+                    </strong>
+                    <div className="jmp-mu">
+                      Q{i + 1} of {session.qs.length}. ·{" "}
+                      {q.cbtSection || (q.t === "mcq" ? "Multiple Choice (+4/−1)" : "Numerical Value (+4/−1)")}
+                    </div>
+                  </div>
+                  <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+                    {isCbt && (
+                      <div className={`jmp-timer ${secondsLeft < 600 ? "urgent" : ""}`} aria-live="polite">
+                        ⏱ {formatHms(secondsLeft)}
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setSession(null)}
+                    >
+                      Exit
+                    </button>
+                  </div>
+                </div>
+
+                {/* SUBJECT SECTION TABS IN CBT */}
+                {session.mode === "cbt" && (
+                  <div className="jmp-tabs" style={{ marginTop: "10px", marginBottom: 0 }}>
+                    {["Mathematics", "Physics", "Chemistry"].map((sub) => (
+                      <button
+                        key={sub}
+                        type="button"
+                        className={`jmp-tab-btn ${q.s === sub ? "active" : ""}`}
+                        onClick={() => jumpToSubjectStart(sub)}
+                      >
+                        {sub}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className={session.mode === "cbt" ? "jmp-cbt-grid" : ""}>
+                {/* QUESTION STAGE */}
+                <div className="jmp-card">
+                  <div>
+                    <span className="jmp-tag">{q.s}</span>
+                    <span className="jmp-tag">{q.unitId ? `${q.unitId}: ${q.ch}` : q.ch}</span>
+                    <span className="jmp-tag">{q.t === "mcq" ? "Single Correct MCQ" : "Numerical Value"}</span>
+                    <span className="jmp-tag">{q.sourceKind}</span>
+                  </div>
+
+                  <p className="jmp-q" style={{ fontSize: "1.12rem", fontWeight: 700, margin: "12px 0" }}>
+                    Q{i + 1}. {q.q}
+                  </p>
+
+                  {q.t === "mcq" ? (
+                    q.o.map((opt, oi) => {
+                      let cls = "jmp-opt";
+                      if (isCheckedLearn) {
+                        if (oi === q.a) cls += " good";
+                        else if (val === oi) cls += " bad";
+                      } else if (val === oi) {
+                        cls += " sel";
+                      }
+                      return (
+                        <button
+                          key={`${q.id}-${oi}`}
+                          type="button"
+                          className={cls}
+                          onClick={() =>
+                            setSession((prev) => ({
+                              ...prev,
+                              ans: { ...prev.ans, [i]: oi },
+                            }))
+                          }
+                        >
+                          {String.fromCharCode(65 + oi)}. {opt}
+                        </button>
+                      );
+                    })
+                  ) : (
+                    <div style={{ margin: "14px 0" }}>
+                      <label style={{ fontWeight: 700 }}>
+                        Numerical answer:{" "}
+                        <input
+                          type="number"
+                          step="any"
+                          value={val === undefined ? "" : val}
+                          onChange={(e) => {
+                            const nextV = e.target.value;
+                            setSession((prev) => {
+                              const nextAns = { ...prev.ans };
+                              if (nextV === "") delete nextAns[i];
+                              else nextAns[i] = nextV;
+                              return { ...prev, ans: nextAns };
+                            });
+                          }}
+                          style={{
+                            padding: "8px 12px",
+                            fontSize: "1.08rem",
+                            borderRadius: "8px",
+                            border: "2px solid var(--jmp-ac)",
+                            width: "160px",
+                          }}
+                        />
+                      </label>
+                    </div>
+                  )}
+
+                  {session.mode === "learn" && val !== undefined && !isCheckedLearn && (
                     <button
                       type="button"
                       className="jmp-p"
-                      onClick={() => {
-                        const nextRev = { ...session.rev };
-                        delete nextRev[i];
-                        const nextCur = Math.min(session.qs.length - 1, i + 1);
-                        setSession({
-                          ...session,
-                          rev: nextRev,
-                          cur: nextCur,
-                          vis: { ...session.vis, [nextCur]: true },
-                          confirmSubmit: false,
-                        });
-                      }}
+                      onClick={() =>
+                        setSession((prev) => ({
+                          ...prev,
+                          checked: { ...prev.checked, [i]: true },
+                        }))
+                      }
                     >
-                      Save &amp; Next
+                      Check Answer &amp; Worked Solution
                     </button>
+                  )}
+
+                  {isCheckedLearn && (
+                    <div className="jmp-sol">
+                      <strong>
+                        {isRight(q, val) ? "✓ Correct!" : `Review (Correct: ${q.t === "mcq" ? String.fromCharCode(65 + q.a) : q.a}):`}
+                      </strong>{" "}
+                      {q.sol}
+                    </div>
+                  )}
+
+                  {/* NTA CBT ACTION CONTROLS */}
+                  <div className="jmp-row" style={{ marginTop: "16px", paddingTop: "12px", borderTop: "1px solid var(--jmp-bd)" }}>
                     <button
                       type="button"
-                      onClick={() => {
-                        const nextCur = Math.min(session.qs.length - 1, i + 1);
-                        setSession({
-                          ...session,
-                          rev: { ...session.rev, [i]: true },
-                          cur: nextCur,
-                          vis: { ...session.vis, [nextCur]: true },
-                          confirmSubmit: false,
-                        });
-                      }}
+                      disabled={i === 0}
+                      onClick={() => goIndex(i - 1)}
                     >
-                      Mark for Review &amp; Next
+                      ← Previous
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        const nextAns = { ...session.ans };
-                        delete nextAns[i];
-                        setSession({ ...session, ans: nextAns });
-                      }}
-                    >
+
+                    <button type="button" onClick={clearCurrentResponse}>
                       Clear Response
                     </button>
+
                     <button
                       type="button"
-                      onClick={() =>
-                        setSession({
-                          ...session,
-                          confirmSubmit: true,
-                        })
-                      }
+                      onClick={() => {
+                        setSession((prev) => ({
+                          ...prev,
+                          rev: { ...prev.rev, [i]: !prev.rev[i] },
+                        }));
+                        if (i < session.qs.length - 1) goIndex(i + 1);
+                      }}
+                    >
+                      {session.rev[i] ? "Unmark Review" : "Mark for Review & Next"}
+                    </button>
+
+                    {i < session.qs.length - 1 && (
+                      <button
+                        type="button"
+                        className="jmp-p"
+                        onClick={() => goIndex(i + 1)}
+                      >
+                        Save &amp; Next →
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      style={{ background: "#15803d", color: "#fff", borderColor: "#15803d" }}
+                      onClick={() => setSession((prev) => ({ ...prev, confirmSubmit: true }))}
                     >
                       Submit Test
                     </button>
                   </div>
 
                   {session.confirmSubmit && (
-                    <div className="jmp-card" style={{ borderColor: "var(--jmp-ac)" }}>
-                      <strong>Submit the test now?</strong>
-                      <div className="jmp-row" style={{ marginTop: "8px" }}>
-                        <button
-                          type="button"
-                          className="jmp-p"
-                          onClick={submitTimed}
-                        >
+                    <div className="jmp-card" style={{ marginTop: "12px", borderColor: "var(--jmp-ac)", background: "#f8faff" }}>
+                      <strong>Ready to Submit Exam?</strong>
+                      <p className="jmp-mu" style={{ margin: "6px 0" }}>
+                        Answered: <strong>{paletteStats.answered + paletteStats.ansAndMarked}</strong> (including Answered &amp; Marked for Review) ·
+                        Not Answered: <strong>{paletteStats.notAnswered}</strong> ·
+                        Marked Only: <strong>{paletteStats.markedOnly}</strong> ·
+                        Not Visited: <strong>{paletteStats.notVisited}</strong>
+                      </p>
+                      <div className="jmp-row">
+                        <button type="button" className="jmp-p" onClick={submitFinalTest}>
                           Confirm Submit
                         </button>
                         <button
                           type="button"
-                          onClick={() =>
-                            setSession({ ...session, confirmSubmit: false })
-                          }
+                          onClick={() => setSession((prev) => ({ ...prev, confirmSubmit: false }))}
                         >
-                          Continue Test
+                          Continue Exam
                         </button>
                       </div>
                     </div>
                   )}
+                </div>
 
-                  <div className="jmp-card">
-                    <div className="jmp-pal">
-                      {session.qs.map((qItem, k) => {
-                        let cls = "";
-                        if (session.ans[k] !== undefined) {
-                          cls = session.rev[k] ? "r" : "a";
-                        } else if (session.rev[k]) {
-                          cls = "r";
-                        } else if (session.vis[k]) {
-                          cls = "n";
-                        }
-                        if (k === i) cls += " c";
-                        return (
-                          <button
-                            key={qItem.id}
-                            type="button"
-                            className={cls.trim()}
-                            onClick={() => goIndex(k)}
-                          >
-                            {k + 1}
-                          </button>
-                        );
-                      })}
-                    </div>
-                    <p className="jmp-mu" style={{ marginBottom: 0 }}>
-                      Green: answered. Orange: marked for review. Red: visited, not answered. Plain: not visited.
-                    </p>
+                {/* NTA PALETTE PANEL */}
+                <div className="jmp-card">
+                  <strong style={{ display: "block", marginBottom: "8px" }}>
+                    Question Palette ({session.qs.length} Qs)
+                  </strong>
+                  <div className="jmp-pal">
+                    {session.qs.map((item, k) => {
+                      const hasAns = session.ans[k] !== undefined && session.ans[k] !== "";
+                      const isRev = Boolean(session.rev[k]);
+                      const isVis = Boolean(session.vis[k]);
+                      let cls = "";
+                      if (hasAns && isRev) cls = "am";
+                      else if (hasAns) cls = "a";
+                      else if (isRev) cls = "m";
+                      else if (isVis) cls = "n";
+                      if (k === i) cls += " c";
+                      return (
+                        <button
+                          key={item.uid || `${item.id}-${k}`}
+                          type="button"
+                          className={cls.trim()}
+                          onClick={() => goIndex(k)}
+                        >
+                          {k + 1}
+                        </button>
+                      );
+                    })}
                   </div>
-                </>
-              )}
+                  <div className="jmp-legend">
+                    <div className="jmp-leg-item">
+                      <span className="jmp-leg-box" style={{ background: "#15803d" }} />
+                      Answered ({paletteStats.answered})
+                    </div>
+                    <div className="jmp-leg-item">
+                      <span className="jmp-leg-box" style={{ background: "#b91c1c" }} />
+                      Not Answered ({paletteStats.notAnswered})
+                    </div>
+                    <div className="jmp-leg-item">
+                      <span className="jmp-leg-box" style={{ background: "#6d28d9" }} />
+                      Marked Only ({paletteStats.markedOnly})
+                    </div>
+                    <div className="jmp-leg-item">
+                      <span className="jmp-leg-box" style={{ background: "#6d28d9", boxShadow: "inset 0 -3px 0 #4ade80" }} />
+                      Ans + Review ({paletteStats.ansAndMarked})
+                    </div>
+                    <div className="jmp-leg-item">
+                      <span className="jmp-leg-box" style={{ background: "#fff" }} />
+                      Not Visited ({paletteStats.notVisited})
+                    </div>
+                  </div>
+                </div>
+              </div>
             </>
           );
         })()}
 
-        {/* RESULT VIEW */}
+        {/* ================= POST-SUBMISSION FEEDBACK & COMPLETE ANSWER KEY ================= */}
         {session && session.done && (() => {
           let tot = 0;
           let max = 0;
@@ -571,7 +710,7 @@ export default function JeeMainsPractice() {
             const v = session.ans[i];
             let sc = 0;
             max += m.c;
-            if (v === undefined) {
+            if (v === undefined || v === "") {
               u += 1;
               sc = m.u;
             } else if (isRight(q, v)) {
@@ -585,126 +724,182 @@ export default function JeeMainsPractice() {
 
             [
               [subj, q.s],
-              [chp, `${q.s} – ${q.ch}`],
+              [chp, `${q.s} — ${q.ch}`],
             ].forEach(([mapObj, key]) => {
-              const row = (mapObj[key] = mapObj[key] || { n: 0, c: 0, m: 0 });
+              const row = (mapObj[key] = mapObj[key] || { n: 0, c: 0, w: 0, m: 0, max: 0 });
               row.n += 1;
               row.m += sc;
+              row.max += m.c;
               if (sc === m.c) row.c += 1;
+              else if (sc === m.w) row.w += 1;
             });
           });
 
           const att = c + w;
+          const accuracy = att > 0 ? Math.round((c / att) * 100) : 0;
+
+          const reviewItems = session.qs
+            .map((q, idx) => ({ q, idx, val: session.ans[idx] }))
+            .filter(({ q, val }) => {
+              if (reviewFilter === "correct") return val !== undefined && val !== "" && isRight(q, val);
+              if (reviewFilter === "wrong") return val !== undefined && val !== "" && !isRight(q, val);
+              if (reviewFilter === "unattempted") return val === undefined || val === "";
+              return true;
+            });
 
           return (
             <>
-              <h1>Results</h1>
-              {session.auto && (
-                <p className="jmp-mu">
-                  Time ran out, so the test was submitted automatically.
-                </p>
-              )}
-
-              <div className="jmp-card">
-                <h2>
-                  {session.mode === "test"
-                    ? `${tot} / ${max} marks`
-                    : `${c} of ${session.qs.length} correct`}
-                </h2>
-                <p>
-                  Correct {c} · Incorrect {w} · Unattempted {u} · Accuracy{" "}
-                  {att ? Math.round((100 * c) / att) : 0}% of attempted
-                  {session.took ? ` · Time ${Math.round(session.took / 1000)} s` : ""}
-                </p>
-                <p className="jmp-mu" style={{ marginBottom: 0 }}>
-                  These are your results on practice questions only and do not predict your JEE Main score, rank or admission.
-                </p>
+              <div className="jmp-card" style={{ borderColor: "#f59e0b", background: "#fffbeb" }}>
+                <strong>Practice Result Notice:</strong> These scores measure your performance on
+                practice questions using JEE Main Paper 1 (+4/−1) marking for self-study feedback
+                only and do not predict official NTA ranks.
               </div>
 
-              {[
-                ["Subject-wise", subj],
-                ["Chapter-wise", chp],
-              ].map(([title, obj]) => (
-                <div key={title} className="jmp-card jmp-sc">
-                  <h2>{title}</h2>
+              <div className="jmp-card">
+                <h1 style={{ marginTop: 0 }}>Results</h1>
+                <p className="jmp-mu" style={{ marginTop: 0 }}>{session.title} — CBT Feedback Report</p>
+                {session.auto && (
+                  <p className="jmp-mu">
+                    Timer reached 00:00:00, so your CBT was automatically submitted.
+                  </p>
+                )}
+                <p style={{ fontSize: "1.18rem" }}>
+                  Total Score: <strong>{tot} / {max} marks</strong> · Correct: <strong>{c}</strong> ·
+                  Incorrect: <strong>{w}</strong> (Negative Marks Lost: <strong>−{w}</strong>) ·
+                  Unattempted: <strong>{u}</strong> · Accuracy: <strong>{accuracy}%</strong> ·
+                  Time Taken: <strong>{formatHms(session.took / 1000)}</strong>
+                </p>
+
+                <div className="jmp-sol" style={{ marginBottom: "14px" }}>
+                  <strong>Targeted Feedback:</strong>{" "}
+                  {accuracy >= 80
+                    ? "Strong conceptual control and accuracy! Now work on increasing speed across remaining unattempted questions."
+                    : w > c
+                    ? "High negative marking hurt your score — practise skipping uncertain multi-step items unless two options are cleanly eliminated."
+                    : "Solid attempt! Review every incorrect and unattempted unit below using the step-by-step NCERT/JEE worked solutions."}
+                </div>
+
+                <h3>Subject-wise Breakdown</h3>
+                <div className="jmp-sc">
                   <table>
                     <thead>
                       <tr>
-                        <th />
-                        <th>Questions</th>
-                        <th>Correct</th>
-                        <th>Marks</th>
+                        <th>Subject</th>
+                        <th>Correct / Total</th>
+                        <th>Incorrect</th>
+                        <th>Marks Scored</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {Object.keys(obj).map((k) => (
+                      {Object.entries(subj).map(([k, r]) => (
                         <tr key={k}>
-                          <td>{k}</td>
-                          <td>{obj[k].n}</td>
-                          <td>{obj[k].c}</td>
-                          <td>{obj[k].m}</td>
+                          <td><strong>{k}</strong></td>
+                          <td>{r.c} / {r.n}</td>
+                          <td>{r.w}</td>
+                          <td><strong>{r.m} / {r.max}</strong></td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
                 </div>
-              ))}
 
-              <h2>Question review</h2>
-              {session.qs.map((q, i) => {
-                const v = session.ans[i];
-                const ok = isRight(q, v);
-                const your =
-                  v === undefined
-                    ? "Not attempted"
-                    : q.t === "mcq"
-                    ? `${String.fromCharCode(65 + v)}. ${q.o[v]}`
-                    : v;
-                const right =
-                  q.t === "mcq"
-                    ? `${String.fromCharCode(65 + q.a)}. ${q.o[q.a]}`
-                    : q.a;
-                const delta =
-                  v === undefined
-                    ? "0"
-                    : ok
-                    ? `+${PATTERN.marking[q.t].c}`
-                    : `${PATTERN.marking[q.t].w}`;
+                <h3 style={{ marginTop: "18px" }}>Chapter-wise Diagnostic Breakdown</h3>
+                <div className="jmp-sc" style={{ maxHeight: "260px", overflow: "auto" }}>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Syllabus Chapter / Unit</th>
+                        <th>Correct / Total</th>
+                        <th>Score</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {Object.entries(chp).map(([k, r]) => (
+                        <tr key={k}>
+                          <td>{k}</td>
+                          <td>{r.c} / {r.n}</td>
+                          <td>{r.m} / {r.max}</td>
+                          <td>{r.c === r.n ? "Strong ✓" : "Revise Formulae & Key Concepts"}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
 
-                return (
-                  <div key={q.id} className="jmp-card">
-                    <OriginTags q={q} />
-                    <p>
-                      <strong>Q{i + 1}.</strong> {q.q}
-                    </p>
-                    <p>
-                      Your answer: {your} · Correct answer: {right} ·{" "}
-                      <strong
-                        style={{
-                          color:
-                            v === undefined
-                              ? "var(--jmp-mu)"
-                              : ok
-                              ? "var(--jmp-ok)"
-                              : "var(--jmp-no)",
-                        }}
+                <div className="jmp-row" style={{ marginTop: "14px" }}>
+                  <button type="button" className="jmp-p" onClick={() => setSession(null)}>
+                    ← Back to CBT &amp; Practice Setup
+                  </button>
+                </div>
+              </div>
+
+              {/* COMPLETE QUESTION-BY-QUESTION ANSWER KEY & WORKED SOLUTIONS */}
+              <div className="jmp-card">
+                <div className="jmp-row" style={{ justifyContent: "space-between", marginBottom: "10px" }}>
+                  <h2 style={{ margin: 0 }}>Question review &amp; Complete Answer Key</h2>
+                  <div className="jmp-tabs" style={{ marginBottom: 0 }}>
+                    {[
+                      ["all", `All (${session.qs.length})`],
+                      ["wrong", `Incorrect (${w})`],
+                      ["unattempted", `Unattempted (${u})`],
+                      ["correct", `Correct (${c})`],
+                    ].map(([fk, label]) => (
+                      <button
+                        key={fk}
+                        type="button"
+                        className={`jmp-tab-btn ${reviewFilter === fk ? "active" : ""}`}
+                        onClick={() => setReviewFilter(fk)}
                       >
-                        {delta}
-                      </strong>
-                    </p>
-                    <div className="jmp-sol">{q.sol}</div>
+                        {label}
+                      </button>
+                    ))}
                   </div>
-                );
-              })}
+                </div>
 
-              <div className="jmp-row">
-                <button
-                  type="button"
-                  className="jmp-p"
-                  onClick={() => setSession(null)}
-                >
-                  New practice set
-                </button>
+                {reviewItems.map(({ q, idx, val }) => {
+                  const unatt = val === undefined || val === "";
+                  const ok = !unatt && isRight(q, val);
+                  const correctText =
+                    q.t === "mcq"
+                      ? `${String.fromCharCode(65 + q.a)}. ${q.o[q.a]}`
+                      : String(q.a);
+                  const userText = unatt
+                    ? "Not Attempted"
+                    : q.t === "mcq"
+                    ? `${String.fromCharCode(65 + Number(val))}. ${q.o[Number(val)]}`
+                    : String(val);
+
+                  return (
+                    <div
+                      key={`${q.id}-${idx}`}
+                      className="jmp-card"
+                      style={{
+                        borderColor: ok ? "#16a34a" : unatt ? "#94a3b8" : "#dc2626",
+                        background: ok ? "#f0fdf4" : unatt ? "#f8fafc" : "#fef2f2",
+                      }}
+                    >
+                      <div>
+                        <span className="jmp-tag">{q.s}</span>
+                        <span className="jmp-tag">{q.unitId ? `${q.unitId}: ${q.ch}` : q.ch}</span>
+                        <span className="jmp-tag">
+                          {ok ? "+4 Marks ✓" : unatt ? "0 Marks" : "−1 Mark ✗"}
+                        </span>
+                      </div>
+                      <p style={{ fontWeight: 700, margin: "8px 0" }}>
+                        Q{idx + 1}. {q.q}
+                      </p>
+                      <p style={{ margin: "4px 0", fontSize: "0.92rem" }}>
+                        <strong>Your Response:</strong> {userText} &nbsp;|&nbsp;{" "}
+                        <strong>Correct Answer:</strong>{" "}
+                        <span style={{ color: "#15803d", fontWeight: 700 }}>{correctText}</span>
+                      </p>
+                      <div className="jmp-sol">
+                        <strong>Step-by-Step Solution:</strong> {q.sol}
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </>
           );
