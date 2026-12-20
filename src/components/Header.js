@@ -40,17 +40,16 @@ function Header() {
         
         {user ? (
           <>
-            {user.emailVerified &&
-              ["sarikakjjain@gmail.com", "scaffolders.sj@gmail.com"].includes(
-                String(user.email || "").toLowerCase()
-              ) && (
-                <Link
-                  to="/owner-analytics"
-                  className={location.pathname === "/owner-analytics" ? "active" : ""}
-                >
-                  Analytics
-                </Link>
-              )}
+            {["sarikakjjain@gmail.com", "scaffolders.sj@gmail.com"].includes(
+              String(user.email || "").toLowerCase()
+            ) && (
+              <Link
+                to="/owner-analytics"
+                className={location.pathname === "/owner-analytics" ? "active" : ""}
+              >
+                Analytics
+              </Link>
+            )}
             <Link to="/dashboard" className="se-login-btn">Dashboard</Link>
             <button onClick={async () => {
               await signOut(auth);

@@ -16,6 +16,8 @@ jest.mock("firebase/auth", () => ({
     return () => {};
   },
   signInWithEmailAndPassword: jest.fn(),
+  signInWithPopup: jest.fn(),
+  GoogleAuthProvider: jest.fn(),
   sendEmailVerification: jest.fn(),
   signOut: jest.fn(),
 }));

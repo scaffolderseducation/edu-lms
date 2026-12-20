@@ -206,6 +206,56 @@ function Dashboard() {
             </p>
           )}
 
+          {["sarikakjjain@gmail.com", "scaffolders.sj@gmail.com"].includes(
+            String(user?.email || "").toLowerCase()
+          ) && (
+            <div
+              style={{
+                background: "#eff6ff",
+                border: "1px solid #93c5fd",
+                borderRadius: "10px",
+                padding: "14px 16px",
+                margin: "14px 0",
+              }}
+            >
+              <strong style={{ color: "#1e3a8a", display: "block", marginBottom: "8px" }}>
+                Private Owner Tools (Visible Only to You)
+              </strong>
+              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  onClick={() => navigate("/owner-analytics")}
+                  style={{
+                    background: "#1d4ed8",
+                    color: "#ffffff",
+                    border: "none",
+                    borderRadius: "8px",
+                    padding: "9px 14px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  Open Visitor &amp; User Analytics →
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/admin/story-generator")}
+                  style={{
+                    background: "#0f766e",
+                    color: "#ffffff",
+                    border: "none",
+                    borderRadius: "8px",
+                    padding: "9px 14px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                  }}
+                >
+                  Open Story Generator Admin →
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* ENTRY PAYMENT / FREE ACCESS BANNER */}
           {FREE_ACCESS_FOR_ALL ? (
             <div

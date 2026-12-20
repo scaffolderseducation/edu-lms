@@ -2,6 +2,8 @@ import React, { useEffect, useState, useCallback } from "react";
 import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
+  signInWithPopup,
+  GoogleAuthProvider,
   sendEmailVerification,
   signOut,
 } from "firebase/auth";
@@ -173,6 +175,19 @@ export default function OwnerAnalytics() {
     }
   };
 
+  const handleGoogleSignIn = async () => {
+    setAuthErr("");
+    setBusy(true);
+    try {
+      const provider = new GoogleAuthProvider();
+      await signInWithPopup(auth, provider);
+    } catch (err) {
+      setAuthErr(err.message || "Google sign-in failed.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const handleSendVerify = async () => {
     if (!currentUser) return;
     setVerifyMsg("");
@@ -254,6 +269,15 @@ export default function OwnerAnalytics() {
               {busy ? "Signing in..." : "Sign In to View Analytics"}
             </button>
           </form>
+          <button
+            type="button"
+            className="oa-btn-sec"
+            disabled={busy}
+            onClick={handleGoogleSignIn}
+            style={{ width: "100%", marginTop: "10px" }}
+          >
+            Continue with Google (Fast Verified Owner Login)
+          </button>
         </div>
       </div>
     );
@@ -318,6 +342,14 @@ export default function OwnerAnalytics() {
               onClick={handleSendVerify}
             >
               Send Verification Email
+            </button>
+            <button
+              type="button"
+              className="oa-btn"
+              disabled={busy}
+              onClick={handleGoogleSignIn}
+            >
+              Verify Instantly via Google Sign-In
             </button>
             <button
               type="button"
