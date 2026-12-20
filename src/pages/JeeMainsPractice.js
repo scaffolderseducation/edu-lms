@@ -433,6 +433,14 @@ export default function JeeMainsPractice() {
 
           return (
             <>
+              <div
+                className="jmp-card"
+                style={{ borderColor: "#f59e0b", background: "#fffbeb", padding: "10px 14px", fontSize: "0.86rem", color: "#78350f" }}
+              >
+                <strong>Practice Disclaimer:</strong> Free self-study CBT simulation only (not affiliated with NTA). Verify official notices at{" "}
+                <strong>jeemain.nta.nic.in</strong>.
+              </div>
+
               {/* CBT / TEST TOP HEADER */}
               <div className="jmp-card">
                 <div className="jmp-row" style={{ justifyContent: "space-between" }}>
