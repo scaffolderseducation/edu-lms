@@ -116,6 +116,14 @@
     <loc>https://scaffolderseducation.in/student/english-story-studio</loc>
     <priority>0.95</priority>
   </url>
+  <url>
+    <loc>https://scaffolderseducation.in/math-games</loc>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://scaffolderseducation.in/students/math-games</loc>
+    <priority>0.90</priority>
+  </url>
 
   <url>
     <loc>https://scaffolderseducation.in/courses/ctet</loc>

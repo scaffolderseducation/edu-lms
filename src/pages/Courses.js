@@ -1157,6 +1157,45 @@ function Courses() {
                 Open Story &amp; Speaking Studio →
               </Link>
             </div>
+
+            <div
+              style={{
+                background: "#eef2ff",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #c7d2fe",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#4338ca", marginTop: 0, fontSize: "19px" }}>
+                  NCERT Math Games &amp; Discovery Lab
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  80 interactive NCERT Mathematics games across 16 Class 1–8 topics
+                  with hints, Pass-and-Play, and Live Multi-Device Challenge Rooms.
+                </p>
+              </div>
+              <Link
+                to="/math-games"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#4f46e5",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Play NCERT Math Games →
+              </Link>
+            </div>
           </div>
         </div>
 

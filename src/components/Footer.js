@@ -79,6 +79,9 @@ export default function Footer() {
           <Link to="/student/english-story-studio">
             Story &amp; Speaking Studio
           </Link>
+          <Link to="/math-games">
+            NCERT Math Games
+          </Link>
 
           <Link to="/privacy-policy">
             Privacy Policy

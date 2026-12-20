@@ -84,6 +84,15 @@ const TEACHER_TOOLS = [
     to: "/admin/story-generator",
     cta: "Open Story Generator →",
   },
+  {
+    id: "ncert-math-games-teacher",
+    tag: "Classroom Challenge & Validator",
+    title: "NCERT Math Games & Discovery Lab (16 Topics × 5 Games)",
+    description:
+      "Launch simultaneous multi-device classroom challenge rooms for Classes 1–8 with one room code, teacher pedagogy notes, and a 6,000-question generator validator.",
+    to: "/math-games",
+    cta: "Launch Math Games & Validator →",
+  },
 ];
 
 function TeacherPortal() {

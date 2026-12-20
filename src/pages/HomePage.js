@@ -210,6 +210,17 @@ const SEARCHABLE_PROGRAMS = [
     cta: "View Sainik School Course →",
   },
   {
+    id: "ncert-math-games",
+    badge: "Free · 16 Topics × 5 Games · Multi-Device",
+    title: "NCERT Math Games & Multi-Device Discovery Lab",
+    description:
+      "80 interactive mathematics games across 16 NCERT Class 1–8 topics (Joyful Mathematics, Maths Mela & Ganita Prakash) with live multi-device healthy challenge rooms.",
+    keywords:
+      "ncert math games joyful mathematics ganita prakash maths mela class 1 to 8 fraction pizza multiplication equation balance probability dice multi device challenge",
+    to: "/math-games",
+    cta: "Play NCERT Math Games →",
+  },
+  {
     id: "english-story-studio",
     badge: "100% Free · Ages 4–15",
     title: "English Story & Speaking Studio (With Indian History)",
@@ -394,6 +405,9 @@ function HomePage() {
                 </Link>
                 <Link to="/student/english-story-studio" className="se-cta-secondary">
                   Story &amp; Speaking Studio
+                </Link>
+                <Link to="/math-games" className="se-cta-secondary">
+                  NCERT Math Games (1–8)
                 </Link>
               </div>
             </div>
@@ -751,6 +765,26 @@ function HomePage() {
                 style={{ background: "#1d4ed8" }}
               >
                 Open Story &amp; Speaking Studio →
+              </Link>
+            </div>
+
+            <div className="se-card">
+              <div>
+                <span className="se-badge" style={{ background: "#e0e7ff", color: "#4338ca" }}>
+                  Free · 80 Games · Multi-Device Sync
+                </span>
+                <h3>NCERT Math Games &amp; Discovery Lab</h3>
+                <p>
+                  16 NCERT Class 1–8 Maths topics × 5 unique games each (Visual Builders,
+                  Error Detectives &amp; Stories) with live multi-device challenge rooms.
+                </p>
+              </div>
+              <Link
+                to="/math-games"
+                className="se-card-btn"
+                style={{ background: "#4f46e5" }}
+              >
+                Play NCERT Math Games →
               </Link>
             </div>
           </div>

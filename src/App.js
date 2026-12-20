@@ -78,6 +78,7 @@ const EnglishStoryStudio = lazyWithRetry(() =>
 const StoryGeneratorAdmin = lazyWithRetry(() =>
   import("./pages/StoryGeneratorAdmin")
 );
+const MathGamesLab = lazyWithRetry(() => import("./pages/MathGamesLab"));
 const ModuleWrapper = lazyWithRetry(() => import("./pages/ModuleWrapper"));
 const TestLogin = lazyWithRetry(() => import("./TestLogin"));
 
@@ -244,6 +245,14 @@ function App() {
           <Route
             path="/career-compass"
             element={<CareerCompass />}
+          />
+          <Route
+            path="/math-games"
+            element={<MathGamesLab />}
+          />
+          <Route
+            path="/students/math-games"
+            element={<MathGamesLab />}
           />
 
           <Route

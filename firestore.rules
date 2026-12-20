@@ -140,6 +140,22 @@ service cloud.firestore {
     }
 
     /* =========================================
+       NCERT MATH GAMES MULTI-DEVICE CHALLENGE ROOMS
+    ========================================= */
+    match /mathChallengeRooms/{roomCode} {
+      allow get: if true;
+      allow list: if isOwnerAdmin();
+      allow create:
+        if request.resource.data.roomCode == roomCode
+        && request.resource.data.participants.size() <= 30;
+      allow update:
+        if request.resource.data.roomCode == resource.data.roomCode
+        && request.resource.data.seed == resource.data.seed
+        && request.resource.data.participants.size() <= 30;
+      allow delete: if isOwnerAdmin();
+    }
+
+    /* =========================================
        DEFAULT DENY EVERYTHING ELSE
     ========================================= */
     match /{document=**} {

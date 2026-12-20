@@ -236,6 +236,16 @@ const ROUTE_SEO = {
     title: "Story Generator & Moderation Queue | Scaffolders Education",
     description: "Restricted teacher/owner story curation workspace.",
   },
+  "/math-games": {
+    title: "NCERT Math Games & Discovery Lab (16 Topics × 5 Games) | Scaffolders Education",
+    description:
+      "80 interactive NCERT Mathematics games across 16 Class 1–8 topics (Joyful Mathematics, Maths Mela & Ganita Prakash) with live multi-device challenges.",
+  },
+  "/students/math-games": {
+    title: "NCERT Math Games & Multi-Device Challenge | Scaffolders Education",
+    description:
+      "Play 80 NCERT Maths games across 16 topics with hints, solo adaptive mode, and simultaneous multi-device healthy challenge rooms.",
+  },
 };
 
 function upsertMeta(selector, createAttrs, content) {

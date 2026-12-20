@@ -57,6 +57,9 @@ function StudentPortal() {
             <Link to="/student/english-story-studio" className="se-portal-btn-light">
               Story &amp; Speaking Studio →
             </Link>
+            <Link to="/math-games" className="se-portal-btn-light">
+              NCERT Math Games (1–8) →
+            </Link>
           </div>
         </div>
       </section>
@@ -70,6 +73,20 @@ function StudentPortal() {
           </p>
 
           <div className="se-portal-grid">
+            <div className="se-portal-card">
+              <div>
+                <span className="se-tag-live">80 Games · Multi-Device Challenge</span>
+                <h3>NCERT Math Games &amp; Discovery Lab</h3>
+                <p>
+                  5 interactive games on every NCERT topic across 16 Class 1–8 units,
+                  featuring Solo Adaptive Play, Pass-and-Play, and Live Multi-Device Rooms.
+                </p>
+              </div>
+              <Link to="/math-games" className="se-portal-cta blue">
+                Play NCERT Math Games →
+              </Link>
+            </div>
+
             <div className="se-portal-card">
               <div>
                 <span className="se-tag-live">Free OMR Practice · Grades 1–12</span>
