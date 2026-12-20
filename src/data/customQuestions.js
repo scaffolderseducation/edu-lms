@@ -100,3 +100,19 @@ export const CUSTOM_ENGLISH_QUESTIONS = [];
  * }
  */
 export const CUSTOM_JEE_QUESTIONS = [];
+
+/**
+ * 6. EXTRA NEET (UG) PRACTICE QUESTIONS (Physics, Chemistry, Biology)
+ * Format per entry:
+ * {
+ *   id: "NEET-CUSTOM-1",
+ *   s: "Biology",                    // "Physics" | "Chemistry" | "Biology"
+ *   unitId: "B5",                    // NMC Unit ID (P1..P20, C1..C20, B1..B10)
+ *   ch: "Human Physiology",          // Chapter / Unit title
+ *   q: "Question text?",
+ *   o: ["Opt A", "Opt B", "Opt C", "Opt D"],
+ *   a: 0,                            // Correct index (0..3)
+ *   sol: "Detailed NCERT-aligned explanation."
+ * }
+ */
+export const CUSTOM_NEET_QUESTIONS = [];

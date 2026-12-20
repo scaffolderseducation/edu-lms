@@ -1196,6 +1196,45 @@ function Courses() {
                 Play NCERT Math Games →
               </Link>
             </div>
+
+            <div
+              style={{
+                background: "#f0fdfa",
+                borderRadius: "12px",
+                padding: "20px",
+                border: "1px solid #99f6e4",
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "space-between",
+              }}
+            >
+              <div>
+                <h3 style={{ color: "#0f766e", marginTop: 0, fontSize: "19px" }}>
+                  NEET (UG) 50-Test Practice Generator
+                </h3>
+                <p style={{ fontSize: "14px", color: "#444", lineHeight: "1.6" }}>
+                  50 distinct daily tests and custom topic-wise or mixed drills across
+                  all 50 NMC Physics, Chemistry &amp; Biology units (for practice only).
+                </p>
+              </div>
+              <Link
+                to="/neet-practice"
+                style={{
+                  display: "block",
+                  textAlign: "center",
+                  padding: "11px 16px",
+                  background: "#0f766e",
+                  color: "#ffffff",
+                  borderRadius: "8px",
+                  textDecoration: "none",
+                  fontWeight: "700",
+                  fontSize: "14px",
+                  marginTop: "12px",
+                }}
+              >
+                Open NEET Practice Generator →
+              </Link>
+            </div>
           </div>
         </div>
 

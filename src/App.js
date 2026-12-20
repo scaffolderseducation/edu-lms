@@ -79,6 +79,7 @@ const StoryGeneratorAdmin = lazyWithRetry(() =>
   import("./pages/StoryGeneratorAdmin")
 );
 const MathGamesLab = lazyWithRetry(() => import("./pages/MathGamesLab"));
+const NeetPractice = lazyWithRetry(() => import("./pages/NeetPractice"));
 const ModuleWrapper = lazyWithRetry(() => import("./pages/ModuleWrapper"));
 const TestLogin = lazyWithRetry(() => import("./TestLogin"));
 
@@ -253,6 +254,14 @@ function App() {
           <Route
             path="/students/math-games"
             element={<MathGamesLab />}
+          />
+          <Route
+            path="/neet-practice"
+            element={<NeetPractice />}
+          />
+          <Route
+            path="/students/neet-practice"
+            element={<NeetPractice />}
           />
 
           <Route

@@ -124,6 +124,14 @@
     <loc>https://scaffolderseducation.in/students/math-games</loc>
     <priority>0.90</priority>
   </url>
+  <url>
+    <loc>https://scaffolderseducation.in/neet-practice</loc>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://scaffolderseducation.in/students/neet-practice</loc>
+    <priority>0.90</priority>
+  </url>
 
   <url>
     <loc>https://scaffolderseducation.in/courses/ctet</loc>

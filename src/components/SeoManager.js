@@ -246,6 +246,16 @@ const ROUTE_SEO = {
     description:
       "Play 80 NCERT Maths games across 16 topics with hints, solo adaptive mode, and simultaneous multi-device healthy challenge rooms.",
   },
+  "/neet-practice": {
+    title: "NEET (UG) 50-Test Daily & Topic Practice Generator | Scaffolders Education",
+    description:
+      "50 daily NEET UG practice tests and custom topic-wise or mixed test generator covering all 50 NMC units (Physics, Chemistry & Biology) with NCERT deep solutions.",
+  },
+  "/students/neet-practice": {
+    title: "NEET UG Practice Tests (Physics, Chemistry, Biology) | Scaffolders Education",
+    description:
+      "Free student practice test generator for NEET UG with 50 daily sets, +4/-1 timed simulation, Instant Learning mode, and NCERT explanations.",
+  },
 };
 
 function upsertMeta(selector, createAttrs, content) {

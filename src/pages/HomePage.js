@@ -210,6 +210,17 @@ const SEARCHABLE_PROGRAMS = [
     cta: "View Sainik School Course →",
   },
   {
+    id: "neet-practice",
+    badge: "Free · 50 Daily Tests · All 50 NMC Units",
+    title: "NEET (UG) 50-Test Daily & Topic Practice Generator",
+    description:
+      "50 daily NEET UG practice sets + custom topic-wise or mixed tests across Physics (20), Chemistry (20) & Biology (10) NMC units with deep NCERT explanations.",
+    keywords:
+      "neet ug practice test generator 50 daily tests physics chemistry biology botany zoology nmc syllabus ncert mcq assertion reason free",
+    to: "/neet-practice",
+    cta: "Open NEET Practice Generator →",
+  },
+  {
     id: "ncert-math-games",
     badge: "Free · 16 Topics × 5 Games · Multi-Device",
     title: "NCERT Math Games & Multi-Device Discovery Lab",
@@ -408,6 +419,9 @@ function HomePage() {
                 </Link>
                 <Link to="/math-games" className="se-cta-secondary">
                   NCERT Math Games (1–8)
+                </Link>
+                <Link to="/neet-practice" className="se-cta-secondary">
+                  NEET Practice (50 Tests)
                 </Link>
               </div>
             </div>
@@ -785,6 +799,26 @@ function HomePage() {
                 style={{ background: "#4f46e5" }}
               >
                 Play NCERT Math Games →
+              </Link>
+            </div>
+
+            <div className="se-card">
+              <div>
+                <span className="se-badge" style={{ background: "#ccfbf1", color: "#0f766e" }}>
+                  Free Practice · 50 Daily Tests · PCB
+                </span>
+                <h3>NEET (UG) Practice Generator</h3>
+                <p>
+                  50 distinct daily tests &amp; custom topic-wise/mixed drills across
+                  all 50 NMC Physics, Chemistry &amp; Biology units with NCERT solutions.
+                </p>
+              </div>
+              <Link
+                to="/neet-practice"
+                className="se-card-btn"
+                style={{ background: "#0f766e" }}
+              >
+                Open NEET Practice →
               </Link>
             </div>
           </div>

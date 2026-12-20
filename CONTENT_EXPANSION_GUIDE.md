@@ -14,6 +14,7 @@ Open [customQuestions.js](file:///D:/sarika/edu-lms/src/data/customQuestions.js)
 3. **`CUSTOM_GK_QUESTIONS`** -> Automatically included in **Indian G.K – OMR Practice** (`/indian-gk`).
 4. **`CUSTOM_ENGLISH_QUESTIONS`** -> Automatically included in **English OMR Competition Master** (`/english-omr-master`).
 5. **`CUSTOM_JEE_QUESTIONS`** -> Automatically included in **JEE Mains Practice** (`/jee-mains-practice`) for Paper 1 Mathematics, Physics & Chemistry (both `mcq` and `num` types).
+6. **`CUSTOM_NEET_QUESTIONS`** -> Automatically included in **NEET (UG) Practice** (`/neet-practice`) across all 50 NMC Physics, Chemistry & Biology units.
 
 ---
 

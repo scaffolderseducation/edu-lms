@@ -60,6 +60,9 @@ function StudentPortal() {
             <Link to="/math-games" className="se-portal-btn-light">
               NCERT Math Games (1–8) →
             </Link>
+            <Link to="/neet-practice" className="se-portal-btn-light">
+              NEET Practice (50 Tests) →
+            </Link>
           </div>
         </div>
       </section>
@@ -254,6 +257,25 @@ function StudentPortal() {
                 style={{ background: "#2557d6" }}
               >
                 Open JEE Mains Practice →
+              </Link>
+            </div>
+
+            <div className="se-portal-card">
+              <div>
+                <span className="se-tag-live">Free Practice · 50 Daily Tests · All 50 NMC Units</span>
+                <h3>NEET (UG) Practice Generator (Physics, Chemistry &amp; Biology)</h3>
+                <p>
+                  Take 50 distinct daily tests or build custom topic-wise and mixed
+                  practice tests across Botany, Zoology, Physics &amp; Chemistry with
+                  deep NCERT explanations (for self-study &amp; practice only).
+                </p>
+              </div>
+              <Link
+                to="/neet-practice"
+                className="se-portal-cta"
+                style={{ background: "#0f766e" }}
+              >
+                Open NEET Practice Generator →
               </Link>
             </div>
 

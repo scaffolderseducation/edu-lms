@@ -82,6 +82,9 @@ export default function Footer() {
           <Link to="/math-games">
             NCERT Math Games
           </Link>
+          <Link to="/neet-practice">
+            NEET Practice
+          </Link>
 
           <Link to="/privacy-policy">
             Privacy Policy
