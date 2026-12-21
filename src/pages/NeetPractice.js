@@ -5,6 +5,7 @@ import {
   NEET_50_TESTS,
   buildNeetPracticeTest,
 } from "../data/neetPracticeEngine";
+import { recordLearnerProgress } from "../utils/learnerSession";
 import "./NeetPractice.css";
 
 const LS_DONE_KEY = "scaffolders_neet_completed_days_v1";
@@ -125,6 +126,16 @@ export default function NeetPractice() {
     }
     setSession({ ...session, submitted: true });
   };
+
+  useEffect(() => {
+    if (!session || !session.submitted) return;
+    recordLearnerProgress("neetPractice", {
+      lastTitle: session.title || "NEET Practice",
+      mode: session.mode,
+      completedDays: completedDays.length,
+      totalQuestions: session.questions?.length || 0,
+    });
+  }, [session, completedDays.length]);
 
   const subjectTagClass = (s) => {
     if (s === "Physics") return "np-tag phy";

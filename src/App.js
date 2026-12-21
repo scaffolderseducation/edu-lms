@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Header from "./components/Header";
+import EmailAccessBar from "./components/EmailAccessBar";
 import ScrollToTop from "./components/ScrollToTop";
 import SeoManager from "./components/SeoManager";
 import Footer from "./components/Footer";
@@ -103,6 +104,7 @@ function App() {
       <ScrollToTop />
       <SeoManager />
       <Header />
+      <EmailAccessBar />
 
       <ErrorBoundary>
       <Suspense

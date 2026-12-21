@@ -13,6 +13,7 @@ import {
   createRng,
   runGeneratorValidationSuite,
 } from "../data/ncertMathGamesEngine";
+import { recordLearnerProgress } from "../utils/learnerSession";
 import "./MathGamesLab.css";
 
 const AVATARS = ["🦊", "🐼", "🐯", "🐸", "🦄", "🐧", "🐙", "🦁", "🐳", "🦉"];
@@ -541,6 +542,12 @@ export default function MathGamesLab() {
         ...prev,
         [starKey]: Math.max(prev[starKey] || 0, stars),
       }));
+      recordLearnerProgress("mathGames", {
+        lastTopic: session.topic?.title || "",
+        lastGame: session.game?.title || "",
+        stars,
+        points: session.points || 0,
+      });
       setSession({ ...session, finalStars: stars });
       setView("done");
       return;

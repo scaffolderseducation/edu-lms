@@ -106,6 +106,24 @@ test("displays visitor & registered user metrics exclusively to verified owner",
     .mockResolvedValueOnce({
       docs: [
         {
+          id: "lt_testlearner_123456",
+          data: () => ({
+            name: "Aarav",
+            email: "aarav@study.in",
+            role: "Student",
+            firstSeenPath: "/jee-mains",
+            marketingConsent: true,
+            progress: {
+              jeeMains: { lastTitle: "CBT 1", completedCbts: 1 },
+            },
+            lastActiveAt: "2026-12-21",
+          }),
+        },
+      ],
+    })
+    .mockResolvedValueOnce({
+      docs: [
+        {
           data: () => ({
             date: today,
             visitorId: "v_11111111",
@@ -137,4 +155,6 @@ test("displays visitor & registered user metrics exclusively to verified owner",
   expect(screen.getByText("2")).toBeInTheDocument();
   expect(screen.getByText("Ananya")).toBeInTheDocument();
   expect(screen.getByText("/math-mastery")).toBeInTheDocument();
+  expect(screen.getByText("aarav@study.in")).toBeInTheDocument();
+  expect(screen.getByText(/JEE: CBT 1 \(1 CBT\)/i)).toBeInTheDocument();
 });

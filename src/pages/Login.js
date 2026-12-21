@@ -1,6 +1,10 @@
 // src/Login.js
 
 import React, { useState } from "react";
+import {
+  startPasswordlessEmailSession,
+  isValidEmailFormat,
+} from "../utils/learnerSession";
 import { useNavigate, Link } from "react-router-dom";
 
 import {
@@ -144,8 +148,14 @@ function Login() {
         </h1>
 
         <p style={styles.subtitle}>
-          Login to continue your learning journey
+          Enter just your email to start &amp; save progress (no password needed), or use your password account
         </p>
+
+        <QuickStudyEmailForm onSuccess={() => navigate("/students")} />
+
+        <div style={{ margin: "14px 0 8px", textAlign: "center", fontSize: "12px", color: "#64748b", fontWeight: 600 }}>
+          — OR SIGN IN WITH PASSWORD ACCOUNT —
+        </div>
 
         <form
           onSubmit={handleSubmit}
@@ -283,5 +293,104 @@ const styles = {
     fontSize: "14px",
   },
 };
+
+function QuickStudyEmailForm({ onSuccess }) {
+  const [quickEmail, setQuickEmail] = useState("");
+  const [quickName, setQuickName] = useState("");
+  const [quickRole, setQuickRole] = useState("Student");
+  const [marketingConsent, setMarketingConsent] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [msg, setMsg] = useState("");
+
+  const handleQuickLogin = async (e) => {
+    e.preventDefault();
+    setMsg("");
+    if (!isValidEmailFormat(quickEmail)) {
+      setMsg("Please enter a valid email address.");
+      return;
+    }
+    setSaving(true);
+    try {
+      await startPasswordlessEmailSession({
+        email: quickEmail,
+        name: quickName,
+        role: quickRole,
+        marketingConsent,
+        currentPath: "/login",
+      });
+      if (typeof onSuccess === "function") onSuccess();
+    } catch (err) {
+      setMsg(err?.message || "Could not start session.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <form
+      onSubmit={handleQuickLogin}
+      style={{
+        background: "#eff6ff",
+        border: "1px solid #bfdbfe",
+        borderRadius: "12px",
+        padding: "14px",
+        marginBottom: "8px",
+        display: "flex",
+        flexDirection: "column",
+        gap: "8px",
+        textAlign: "left",
+      }}
+    >
+      <div style={{ fontSize: "13px", fontWeight: 700, color: "#1e3a8a" }}>
+        Quick Study Login (Email Only · No Password)
+      </div>
+      <input
+        type="email"
+        aria-label="Quick Study Email"
+        placeholder="Enter email to save progress"
+        value={quickEmail}
+        onChange={(e) => setQuickEmail(e.target.value)}
+        required
+        style={{ ...styles.input, width: "100%", boxSizing: "border-box", marginBottom: 0 }}
+      />
+      <div style={{ display: "flex", gap: "8px" }}>
+        <input
+          type="text"
+          aria-label="Quick Study Name"
+          placeholder="First name (optional)"
+          value={quickName}
+          onChange={(e) => setQuickName(e.target.value)}
+          style={{ ...styles.input, width: "100%", boxSizing: "border-box", marginBottom: 0 }}
+        />
+        <select
+          aria-label="Quick Study Role"
+          value={quickRole}
+          onChange={(e) => setQuickRole(e.target.value)}
+          style={{ ...styles.input, width: "130px", marginBottom: 0 }}
+        >
+          <option value="Student">Student</option>
+          <option value="Parent">Parent</option>
+          <option value="Teacher">Teacher</option>
+        </select>
+      </div>
+      <label style={{ display: "flex", gap: "6px", fontSize: "11px", color: "#334155", alignItems: "flex-start" }}>
+        <input
+          type="checkbox"
+          checked={marketingConsent}
+          onChange={(e) => setMarketingConsent(e.target.checked)}
+        />
+        <span>Optional: Receive free worksheets &amp; exam practice updates</span>
+      </label>
+      {msg && <div style={{ color: "#b91c1c", fontSize: "12px" }}>{msg}</div>}
+      <button
+        type="submit"
+        disabled={saving}
+        style={{ ...styles.button, width: "100%", fontSize: "14px", padding: "10px 14px" }}
+      >
+        {saving ? "Saving..." : "Start & Save Progress (No Password) →"}
+      </button>
+    </form>
+  );
+}
 
 export default Login;

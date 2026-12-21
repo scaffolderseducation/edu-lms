@@ -31,6 +31,7 @@ import {
   isSpeechRecognitionSupported,
   listenOnceForSpeech,
 } from "../utils/speechStudioAdapter";
+import { recordLearnerProgress } from "../utils/learnerSession";
 import "./EnglishStoryStudio.css";
 
 const READING_MODES = [
@@ -258,6 +259,10 @@ export default function EnglishStoryStudio() {
 
   // Save synced progress helper
   const syncProgressRemote = async (nextProg) => {
+    recordLearnerProgress("englishStory", {
+      completedStories: (nextProg?.completedStoryIds || []).length,
+      practiceSessions: nextProg?.practiceSessions || 0,
+    });
     if (!user?.uid) return;
     try {
       await setDoc(

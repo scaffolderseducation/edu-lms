@@ -1,4 +1,8 @@
 import React, { useEffect, useState } from "react";
+import {
+  getLearnerSession,
+  clearLearnerSession,
+} from "../utils/learnerSession";
 import { Link, useLocation } from "react-router-dom";
 import "./Header.css";
 import logo from "../assets/scaffolders-logo.png";
@@ -59,10 +63,63 @@ function Header() {
             }} className="se-logout-btn">Logout</button>
           </>
         ) : (
-          <Link to="/login" className="se-login-btn">Login</Link>
+          <HeaderLearnerAction />
         )}
       </nav>
     </header>
+  );
+}
+
+function HeaderLearnerAction() {
+  const [learner, setLearner] = useState(() => getLearnerSession());
+
+  useEffect(() => {
+    const sync = () => setLearner(getLearnerSession());
+    window.addEventListener("se-learner-changed", sync);
+    return () => window.removeEventListener("se-learner-changed", sync);
+  }, []);
+
+  if (!learner?.email) {
+    return <Link to="/login" className="se-login-btn">Login</Link>;
+  }
+
+  return (
+    <span
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: "6px",
+        background: "#eef2ff",
+        color: "#1e3a8a",
+        border: "1px solid #c7d2fe",
+        borderRadius: "999px",
+        padding: "4px 10px",
+        fontSize: "12px",
+        fontWeight: 600,
+      }}
+      title={`Saved progress for ${learner.email}`}
+    >
+      <span>Saved: {learner.email}</span>
+      <button
+        type="button"
+        onClick={() => {
+          clearLearnerSession();
+          window.dispatchEvent(new Event("se-open-email-modal"));
+        }}
+        style={{
+          background: "#ffffff",
+          border: "1px solid #cbd5e1",
+          borderRadius: "999px",
+          padding: "2px 7px",
+          fontSize: "11px",
+          fontWeight: 700,
+          color: "#1e293b",
+          cursor: "pointer",
+        }}
+      >
+        Switch
+      </button>
+    </span>
   );
 }
 

@@ -28,6 +28,32 @@ function isAuthorizedOwner(user) {
   return ALLOWED_OWNER_EMAILS.includes(user.email.toLowerCase());
 }
 
+function summarizeLearnerProgress(prog) {
+  if (!prog || typeof prog !== "object") return "Visited";
+  const parts = [];
+  if (prog.jeeMains) {
+    parts.push(
+      `JEE: ${prog.jeeMains.lastTitle || "Test"} (${prog.jeeMains.completedCbts || 0} CBT)`
+    );
+  }
+  if (prog.neetPractice) {
+    parts.push(
+      `NEET: ${prog.neetPractice.lastTitle || "Test"} (${prog.neetPractice.completedDays || 0} done)`
+    );
+  }
+  if (prog.englishStory) {
+    parts.push(
+      `English: ${prog.englishStory.completedStories || 0} stories, ${prog.englishStory.practiceSessions || 0} checks`
+    );
+  }
+  if (prog.mathGames) {
+    parts.push(
+      `Math Lab: ${prog.mathGames.lastTopic || prog.mathGames.lastGame || "Played"} (${prog.mathGames.stars || 0}★)`
+    );
+  }
+  return parts.length ? parts.join(" · ") : "Email registered";
+}
+
 function formatDate(val) {
   if (!val) return "—";
   try {
@@ -95,6 +121,16 @@ export default function OwnerAnalytics() {
         query(collection(db, "users"), orderBy("createdAt", "desc"), limit(100))
       );
       const usersList = usersSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      let learnerProfiles = [];
+      try {
+        const learnerSnap = await getDocs(
+          query(collection(db, "learnerProfiles"), orderBy("lastActiveAt", "desc"), limit(500))
+        );
+        learnerProfiles = (learnerSnap?.docs || []).map((d) => ({ id: d.id, ...d.data() }));
+      } catch (e) {
+        learnerProfiles = [];
+      }
+      const marketingOptInCount = learnerProfiles.filter((p) => Boolean(p.marketingConsent)).length;
 
       // 3. Server-verified visitor session logs (last 1000 records)
       const visitsSnap = await getDocs(
@@ -135,6 +171,8 @@ export default function OwnerAnalytics() {
       setMetrics({
         totalUsers,
         usersList,
+        learnerProfiles,
+        marketingOptInCount,
         totalUniqueVisitors: uniqueVisitorIds.size,
         totalDailyVisits: visitRows.length,
         todayVisitors: todayVisitorIds.size,
@@ -441,6 +479,16 @@ export default function OwnerAnalytics() {
                   {metrics.guestVisits} guest · {metrics.loggedInVisits} signed-in sessions
                 </div>
               </div>
+              <div className="oa-kpi">
+                <div className="oa-kpi-label">Email-Only Study Users</div>
+                <div className="oa-kpi-val">{metrics.learnerProfiles.length}</div>
+                <div className="oa-kpi-sub">Collected emails saving progress</div>
+              </div>
+              <div className="oa-kpi">
+                <div className="oa-kpi-label">Email Marketing Opt-Ins</div>
+                <div className="oa-kpi-val">{metrics.marketingOptInCount}</div>
+                <div className="oa-kpi-sub">Explicitly consented to updates</div>
+              </div>
             </div>
 
             <div className="oa-grid-2">
@@ -561,6 +609,79 @@ export default function OwnerAnalytics() {
                       <tr>
                         <td colSpan={4} style={{ color: "#64748b" }}>
                           No registered users loaded.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="oa-card" style={{ marginTop: "20px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "10px",
+                  marginBottom: "10px",
+                }}
+              >
+                <h2 style={{ margin: 0, fontSize: "18px" }}>
+                  Collected User Emails &amp; Saved Progress ({metrics.learnerProfiles.length})
+                </h2>
+                <button
+                  type="button"
+                  className="oa-btn-sec"
+                  onClick={() =>
+                    downloadCsv("scaffolders-collected-emails.csv", [
+                      ["Name", "Email", "Role", "First Page", "Marketing Opt-In", "Progress Summary", "Last Active"],
+                      ...metrics.learnerProfiles.map((p) => [
+                        p.name || "",
+                        p.email || "",
+                        p.role || "Student",
+                        p.firstSeenPath || "/",
+                        p.marketingConsent ? "Yes" : "No",
+                        summarizeLearnerProgress(p.progress),
+                        formatDate(p.lastActiveAt),
+                      ]),
+                    ])
+                  }
+                >
+                  Export Collected Emails CSV
+                </button>
+              </div>
+              <div className="oa-table-wrap">
+                <table className="oa-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>First Page</th>
+                      <th>Marketing Opt-In</th>
+                      <th>Progress Summary</th>
+                      <th>Last Active</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {metrics.learnerProfiles.length ? (
+                      metrics.learnerProfiles.map((p) => (
+                        <tr key={p.id}>
+                          <td>{p.name || "—"}</td>
+                          <td>{p.email || "—"}</td>
+                          <td>{p.role || "Student"}</td>
+                          <td>{p.firstSeenPath || "/"}</td>
+                          <td>{p.marketingConsent ? "Yes" : "No"}</td>
+                          <td>{summarizeLearnerProgress(p.progress)}</td>
+                          <td>{formatDate(p.lastActiveAt)}</td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan={7} style={{ color: "#64748b" }}>
+                          No passwordless email study sessions recorded yet.
                         </td>
                       </tr>
                     )}

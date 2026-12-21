@@ -6,6 +6,7 @@ import {
   buildFull3HourCbtPaper,
   buildJeeCustomSession,
 } from "../data/jeePracticeEngine";
+import { recordLearnerProgress } from "../utils/learnerSession";
 import "./JeeMainsPractice.css";
 
 const LS_CBT_DONE_KEY = "scaffolders_jee_30cbts_done_v1";
@@ -76,6 +77,16 @@ export default function JeeMainsPractice() {
   const sessionDone = session?.done;
   const sessionMode = session?.mode;
   const sessionEnd = session?.end;
+
+  useEffect(() => {
+    if (!session || !session.done) return;
+    recordLearnerProgress("jeeMains", {
+      lastTitle: session.title || session.mode || "JEE Practice",
+      mode: session.mode,
+      completedCbts: completedCbts.length,
+      totalQuestions: session.qs?.length || 0,
+    });
+  }, [session, completedCbts.length]);
 
   useEffect(() => {
     if (sessionDone !== false || (sessionMode !== "test" && sessionMode !== "cbt") || !sessionEnd) {

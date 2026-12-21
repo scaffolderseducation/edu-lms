@@ -157,6 +157,19 @@ service cloud.firestore {
     }
 
     /* =========================================
+       PASSWORDLESS EMAIL STUDY PROFILES
+       (Write-only self updates; Owner-only read)
+    ========================================= */
+    match /learnerProfiles/{token} {
+      allow create, update: if token.size() >= 12
+        && request.resource.data.learnerToken == token
+        && request.resource.data.email is string
+        && request.resource.data.email.size() >= 5
+        && request.resource.data.email.size() <= 160;
+      allow read, delete: if isOwnerAdmin();
+    }
+
+    /* =========================================
        DEFAULT DENY EVERYTHING ELSE
     ========================================= */
     match /{document=**} {
