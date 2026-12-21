@@ -5,6 +5,7 @@ import {
   signInWithPopup,
   GoogleAuthProvider,
   sendEmailVerification,
+  sendPasswordResetEmail,
   signOut,
 } from "firebase/auth";
 import {
@@ -89,7 +90,9 @@ export default function OwnerAnalytics() {
   const [emailInput, setEmailInput] = useState("");
   const [passwordInput, setPasswordInput] = useState("");
   const [authErr, setAuthErr] = useState("");
+  const [authErrCode, setAuthErrCode] = useState("");
   const [verifyMsg, setVerifyMsg] = useState("");
+  const [resetMsg, setResetMsg] = useState("");
   const [busy, setBusy] = useState(false);
 
   // Metrics state (only fetched & populated when verified Owner Admin is authenticated)
@@ -199,15 +202,49 @@ export default function OwnerAnalytics() {
     }
   }, [currentUser, loadOwnerMetrics]);
 
+  const formatAuthError = (err, fallback) => {
+    const code = err?.code || "";
+    const msg = String(err?.message || "");
+    if (code === "auth/unauthorized-domain" || msg.includes("auth/unauthorized-domain")) {
+      return {
+        code: "auth/unauthorized-domain",
+        text: "This domain is not yet authorized in Firebase Authentication. Add both scaffolderseducation.in and www.scaffolderseducation.in in Firebase Console → Authentication → Settings → Authorized domains.",
+      };
+    }
+    if (code === "auth/popup-blocked" || msg.includes("auth/popup-blocked")) {
+      return {
+        code: "auth/popup-blocked",
+        text: "Your browser blocked the Google sign-in popup. Please allow popups for this site and click Continue with Google again.",
+      };
+    }
+    if (code === "auth/popup-closed-by-user") {
+      return {
+        code: "auth/popup-closed-by-user",
+        text: "Google sign-in window was closed before completing login. Please try again.",
+      };
+    }
+    if (code === "auth/invalid-credential" || code === "auth/wrong-password") {
+      return {
+        code,
+        text: "Invalid email or password. If you haven't set a password, click \"Continue with Google\" above or use \"Forgot Password?\" below.",
+      };
+    }
+    return { code, text: msg || fallback };
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setAuthErr("");
+    setAuthErrCode("");
+    setResetMsg("");
     setBusy(true);
     try {
       await signInWithEmailAndPassword(auth, emailInput.trim(), passwordInput);
       setPasswordInput("");
     } catch (err) {
-      setAuthErr(err.message || "Invalid email or password.");
+      const formatted = formatAuthError(err, "Invalid email or password.");
+      setAuthErrCode(formatted.code);
+      setAuthErr(formatted.text);
     } finally {
       setBusy(false);
     }
@@ -215,12 +252,40 @@ export default function OwnerAnalytics() {
 
   const handleGoogleSignIn = async () => {
     setAuthErr("");
+    setAuthErrCode("");
+    setResetMsg("");
     setBusy(true);
     try {
       const provider = new GoogleAuthProvider();
       await signInWithPopup(auth, provider);
     } catch (err) {
-      setAuthErr(err.message || "Google sign-in failed.");
+      const formatted = formatAuthError(err, "Google sign-in failed.");
+      setAuthErrCode(formatted.code);
+      setAuthErr(formatted.text);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const handleForgotPassword = async () => {
+    setAuthErr("");
+    setAuthErrCode("");
+    setResetMsg("");
+    const cleanEmail = emailInput.trim();
+    if (!cleanEmail) {
+      setAuthErr("Please enter your Owner Email below first, then click Forgot Password?");
+      return;
+    }
+    setBusy(true);
+    try {
+      await sendPasswordResetEmail(auth, cleanEmail);
+      setResetMsg(
+        `Password reset email sent to ${cleanEmail}. Check your inbox (or spam folder) and follow the latest link.`
+      );
+    } catch (err) {
+      const formatted = formatAuthError(err, "Could not send password reset email.");
+      setAuthErrCode(formatted.code);
+      setAuthErr(formatted.text);
     } finally {
       setBusy(false);
     }
@@ -275,8 +340,52 @@ export default function OwnerAnalytics() {
           </h1>
           <p style={{ color: "#475569", fontSize: "14px", marginTop: 0 }}>
             Visitor and registered user numbers are restricted strictly to
-            Scaffolders Education owners.
+            Scaffolders Education owners. <strong>No password is needed</strong> if
+            you sign in with Google.
           </p>
+
+          <button
+            type="button"
+            className="oa-btn"
+            disabled={busy}
+            onClick={handleGoogleSignIn}
+            style={{ width: "100%", marginBottom: "12px" }}
+          >
+            {busy ? "Signing in..." : "Continue with Google (No Password Needed)"}
+          </button>
+
+          {authErr && (
+            <div className="oa-err" role="alert" style={{ lineHeight: 1.5 }}>
+              <div>{authErr}</div>
+              {authErrCode === "auth/unauthorized-domain" && (
+                <div style={{ marginTop: "6px" }}>
+                  You can sign in immediately on{" "}
+                  <a
+                    href="https://eduai-5d594.web.app/owner-analytics"
+                    style={{ color: "#1d4ed8", fontWeight: 700, textDecoration: "underline" }}
+                  >
+                    eduai-5d594.web.app/owner-analytics
+                  </a>
+                  .
+                </div>
+              )}
+            </div>
+          )}
+
+          {resetMsg && <p className="oa-ok">{resetMsg}</p>}
+
+          <div
+            style={{
+              textAlign: "center",
+              fontSize: "12px",
+              color: "#64748b",
+              fontWeight: 700,
+              margin: "12px 0",
+            }}
+          >
+            — OR SIGN IN WITH EMAIL &amp; PASSWORD —
+          </div>
+
           <form onSubmit={handleLogin}>
             <label htmlFor="oa-email" style={{ fontSize: "13px", fontWeight: 700 }}>
               Owner Email
@@ -302,20 +411,30 @@ export default function OwnerAnalytics() {
               onChange={(e) => setPasswordInput(e.target.value)}
               required
             />
-            {authErr && <p className="oa-err">{authErr}</p>}
-            <button type="submit" className="oa-btn" disabled={busy} style={{ width: "100%" }}>
-              {busy ? "Signing in..." : "Sign In to View Analytics"}
+            <button type="submit" className="oa-btn-sec" disabled={busy} style={{ width: "100%" }}>
+              {busy ? "Signing in..." : "Sign In with Email & Password"}
             </button>
           </form>
-          <button
-            type="button"
-            className="oa-btn-sec"
-            disabled={busy}
-            onClick={handleGoogleSignIn}
-            style={{ width: "100%", marginTop: "10px" }}
-          >
-            Continue with Google (Fast Verified Owner Login)
-          </button>
+
+          <div style={{ textAlign: "center", marginTop: "10px" }}>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={handleForgotPassword}
+              style={{
+                background: "none",
+                border: "none",
+                color: "#2563eb",
+                fontSize: "13px",
+                fontWeight: 700,
+                textDecoration: "underline",
+                cursor: "pointer",
+                padding: "4px 6px",
+              }}
+            >
+              Forgot Password?
+            </button>
+          </div>
         </div>
       </div>
     );

@@ -1,9 +1,11 @@
-import { render, screen, act } from "@testing-library/react";
+import { render, screen, act, fireEvent } from "@testing-library/react";
 import OwnerAnalytics from "./OwnerAnalytics";
 
 let mockAuthCallback = null;
 const mockGetCountFromServer = jest.fn();
 const mockGetDocs = jest.fn();
+const mockSignInWithPopup = jest.fn();
+const mockSendPasswordResetEmail = jest.fn();
 
 jest.mock("../firebase", () => ({
   auth: { currentUser: null },
@@ -16,9 +18,10 @@ jest.mock("firebase/auth", () => ({
     return () => {};
   },
   signInWithEmailAndPassword: jest.fn(),
-  signInWithPopup: jest.fn(),
+  signInWithPopup: (...args) => mockSignInWithPopup(...args),
   GoogleAuthProvider: jest.fn(),
   sendEmailVerification: jest.fn(),
+  sendPasswordResetEmail: (...args) => mockSendPasswordResetEmail(...args),
   signOut: jest.fn(),
 }));
 
@@ -35,6 +38,8 @@ beforeEach(() => {
   mockAuthCallback = null;
   mockGetCountFromServer.mockReset();
   mockGetDocs.mockReset();
+  mockSignInWithPopup.mockReset();
+  mockSendPasswordResetEmail.mockReset();
 });
 
 test("blocks unauthenticated visitors and does not leak metrics", async () => {
@@ -157,4 +162,48 @@ test("displays visitor & registered user metrics exclusively to verified owner",
   expect(screen.getByText("/math-mastery")).toBeInTheDocument();
   expect(screen.getByText("aarav@study.in")).toBeInTheDocument();
   expect(screen.getByText(/JEE: CBT 1 \(1 CBT\)/i)).toBeInTheDocument();
+});
+
+test("places Google sign-in above password form, supports Forgot Password, and shows friendly unauthorized-domain message", async () => {
+  mockSignInWithPopup.mockRejectedValueOnce({
+    code: "auth/unauthorized-domain",
+    message: "Firebase: Error (auth/unauthorized-domain).",
+  });
+  mockSendPasswordResetEmail.mockResolvedValueOnce();
+
+  render(<OwnerAnalytics />);
+  act(() => {
+    mockAuthCallback(null);
+  });
+
+  const googleBtn = await screen.findByRole("button", {
+    name: /Continue with Google \(No Password Needed\)/i,
+  });
+  const emailInput = screen.getByLabelText(/Owner Email/i);
+  // Google button must appear before the email input in DOM order
+  expect(googleBtn.compareDocumentPosition(emailInput) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+  // Unauthorized domain displays friendly guidance and working fallback URL
+  await act(async () => {
+    fireEvent.click(googleBtn);
+  });
+  expect(
+    await screen.findByText(/not yet authorized in Firebase Authentication/i)
+  ).toBeInTheDocument();
+  expect(
+    screen.getByRole("link", { name: /eduai-5d594\.web\.app\/owner-analytics/i })
+  ).toBeInTheDocument();
+
+  // Forgot Password sends reset email for entered owner email
+  fireEvent.change(emailInput, { target: { value: "sarikakjjain@gmail.com" } });
+  await act(async () => {
+    fireEvent.click(screen.getByRole("button", { name: /Forgot Password\?/i }));
+  });
+  expect(mockSendPasswordResetEmail).toHaveBeenCalledWith(
+    expect.anything(),
+    "sarikakjjain@gmail.com"
+  );
+  expect(
+    await screen.findByText(/Password reset email sent to sarikakjjain@gmail\.com/i)
+  ).toBeInTheDocument();
 });
