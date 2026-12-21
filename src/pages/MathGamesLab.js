@@ -11,18 +11,47 @@ import { db } from "../firebase";
 import {
   NCERT_TOPICS,
   createRng,
+  generateUniqueQuestion,
+  generateUniqueQuestionSequence,
   runGeneratorValidationSuite,
 } from "../data/ncertMathGamesEngine";
-import { recordLearnerProgress } from "../utils/learnerSession";
+import {
+  promptOptionalEmailBeforeStart,
+  recordLearnerProgress,
+} from "../utils/learnerSession";
 import "./MathGamesLab.css";
 
 const AVATARS = ["🦊", "🐼", "🐯", "🐸", "🦄", "🐧", "🐙", "🦁", "🐳", "🦉"];
 const LS_STARS_KEY = "scaffolders_ncert_math_games_stars_v1";
+const LS_SEEN_KEY = "scaffolders_ncert_math_games_seen_v1";
 const CHEER_MESSAGES = [
   "👏 Great effort!",
   "🌟 Keep thinking!",
   "🤝 Fair challenge!",
 ];
+
+function loadSeenHistory(gameKey) {
+  try {
+    const raw = localStorage.getItem(LS_SEEN_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed?.[gameKey]) ? parsed[gameKey] : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveSeenHistory(gameKey, signatures) {
+  try {
+    const raw = localStorage.getItem(LS_SEEN_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    const merged = [...new Set([...(parsed[gameKey] || []), ...signatures])].slice(-60);
+    parsed[gameKey] = merged;
+    localStorage.setItem(LS_SEEN_KEY, JSON.stringify(parsed));
+  } catch (e) {
+    // ignore storage quota errors
+  }
+}
 
 function loadSavedStars() {
   try {
@@ -49,15 +78,16 @@ function generateRoomCode() {
   return code;
 }
 
-function generateQuestionSequence(topic, gameIdx, level, count, rng, allowTransfer) {
-  const game = topic.games[gameIdx] || topic.games[0];
-  const qs = [];
-  for (let i = 0; i < count; i += 1) {
-    const isTransfer = allowTransfer && i === count - 1;
-    const q = game.gen(rng, level, isTransfer);
-    qs.push({ ...q, transfer: isTransfer });
-  }
-  return qs;
+function generateQuestionSequence(topic, gameIdx, level, count, rng, allowTransfer, seenHistory = []) {
+  return generateUniqueQuestionSequence(
+    topic,
+    gameIdx,
+    level,
+    count,
+    rng,
+    allowTransfer,
+    seenHistory
+  );
 }
 
 export default function MathGamesLab() {
@@ -68,6 +98,7 @@ export default function MathGamesLab() {
   const [grade, setGrade] = useState(4);
   const [showAllTopics, setShowAllTopics] = useState(false);
   const [topicSearch, setTopicSearch] = useState("");
+  const [soloDifficulty, setSoloDifficulty] = useState("mixed"); // "mixed" | 1 | 2 | 3
   const [savedStars, setSavedStars] = useState(loadSavedStars);
 
   // Audio speech
@@ -192,52 +223,70 @@ export default function MathGamesLab() {
 
   const startSoloOrPassGame = (topicId, gameIdx) => {
     const topic = NCERT_TOPICS.find((t) => t.id === topicId) || NCERT_TOPICS[0];
+    const game = topic.games[gameIdx] || topic.games[0];
     const passPlayers = parsePassNames();
     setRoomError("");
 
-    if (passPlayers.length >= 2) {
-      const seedVal = (Date.now() % 900000) + 101;
-      const rng = createRng(seedVal);
-      const questions = generateQuestionSequence(topic, gameIdx, passRoomLevel, 5, rng, false);
-      const scores = {};
-      const retries = {};
-      passPlayers.forEach((p) => {
-        scores[p] = 0;
-        retries[p] = 0;
-      });
-      setPassRoom({
-        topicId: topic.id,
-        gameIdx,
-        level: passRoomLevel,
-        seed: seedVal,
-        names: passPlayers,
-        scores,
-        retries,
-        turnIdx: 0,
-        prevOrder: passPlayers.slice(),
-      });
-      beginQuestionSession({
-        mode: "pass",
+    const launchGame = () => {
+      if (passPlayers.length >= 2) {
+        const seedVal = (Date.now() % 900000) + Math.floor(Math.random() * 9999) + 101;
+        const rng = createRng(seedVal);
+        const questions = generateQuestionSequence(topic, gameIdx, passRoomLevel, 5, rng, false);
+        const scores = {};
+        const retries = {};
+        passPlayers.forEach((p) => {
+          scores[p] = 0;
+          retries[p] = 0;
+        });
+        setPassRoom({
+          topicId: topic.id,
+          gameIdx,
+          level: passRoomLevel,
+          seed: seedVal,
+          names: passPlayers,
+          scores,
+          retries,
+          turnIdx: 0,
+          prevOrder: passPlayers.slice(),
+        });
+        beginQuestionSession({
+          mode: "pass",
+          topic,
+          gameIdx,
+          level: passRoomLevel,
+          questions,
+          playerLabel: passPlayers[0],
+        });
+        return;
+      }
+
+      const freshSeed = Date.now() + Math.floor(Math.random() * 1000000);
+      soloRngRef.current = createRng(freshSeed);
+      const gameKey = `${topic.id}:${game.id}`;
+      const seenHistory = loadSeenHistory(gameKey);
+      const questions = generateUniqueQuestionSequence(
         topic,
         gameIdx,
-        level: passRoomLevel,
+        soloDifficulty,
+        8,
+        soloRngRef.current,
+        true,
+        seenHistory
+      );
+      saveSeenHistory(gameKey, questions.map((q) => q.sig).filter(Boolean));
+      const initialLevel = questions[0]?.level || (soloDifficulty === "mixed" ? 1 : Number(soloDifficulty));
+      beginQuestionSession({
+        mode: "solo",
+        topic,
+        gameIdx,
+        level: initialLevel,
         questions,
-        playerLabel: passPlayers[0],
+        totalCount: questions.length,
+        difficultyMode: soloDifficulty,
       });
-      return;
-    }
+    };
 
-    soloRngRef.current = createRng(Date.now());
-    const startLv = 1;
-    const firstQ = topic.games[gameIdx].gen(soloRngRef.current, startLv, false);
-    beginQuestionSession({
-      mode: "solo",
-      topic,
-      gameIdx,
-      level: startLv,
-      questions: [firstQ],
-      totalCount: 8,
-    });
+    promptOptionalEmailBeforeStart(`${topic.title} — ${game.name}`, launchGame);
   };
 
   const beginQuestionSession = ({
@@ -249,6 +298,7 @@ export default function MathGamesLab() {
     totalCount = questions.length,
     playerLabel = "",
     roomCode = "",
+    difficultyMode = "mixed",
   }) => {
     setSession({
       mode, // "solo" | "pass" | "live"
@@ -256,6 +306,7 @@ export default function MathGamesLab() {
       gameIdx,
       game: topic.games[gameIdx],
       level,
+      difficultyMode,
       questions,
       totalCount,
       qIndex: 0,
@@ -287,48 +338,53 @@ export default function MathGamesLab() {
     setRoomError("");
     const safeNick = sanitizeNickname(nickname) || "Player 1";
     const topic = NCERT_TOPICS.find((t) => t.id === topicId) || NCERT_TOPICS[0];
-    const roomCode = generateRoomCode();
-    const seedVal = Math.floor(100000 + Math.random() * 899999);
-    const pKey = `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
 
-    const roomPayload = {
-      roomCode,
-      topicId: topic.id,
-      topicTitle: topic.title,
-      gameIdx,
-      gameName: topic.games[gameIdx].name,
-      level: Number(liveRoomLevel),
-      questionCount: Number(liveRoomCount),
-      seed: seedVal,
-      hostKey: pKey,
-      status: "open",
-      participants: {
-        [pKey]: {
-          key: pKey,
-          name: safeNick,
-          avatar: AVATARS[avatarIdx % AVATARS.length],
-          points: 0,
-          firstTry: 0,
-          retries: 0,
-          qIndex: 0,
-          finished: false,
-          cheers: [],
+    const createNow = async () => {
+      const roomCode = generateRoomCode();
+      const seedVal = Math.floor(100000 + Math.random() * 899999);
+      const pKey = `p_${Date.now()}_${Math.floor(Math.random() * 999)}`;
+
+      const roomPayload = {
+        roomCode,
+        topicId: topic.id,
+        topicTitle: topic.title,
+        gameIdx,
+        gameName: topic.games[gameIdx].name,
+        level: Number(liveRoomLevel),
+        questionCount: Number(liveRoomCount),
+        seed: seedVal,
+        hostKey: pKey,
+        status: "open",
+        participants: {
+          [pKey]: {
+            key: pKey,
+            name: safeNick,
+            avatar: AVATARS[avatarIdx % AVATARS.length],
+            points: 0,
+            firstTry: 0,
+            retries: 0,
+            qIndex: 0,
+            finished: false,
+            cheers: [],
+          },
         },
-      },
-      createdAt: serverTimestamp(),
+        createdAt: serverTimestamp(),
+      };
+
+      try {
+        await setDoc(doc(db, "mathChallengeRooms", roomCode), roomPayload);
+        setLivePlayerKey(pKey);
+        setActiveRoomCode(roomCode);
+        setLiveRoomData(roomPayload);
+        setView("live_lobby");
+      } catch (e) {
+        setRoomError(
+          "Could not create live Firestore room right now. Ensure internet access or use Single-Device Pass-and-Play."
+        );
+      }
     };
 
-    try {
-      await setDoc(doc(db, "mathChallengeRooms", roomCode), roomPayload);
-      setLivePlayerKey(pKey);
-      setActiveRoomCode(roomCode);
-      setLiveRoomData(roomPayload);
-      setView("live_lobby");
-    } catch (e) {
-      setRoomError(
-        "Could not create live Firestore room right now. Ensure internet access or use Single-Device Pass-and-Play."
-      );
-    }
+    promptOptionalEmailBeforeStart(`Live Math Room: ${topic.title}`, createNow);
   };
 
   const handleJoinLiveRoom = async (e) => {
@@ -553,18 +609,28 @@ export default function MathGamesLab() {
       return;
     }
 
-    // Generate next adaptive solo question or use seeded room question
+    // Advance using pre-generated unique question sequence (with fallback dedupe guard)
     let nextQuestions = session.questions;
     if (session.mode === "solo" && !nextQuestions[nextIdx]) {
       const isTransfer = nextIdx === session.totalCount - 1;
-      const generated = session.game.gen(soloRngRef.current, session.level, isTransfer);
-      nextQuestions = [...nextQuestions, { ...generated, transfer: isTransfer }];
+      const usedSet = new Set(nextQuestions.map((x) => x?.sig).filter(Boolean));
+      const generated = generateUniqueQuestion(
+        session.topic,
+        session.gameIdx,
+        session.level,
+        soloRngRef.current,
+        usedSet,
+        isTransfer
+      );
+      nextQuestions = [...nextQuestions, generated];
     }
 
+    const nextLevel = nextQuestions[nextIdx]?.level || session.level;
     setSession({
       ...session,
       questions: nextQuestions,
       qIndex: nextIdx,
+      level: nextLevel,
       wrongOnCurrent: 0,
       usedHintOnCurrent: false,
       finishedCurrent: false,
@@ -683,19 +749,41 @@ export default function MathGamesLab() {
                     </button>
                   </div>
                 </div>
-                <input
-                  type="search"
-                  placeholder="Search NCERT topic or game..."
-                  value={topicSearch}
-                  onChange={(e) => setTopicSearch(e.target.value)}
-                  style={{
-                    padding: "10px 12px",
-                    borderRadius: "10px",
-                    border: "2px solid #cbd5e1",
-                    minWidth: "230px",
-                    fontSize: "0.95rem",
-                  }}
-                />
+                <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center" }}>
+                  <label style={{ fontSize: "0.86rem", fontWeight: 700, color: "#334155" }}>
+                    Difficulty:{" "}
+                    <select
+                      aria-label="Difficulty Mode"
+                      value={soloDifficulty}
+                      onChange={(e) => setSoloDifficulty(e.target.value)}
+                      style={{
+                        padding: "9px 10px",
+                        borderRadius: "10px",
+                        border: "2px solid #cbd5e1",
+                        fontSize: "0.9rem",
+                        fontWeight: 600,
+                      }}
+                    >
+                      <option value="mixed">Auto Mixed (Level 1 → 2 → 3)</option>
+                      <option value="1">Level 1 (Foundational)</option>
+                      <option value="2">Level 2 (Standard)</option>
+                      <option value="3">Level 3 (Challenge)</option>
+                    </select>
+                  </label>
+                  <input
+                    type="search"
+                    placeholder="Search NCERT topic or game..."
+                    value={topicSearch}
+                    onChange={(e) => setTopicSearch(e.target.value)}
+                    style={{
+                      padding: "10px 12px",
+                      borderRadius: "10px",
+                      border: "2px solid #cbd5e1",
+                      minWidth: "210px",
+                      fontSize: "0.95rem",
+                    }}
+                  />
+                </div>
               </div>
             </section>
 
@@ -995,7 +1083,10 @@ export default function MathGamesLab() {
             </div>
 
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "12px" }}>
-              <span className="mgl-pill indigo">Level {session.level}</span>
+              <span className="mgl-pill indigo">
+                Level {currentQuestion.level || session.level}
+                {session.difficultyMode === "mixed" ? " · Auto Mix" : ""}
+              </span>
               <span style={{ fontSize: "0.86rem", color: "#64748b" }}>
                 {currentQuestion.transfer
                   ? "⭐ Transfer Challenge"

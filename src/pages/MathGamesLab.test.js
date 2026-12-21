@@ -2,6 +2,8 @@ import { render, screen, fireEvent, act } from "@testing-library/react";
 import {
   NCERT_TOPICS,
   createRng,
+  generateUniqueQuestionSequence,
+  getQuestionSignature,
   runGeneratorValidationSuite,
 } from "../data/ncertMathGamesEngine";
 import MathGamesLab from "./MathGamesLab";
@@ -59,6 +61,26 @@ test("seeded RNG delivers identical challenge questions across different devices
   expect(qA.a).toBe(qB.a);
   expect(qA.k).toBe(qB.k);
   expect(qA.n).toBe(qB.n);
+});
+
+test("every single one of the 80 Math Games delivers 8 non-repeating questions with varying difficulty in mixed mode", () => {
+  const rng = createRng(20261221);
+  NCERT_TOPICS.forEach((topic) => {
+    topic.games.forEach((game, gIdx) => {
+      const round = generateUniqueQuestionSequence(topic, gIdx, "mixed", 8, rng, true);
+      expect(round.length).toBe(8);
+
+      // Strictly ZERO duplicate prompts inside any single 8-question round
+      const sigs = round.map((q) => getQuestionSignature(q));
+      expect(new Set(sigs).size).toBe(8);
+
+      // Mixed mode MUST vary difficulty across Level 1, Level 2, and Level 3
+      const levels = new Set(round.map((q) => q.level));
+      expect(levels.size).toBeGreaterThanOrEqual(2);
+      expect(levels.has(1)).toBe(true);
+      expect(levels.has(3)).toBe(true);
+    });
+  });
 });
 
 test("renders age-appropriate grade filters, solo play with hints, and live multi-device room creation", async () => {

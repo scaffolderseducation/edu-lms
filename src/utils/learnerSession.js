@@ -72,6 +72,44 @@ export function dismissEmailPromptForSession() {
   }
 }
 
+/**
+ * Prompts the optional passwordless email modal ONLY when a user starts a
+ * module or service (never on initial website load).
+ * - If the user already has a saved learner email, is signed in with Firebase,
+ *   or skipped earlier this session, `onContinue` runs immediately.
+ * - Otherwise, opens the optional email modal and calls `onContinue` whether
+ *   the user saves their email OR clicks "Skip & Start Without Email".
+ */
+export function promptOptionalEmailBeforeStart(
+  serviceName,
+  onContinue,
+  { forceInTest = false } = {}
+) {
+  const run = typeof onContinue === "function" ? onContinue : () => {};
+  if (typeof window === "undefined") {
+    run();
+    return;
+  }
+  if (process.env.NODE_ENV === "test" && !forceInTest) {
+    run();
+    return;
+  }
+  if (auth?.currentUser || getLearnerSession() || isEmailPromptDismissed()) {
+    run();
+    return;
+  }
+
+  window.dispatchEvent(
+    new CustomEvent("se-open-email-modal", {
+      detail: {
+        serviceName: String(serviceName || "this module").slice(0, 80),
+        optional: true,
+        onContinue: run,
+      },
+    })
+  );
+}
+
 export async function startPasswordlessEmailSession({
   email,
   name = "",

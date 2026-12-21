@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { generateMathLabActivity } from "../utils/mathLabEngine";
+import { promptOptionalEmailBeforeStart } from "../utils/learnerSession";
 import "./MathLabGenerator.css";
 
 const TOPICS_BY_GRADE = {
@@ -104,19 +105,21 @@ function MathLabGenerator() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const generated = generateMathLabActivity({
-      grade,
-      board,
-      topic,
-      activityType,
-      difficulty,
-      duration,
-      materials,
-      notes,
+    promptOptionalEmailBeforeStart("Math Lab Activity Generator", () => {
+      const generated = generateMathLabActivity({
+        grade,
+        board,
+        topic,
+        activityType,
+        difficulty,
+        duration,
+        materials,
+        notes,
+      });
+      setActivity(generated);
+      setCopied(false);
+      setMsg("Check the mathematics before using it in class.");
     });
-    setActivity(generated);
-    setCopied(false);
-    setMsg("Check the mathematics before using it in class.");
   };
 
   const handleCopy = async () => {

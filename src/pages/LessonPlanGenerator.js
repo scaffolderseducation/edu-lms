@@ -9,6 +9,7 @@ import {
   durLabel,
   generateLessonPlanLocally,
 } from "../utils/lessonPlanEngine";
+import { promptOptionalEmailBeforeStart } from "../utils/learnerSession";
 import "./LessonPlanGenerator.css";
 
 function safeFilename(topic, ext) {
@@ -314,26 +315,28 @@ function LessonPlanGenerator() {
       return;
     }
 
-    const generated = generateLessonPlanLocally({
-      subject: s,
-      topic: t,
-      grade: g,
-      minutes: resolvedMinutes,
-      board,
-      mode,
-      level,
+    promptOptionalEmailBeforeStart("Lesson Plan Generator", () => {
+      const generated = generateLessonPlanLocally({
+        subject: s,
+        topic: t,
+        grade: g,
+        minutes: resolvedMinutes,
+        board,
+        mode,
+        level,
+      });
+
+      setPlan(generated);
+      setGenMsg({ text: "Lesson plan ready below.", kind: "ok" });
+      setDlMsg({ text: "", kind: "" });
+      setSendMsg({ text: "", kind: "" });
+
+      setTimeout(() => {
+        if (planRef.current) {
+          planRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 60);
     });
-
-    setPlan(generated);
-    setGenMsg({ text: "Lesson plan ready below.", kind: "ok" });
-    setDlMsg({ text: "", kind: "" });
-    setSendMsg({ text: "", kind: "" });
-
-    setTimeout(() => {
-      if (planRef.current) {
-        planRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }, 60);
   };
 
   const handleDownload = (kind, setter) => {

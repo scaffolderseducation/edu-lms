@@ -2,6 +2,7 @@ import { render, screen, fireEvent } from "@testing-library/react";
 import {
   JEE_2027_UNITS,
   JEE_30_CBTS,
+  JEE_2026_PYQ_WEIGHTAGE,
   buildJeeMasterPool,
   buildFull3HourCbtPaper,
   buildJeeCustomSession,
@@ -71,8 +72,17 @@ test("custom JEE unit filter targets specific 2027 syllabus chapters cleanly", (
   expect(practicalPhysics[0].unitId).toBe("P20");
 });
 
-test("provides 30 distinct 3-hour mixed-subject CBTs (75 Qs / 300 marks each) and custom 2-subject mix", () => {
+test("provides 30 distinct PYQ-weighted 3-hour mixed-subject CBTs (75 unique Qs / 300 marks each) and custom 2-subject mix", () => {
   expect(JEE_30_CBTS.length).toBe(30);
+
+  // Verify exact uploaded 2026 Jan & April PYQ weightage sums per subject
+  ["Mathematics", "Physics", "Chemistry"].forEach((sub) => {
+    const data = JEE_2026_PYQ_WEIGHTAGE[sub];
+    const janSum = data.chapters.reduce((acc, c) => acc + c.jan, 0);
+    const aprSum = data.chapters.reduce((acc, c) => acc + c.apr, 0);
+    expect(janSum).toBe(250);
+    expect(aprSum).toBe(225);
+  });
 
   const paperSignatures = [];
   JEE_30_CBTS.forEach((cbt) => {
@@ -80,15 +90,20 @@ test("provides 30 distinct 3-hour mixed-subject CBTs (75 Qs / 300 marks each) an
     expect(cbt.maxMarks).toBe(300);
     expect(cbt.durationMinutes).toBe(180);
 
-    const paper = buildFull3HourCbtPaper(cbt.seed, { subjects: cbt.subjects });
+    const paper = buildFull3HourCbtPaper(cbt.seed, { subjects: cbt.subjects, usePyqWeightage: true });
     expect(paper.length).toBe(75);
     expect(paper.filter((q) => q.s === "Mathematics").length).toBe(25);
     expect(paper.filter((q) => q.s === "Physics").length).toBe(25);
     expect(paper.filter((q) => q.s === "Chemistry").length).toBe(25);
-    paperSignatures.push(paper.map((x) => x.id).join(","));
+
+    // Zero duplicate prompts within any single 75-Q CBT
+    const promptSet = new Set(paper.map((q) => `${q.s}::${q.q.trim().toLowerCase()}`));
+    expect(promptSet.size).toBe(75);
+
+    paperSignatures.push(paper.map((x) => `${x.id}:${x.q.slice(0, 24)}`).join("|"));
   });
 
-  // Verify the 30 CBTs generate varied orderings/papers
+  // Verify all 30 CBTs generate distinct papers
   expect(new Set(paperSignatures).size).toBe(30);
 
   // Verify mixed 2-subject 3-hour CBT (Maths + Physics)

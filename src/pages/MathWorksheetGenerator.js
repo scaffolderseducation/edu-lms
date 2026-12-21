@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { generateWorksheetLocally } from "../utils/mathWorksheetEngine";
+import { promptOptionalEmailBeforeStart } from "../utils/learnerSession";
 import "./MathWorksheetGenerator.css";
 
 const LETTERS = "ABCD";
@@ -167,17 +168,19 @@ function MathWorksheetGenerator() {
       neg: false,
     };
 
-    const generated = generateWorksheetLocally(cfg);
-    setWorksheet(generated);
-    setSelectedAnswers({});
-    setShowSummary(false);
-    setStatusMsg(null);
+    promptOptionalEmailBeforeStart("Math Worksheet Generator", () => {
+      const generated = generateWorksheetLocally(cfg);
+      setWorksheet(generated);
+      setSelectedAnswers({});
+      setShowSummary(false);
+      setStatusMsg(null);
 
-    setTimeout(() => {
-      if (paperRef.current) {
-        paperRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }, 60);
+      setTimeout(() => {
+        if (paperRef.current) {
+          paperRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 60);
+    });
   };
 
   const questions = useMemo(() => worksheet?.questions || [], [worksheet]);

@@ -1,9 +1,10 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, act } from "@testing-library/react";
 import EmailAccessBar from "../components/EmailAccessBar";
 import Login from "../pages/Login";
 import {
   clearLearnerSession,
   getLearnerSession,
+  promptOptionalEmailBeforeStart,
   recordLearnerProgress,
   startPasswordlessEmailSession,
 } from "./learnerSession";
@@ -87,22 +88,35 @@ test("recordLearnerProgress stores module summary in local learner session", asy
   expect(getLearnerSession()).toBeNull();
 });
 
-test("EmailAccessBar collects email with no password and supports preview dismissal", async () => {
+test("EmailAccessBar does NOT pop up on initial load and opens optionally when starting a module", async () => {
   render(<EmailAccessBar forceInTest />);
 
+  // Initial browsing must be completely unblocked — no modal visible!
+  expect(screen.queryByRole("dialog")).toBeNull();
   expect(
-    screen.getByRole("heading", { name: /Enter Your Email to Save Study Progress/i })
+    screen.getByRole("button", { name: /Save Progress \(Optional\)/i })
   ).toBeInTheDocument();
+
+  // Trigger optional prompt as if user started JEE Mains CBT
+  const started = jest.fn();
+  act(() => {
+    promptOptionalEmailBeforeStart("JEE Mains CBT #1", started, { forceInTest: true });
+  });
+
+  expect(
+    await screen.findByRole("heading", { name: /Save Your Progress\? \(Optional\)/i })
+  ).toBeInTheDocument();
+  expect(screen.getByText(/Starting: JEE Mains CBT #1/i)).toBeInTheDocument();
 
   const consentCheckbox = screen.getByRole("checkbox");
   expect(consentCheckbox.checked).toBe(false);
 
-  fireEvent.click(screen.getByRole("button", { name: /Preview without saving/i }));
-  expect(
-    screen.queryByRole("heading", { name: /Enter Your Email to Save Study Progress/i })
-  ).toBeNull();
+  // Clicking Skip & Start Without Email launches the module immediately
+  fireEvent.click(screen.getByRole("button", { name: /Skip & Start Without Email/i }));
+  expect(screen.queryByRole("dialog")).toBeNull();
+  expect(started).toHaveBeenCalledTimes(1);
 
-  // Re-open via floating pill and submit email
+  // Re-open via floating pill and submit email optionally
   fireEvent.click(screen.getByRole("button", { name: /Save Progress \(Email\)/i }));
   fireEvent.change(screen.getByLabelText(/Email Address/i), {
     target: { value: "teacher@school.edu" },

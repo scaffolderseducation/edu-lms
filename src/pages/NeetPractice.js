@@ -5,7 +5,10 @@ import {
   NEET_50_TESTS,
   buildNeetPracticeTest,
 } from "../data/neetPracticeEngine";
-import { recordLearnerProgress } from "../utils/learnerSession";
+import {
+  promptOptionalEmailBeforeStart,
+  recordLearnerProgress,
+} from "../utils/learnerSession";
 import "./NeetPractice.css";
 
 const LS_DONE_KEY = "scaffolders_neet_completed_days_v1";
@@ -93,30 +96,33 @@ export default function NeetPractice() {
     dayNumber = null,
     pad = true,
   }) => {
-    const built = buildNeetPracticeTest({
-      subject,
-      unitId,
-      count,
-      seed,
-      padSameSubject: pad,
-    });
-    const qList = built.questions;
-    setSession({
-      title,
-      dayNumber,
-      mode,
-      questions: qList,
-      subjectBreakdown: built.subjectBreakdown,
-      matchedExactUnitCount: built.matchedExactUnitCount,
-      idx: 0,
-      answers: {},
-      checkedLearning: {},
-      submitted: false,
-    });
-    // Standard NEET pace ~ 1 minute per MCQ (180 mins for 180 MCQs)
-    if (mode === "timed") {
-      setSecondsLeft(qList.length * 60);
-    }
+    const startNow = () => {
+      const built = buildNeetPracticeTest({
+        subject,
+        unitId,
+        count,
+        seed,
+        padSameSubject: pad,
+      });
+      const qList = built.questions;
+      setSession({
+        title,
+        dayNumber,
+        mode,
+        questions: qList,
+        subjectBreakdown: built.subjectBreakdown,
+        matchedExactUnitCount: built.matchedExactUnitCount,
+        idx: 0,
+        answers: {},
+        checkedLearning: {},
+        submitted: false,
+      });
+      // Standard NEET pace ~ 1 minute per MCQ (180 mins for 180 MCQs)
+      if (mode === "timed") {
+        setSecondsLeft(qList.length * 60);
+      }
+    };
+    promptOptionalEmailBeforeStart(title || "NEET Practice Test", startNow);
   };
 
   const handleFinishSession = () => {

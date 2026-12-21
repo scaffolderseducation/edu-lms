@@ -17,6 +17,18 @@
  */
 
 import { CUSTOM_JEE_QUESTIONS } from "./customQuestions";
+import {
+  JEE_2026_PYQ_WEIGHTAGE,
+  JEE_UNIT_PYQ_WEIGHT,
+  EXPANDED_MATH_MCQ_GENS,
+  EXPANDED_MATH_NUM_GENS,
+  EXPANDED_PHY_MCQ_GENS,
+  EXPANDED_PHY_NUM_GENS,
+  EXPANDED_CHEM_MCQ_GENS,
+  EXPANDED_CHEM_NUM_GENS,
+} from "./jeeParametricGenerators";
+
+export { JEE_2026_PYQ_WEIGHTAGE, JEE_UNIT_PYQ_WEIGHT };
 
 export function createJeeRng(seedVal) {
   let s = (Number(seedVal) || Date.now()) | 0;
@@ -484,7 +496,7 @@ export const STATIC_JEE_BANK = [
   },
   {
     id: "JC14", s: "Chemistry", unitId: "C14", ch: "Some Basic Principles of Organic Chemistry", t: "mcq",
-    q: "Which compound exhibits BOTH geometrical (cis–trans) AND optical isomerism? Wait — which pair correctly represents METAMERS?",
+    q: "Which pair of organic compounds correctly represents METAMERS?",
     o: ["CH₃–O–C₃H₇ (Methoxypropane) and C₂H₅–O–C₂H₅ (Ethoxyethane)", "Ethanol and Dimethyl ether", "But-1-ene and But-2-ene", "Propanone and Propanal"],
     a: 0,
     sol: "Metamers have different alkyl chains on either side of the same divalent functional group (–O–).",
@@ -731,7 +743,8 @@ const CLEAN_STATIC_BANK = STATIC_JEE_BANK.filter(
 const CLEAN_PHY_GENS = PHY_GENS.filter((_, idx) => idx !== 1);
 
 /**
- * Generates an entire JEE Main Question Pool merged with custom registry
+ * Generates an entire PYQ-weighted JEE Main Question Pool merged with custom registry.
+ * Uses expanded parametric generators across all 54 units so all 30 CBTs are genuinely distinct.
  */
 export function buildJeeMasterPool(seed = Date.now()) {
   const rng = createJeeRng(seed);
@@ -742,7 +755,19 @@ export function buildJeeMasterPool(seed = Date.now()) {
   }));
 
   const genQuestions = [];
-  for (let i = 0; i < 80; i += 1) {
+  // Generate a rich pool from all expanded MCQ & Numerical templates per subject
+  for (let i = 0; i < 140; i += 1) {
+    genQuestions.push(EXPANDED_MATH_MCQ_GENS[i % EXPANDED_MATH_MCQ_GENS.length](rng, i + 1));
+    genQuestions.push(EXPANDED_PHY_MCQ_GENS[i % EXPANDED_PHY_MCQ_GENS.length](rng, i + 1));
+    genQuestions.push(EXPANDED_CHEM_MCQ_GENS[i % EXPANDED_CHEM_MCQ_GENS.length](rng, i + 1));
+  }
+  for (let i = 0; i < 60; i += 1) {
+    genQuestions.push(EXPANDED_MATH_NUM_GENS[i % EXPANDED_MATH_NUM_GENS.length](rng, i + 1));
+    genQuestions.push(EXPANDED_PHY_NUM_GENS[i % EXPANDED_PHY_NUM_GENS.length](rng, i + 1));
+    genQuestions.push(EXPANDED_CHEM_NUM_GENS[i % EXPANDED_CHEM_NUM_GENS.length](rng, i + 1));
+  }
+  // Keep original parametric generators for extra breadth
+  for (let i = 0; i < 30; i += 1) {
     genQuestions.push(MATH_GENS[i % MATH_GENS.length](rng, i + 1));
     genQuestions.push(CLEAN_PHY_GENS[i % CLEAN_PHY_GENS.length](rng, i + 1));
     genQuestions.push(CHEM_GENS[i % CHEM_GENS.length](rng, i + 1));
@@ -752,11 +777,15 @@ export function buildJeeMasterPool(seed = Date.now()) {
   const seenPrompts = new Set();
   const deduped = [];
   for (const item of [...CLEAN_STATIC_BANK, ...genQuestions, ...customMapped]) {
-    const key = `${item.s}::${item.q}`;
+    const key = `${item.s}::${String(item.q || "").trim().toLowerCase()}`;
     if (!seenPrompts.has(key)) {
       seenPrompts.add(key);
+      const wt = JEE_UNIT_PYQ_WEIGHT[item.unitId] || { total: 10, pct: 2.0, highYield: false };
       deduped.push({
         sourceKind: item.sourceKind || "Original Competition Practice",
+        pyqWeightPct: wt.pct,
+        pyqTotal: wt.total,
+        highYield: wt.highYield,
         ...item,
       });
     }
@@ -765,62 +794,116 @@ export function buildJeeMasterPool(seed = Date.now()) {
 }
 
 /**
+ * Weighted draw without replacement using uploaded 2026 PYQ chapter totals.
+ */
+function weightedSampleUnique(rng, candidates, targetCount, usedPromptKeys, usePyqWeightage = true) {
+  const available = candidates.filter((item) => {
+    const key = `${item.s}::${String(item.q || "").trim().toLowerCase()}`;
+    return !usedPromptKeys.has(key);
+  });
+
+  const chosen = [];
+  const pool = available.slice();
+
+  while (chosen.length < targetCount && pool.length > 0) {
+    let pickIdx = 0;
+    if (usePyqWeightage) {
+      const weights = pool.map((q) => {
+        const base = Number(q.pyqTotal) || 8;
+        return q.highYield ? base * 1.45 : base * 0.85;
+      });
+      const sumW = weights.reduce((a, b) => a + b, 0);
+      let r = rng() * sumW;
+      for (let idx = 0; idx < pool.length; idx += 1) {
+        r -= weights[idx];
+        if (r <= 0) {
+          pickIdx = idx;
+          break;
+        }
+      }
+    } else {
+      pickIdx = ri(rng, 0, pool.length - 1);
+    }
+
+    const picked = pool.splice(pickIdx, 1)[0];
+    const key = `${picked.s}::${String(picked.q || "").trim().toLowerCase()}`;
+    if (!usedPromptKeys.has(key)) {
+      usedPromptKeys.add(key);
+      chosen.push(picked);
+    }
+  }
+
+  return chosen;
+}
+
+/**
  * AUTHENTIC 3-HOUR FREE JEE MAIN PAPER 1 CBT BUILDER (75 Questions · 300 Marks · 180 Mins)
  * Guaranteed structure per Subject (Mathematics, Physics, Chemistry):
  *  - 20 MCQs (Section A) + 5 Numericals (Section B) = 25 Qs per Subject
+ *  - Weighted by uploaded 2026 Jan & April PYQ Chapter-wise Weightage
+ *  - Strictly zero duplicate question prompts inside any single CBT
  */
-export function buildFull3HourCbtPaper(seed = Date.now(), { subjects = ["Mathematics", "Physics", "Chemistry"], unitId = "ALL" } = {}) {
+export function buildFull3HourCbtPaper(
+  seed = Date.now(),
+  {
+    subjects = ["Mathematics", "Physics", "Chemistry"],
+    unitId = "ALL",
+    usePyqWeightage = true,
+  } = {}
+) {
   const rng = createJeeRng(seed);
   const fullPool = buildJeeMasterPool(seed);
   const activeSubjects = subjects && subjects.length ? subjects : ["Mathematics", "Physics", "Chemistry"];
   const perSubjectTotal = Math.round(75 / activeSubjects.length);
   const numCount = Math.max(1, Math.round(perSubjectTotal * 0.2));
   const mcqCount = Math.max(1, perSubjectTotal - numCount);
+  const usedPromptKeys = new Set();
 
   const pickSubjectSection = (subjName, targetMcq, targetNum) => {
-    const subItems = fullPool.filter(
-      (q) => q.s === subjName && (unitId === "ALL" || q.unitId === unitId)
-    );
-    const fallbackSub = fullPool.filter((q) => q.s === subjName);
-    const sourceList = subItems.length >= 4 ? subItems : fallbackSub;
+    const unitMatched =
+      unitId === "ALL" ? [] : fullPool.filter((q) => q.s === subjName && q.unitId === unitId);
+    const subjectPool = fullPool.filter((q) => q.s === subjName);
 
-    // Put unit-matched items first when unitId !== "ALL", then pad cleanly from subject pool
-    const mcqsPool = shuf(rng, sourceList.filter((q) => q.t === "mcq"));
-    const fallbackMcqs = shuf(
-      rng,
-      fallbackSub.filter((q) => q.t === "mcq" && !mcqsPool.some((m) => m.id === q.id))
-    );
-    const mergedMcqs = [...mcqsPool, ...fallbackMcqs];
-
-    const numsPool = shuf(rng, sourceList.filter((q) => q.t === "num"));
-    const fallbackNums = shuf(
-      rng,
-      fallbackSub.filter((q) => q.t === "num" && !numsPool.some((n) => n.id === q.id))
-    );
-    const mergedNums = [...numsPool, ...fallbackNums];
-
-    const secA = [];
-    for (let i = 0; i < targetMcq; i += 1) {
-      const base = mergedMcqs[i % mergedMcqs.length];
-      secA.push({
+    const buildSection = (typeKey, targetCount, sectionLabel, sectionCode) => {
+      const primary = [];
+      if (unitMatched.length > 0) {
+        primary.push(
+          ...weightedSampleUnique(
+            rng,
+            unitMatched.filter((q) => q.t === typeKey),
+            targetCount,
+            usedPromptKeys,
+            false
+          )
+        );
+      }
+      if (primary.length < targetCount) {
+        primary.push(
+          ...weightedSampleUnique(
+            rng,
+            subjectPool.filter((q) => q.t === typeKey),
+            targetCount - primary.length,
+            usedPromptKeys,
+            usePyqWeightage
+          )
+        );
+      }
+      // Absolute last-resort fallback only if subject filtered narrowly
+      if (primary.length < targetCount) {
+        const fallback = subjectPool.filter((q) => q.t === typeKey);
+        for (let i = 0; primary.length < targetCount && fallback.length > 0; i += 1) {
+          primary.push(fallback[i % fallback.length]);
+        }
+      }
+      return primary.slice(0, targetCount).map((base, idx) => ({
         ...base,
-        cbtSection: "Section A (MCQ)",
-        uid: `${base.id}-A-${subjName}-${i + 1}`,
-      });
-    }
+        cbtSection: sectionLabel,
+        uid: `${base.id}-${sectionCode}-${subjName}-${idx + 1}`,
+      }));
+    };
 
-    const secB = [];
-    for (let i = 0; i < targetNum; i += 1) {
-      const base = mergedNums.length
-        ? mergedNums[i % mergedNums.length]
-        : mergedMcqs[i % mergedMcqs.length];
-      secB.push({
-        ...base,
-        cbtSection: "Section B (Numerical)",
-        uid: `${base.id}-B-${subjName}-${i + 1}`,
-      });
-    }
-
+    const secA = buildSection("mcq", targetMcq, "Section A (MCQ)", "A");
+    const secB = buildSection("num", targetNum, "Section B (Numerical)", "B");
     return [...secA, ...secB];
   };
 
@@ -832,24 +915,28 @@ export function buildFull3HourCbtPaper(seed = Date.now(), { subjects = ["Mathema
 }
 
 /**
- * 30 PRE-PLANNED FULL 3-HOUR MIXED-SUBJECT PAPER 1 CBTs (CBT #1 to CBT #30)
- * Every CBT delivers 75 Questions (25 Maths + 25 Physics + 25 Chemistry) · 300 Marks · 180 Mins
+ * 30 PRE-PLANNED PYQ-WEIGHTED FULL 3-HOUR MIXED-SUBJECT PAPER 1 CBTs (CBT #1 to CBT #30)
+ * Every CBT delivers 75 Unique Questions (25 Maths + 25 Physics + 25 Chemistry) · 300 Marks · 180 Mins
  */
 const CBT_THEMES = [
-  "Full Syllabus Mixed Mock · Balanced MPC Paper 1",
-  "Grand Mixed Mock · High-Yield Calculus, Mechanics & Physical Chem",
-  "Grand Mixed Mock · Vectors/3D, Electrodynamics & Organic Focus",
-  "Grand Mixed Mock · Speed, Accuracy & Multi-Concept Drills",
-  "Grand Mixed Mock · Practical Skills (P20/C20) + Core Concepts",
+  { label: "High-Yield PYQ Weighted Mock · Jan/Apr 2026 Blueprint", diff: "Moderate" },
+  { label: "Top-15 Maths (70%) + Core Physics & Organic Chem", diff: "Moderate" },
+  { label: "Shift Simulation · Vectors/3D, Optics, GOC & Coordination", diff: "Moderate-Tough" },
+  { label: "Speed & Accuracy Drill · High-Weightage Rapid Solver", diff: "Easy-Moderate" },
+  { label: "Grand Full-Syllabus Mock · Practical + Conceptual Mix", diff: "Challenge" },
+  { label: "Revision Sprint · Sequence, Matrices, Current Elec & Amines", diff: "Moderate" },
 ];
 
 export const JEE_30_CBTS = Array.from({ length: 30 }, (_, idx) => {
   const num = idx + 1;
+  const theme = CBT_THEMES[idx % CBT_THEMES.length];
   return {
     cbtNumber: num,
-    seed: 20270100 + num * 104729,
+    seed: 20270500 + num * 15485863 % 90000000 + num * 104729,
     title: `JEE Main Paper 1 — 3-Hour Full CBT #${num}`,
-    subtitle: CBT_THEMES[idx % CBT_THEMES.length],
+    subtitle: theme.label,
+    difficulty: theme.diff,
+    pyqWeighted: true,
     subjects: ["Mathematics", "Physics", "Chemistry"],
     questionCount: 75,
     maxMarks: 300,

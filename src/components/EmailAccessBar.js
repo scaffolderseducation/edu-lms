@@ -31,6 +31,7 @@ export default function EmailAccessBar({ forceInTest = false }) {
   const [learner, setLearner] = useState(() => getLearnerSession());
   const [dismissed, setDismissed] = useState(() => isEmailPromptDismissed());
   const [manualOpen, setManualOpen] = useState(false);
+  const [pendingService, setPendingService] = useState(null);
 
   const [email, setEmail] = useState(() => getLearnerSession()?.email || "");
   const [name, setName] = useState(() => getLearnerSession()?.name || "");
@@ -62,8 +63,17 @@ export default function EmailAccessBar({ forceInTest = false }) {
       }
       setDismissed(isEmailPromptDismissed());
     };
-    const openModal = () => {
+    const openModal = (evt) => {
+      const detail = evt?.detail || {};
       setError("");
+      if (detail.onContinue || detail.serviceName) {
+        setPendingService({
+          serviceName: detail.serviceName || "this module",
+          onContinue: typeof detail.onContinue === "function" ? detail.onContinue : null,
+        });
+      } else {
+        setPendingService(null);
+      }
       setManualOpen(true);
     };
     window.addEventListener("se-learner-changed", sync);
@@ -88,13 +98,24 @@ export default function EmailAccessBar({ forceInTest = false }) {
     return null;
   }
 
-  const shouldShowModal = manualOpen || (!learner && !dismissed && !excluded);
+  // Never block initial website browsing — only open when user clicks to save email
+  // OR optionally when they start a module/service.
+  const shouldShowModal = manualOpen;
+
+  const runPendingAndClear = () => {
+    const cb = pendingService?.onContinue;
+    setPendingService(null);
+    if (typeof cb === "function") {
+      cb();
+    }
+  };
 
   const handleDismiss = () => {
     dismissEmailPromptForSession();
     setDismissed(true);
     setManualOpen(false);
     setError("");
+    runPendingAndClear();
   };
 
   const handleSubmit = async (e) => {
@@ -118,6 +139,7 @@ export default function EmailAccessBar({ forceInTest = false }) {
       setManualOpen(false);
       setToast(`Progress saving active for ${session.email}`);
       window.setTimeout(() => setToast(""), 4000);
+      runPendingAndClear();
     } catch (err) {
       setError(err?.message || "Could not save your email. Please try again.");
     } finally {
@@ -320,13 +342,20 @@ export default function EmailAccessBar({ forceInTest = false }) {
           aria-labelledby="se-eab-heading"
         >
           <div className="se-eab-card">
-            <span className="se-eab-badge">Instant Access · No Password Needed</span>
+            <span className="se-eab-badge">
+              {pendingService?.serviceName
+                ? `Optional · Starting: ${pendingService.serviceName}`
+                : "Optional · Instant Access · No Password Needed"}
+            </span>
             <h2 id="se-eab-heading" className="se-eab-title">
-              Enter Your Email to Save Study Progress
+              {pendingService?.serviceName
+                ? "Save Your Progress? (Optional)"
+                : "Enter Your Email to Save Study Progress"}
             </h2>
             <p className="se-eab-sub">
-              Access Scaffolders Education tools for free and automatically save your CBT tests,
-              practice scores, stories, and worksheets—just your email, no password required.
+              {pendingService?.serviceName
+                ? "You can explore freely without an email. Optionally enter your email below to automatically save your scores, tests, and progress—no password needed."
+                : "Optionally add your email to save your CBT tests, practice scores, stories, and worksheets—just your email, no password required."}
             </p>
 
             {error && <div className="se-eab-error">{error}</div>}
@@ -390,28 +419,65 @@ export default function EmailAccessBar({ forceInTest = false }) {
               </label>
 
               <button type="submit" disabled={saving} className="se-eab-submit">
-                {saving ? "Saving..." : "Save Progress & Continue (No Password) →"}
+                {saving
+                  ? "Saving..."
+                  : pendingService?.serviceName
+                    ? "Save Progress & Start →"
+                    : "Save Progress & Continue (No Password) →"}
+              </button>
+              <button
+                type="button"
+                onClick={handleDismiss}
+                style={{
+                  width: "100%",
+                  marginTop: "8px",
+                  background: "#f1f5f9",
+                  color: "#1e293b",
+                  border: "1px solid #cbd5e1",
+                  borderRadius: "11px",
+                  padding: "10px 16px",
+                  fontSize: "14px",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                {pendingService?.serviceName
+                  ? "Skip & Start Without Email →"
+                  : "Skip & Continue Exploring"}
               </button>
             </form>
 
             <div className="se-eab-footer">
-              <button type="button" onClick={handleDismiss} className="se-eab-skip">
-                Preview without saving
-              </button>
               <span style={{ fontSize: "11px", color: "#64748b" }}>
-                Private &amp; secure · Never shared publicly
+                100% Optional · Private &amp; secure · Never shared publicly
               </span>
             </div>
           </div>
         </div>
       )}
 
-      {!shouldShowModal && !learner && (
+      {!shouldShowModal && !learner && !dismissed && (
         <button
           type="button"
           className="se-eab-pill"
           onClick={() => {
             setError("");
+            setPendingService(null);
+            setManualOpen(true);
+          }}
+        >
+          Save Progress (Optional)
+        </button>
+      )}
+
+      {!shouldShowModal && !learner && dismissed && (
+        <button
+          type="button"
+          className="se-eab-pill"
+          style={{ opacity: 0.85, fontSize: "12px", padding: "6px 12px" }}
+          onClick={() => {
+            setError("");
+            setPendingService(null);
             setManualOpen(true);
           }}
         >

@@ -31,7 +31,10 @@ import {
   isSpeechRecognitionSupported,
   listenOnceForSpeech,
 } from "../utils/speechStudioAdapter";
-import { recordLearnerProgress } from "../utils/learnerSession";
+import {
+  promptOptionalEmailBeforeStart,
+  recordLearnerProgress,
+} from "../utils/learnerSession";
 import "./EnglishStoryStudio.css";
 
 const READING_MODES = [
@@ -356,22 +359,25 @@ export default function EnglishStoryStudio() {
 
   // Open a story inside the Voice Studio
   const openStoryInStudio = (storyId, preferredMode = readingMode) => {
-    stopAudioRef.current();
-    stopListenRef.current();
-    setSelectedStoryId(storyId);
-    setReadingMode(preferredMode);
-    setSentenceIndex(0);
-    setSpokenResult(null);
-    setUnclearNotice("");
-    setSelectedCoachWord(null);
-    setTypedPracticeText("");
-    setQuizAnswers({});
-    setActiveTab("studio");
-    setProgress((prev) => {
-      const next = { ...prev, lastStoryId: storyId };
-      syncProgressRemote(next);
-      return next;
-    });
+    const startStory = () => {
+      stopAudioRef.current();
+      stopListenRef.current();
+      setSelectedStoryId(storyId);
+      setReadingMode(preferredMode);
+      setSentenceIndex(0);
+      setSpokenResult(null);
+      setUnclearNotice("");
+      setSelectedCoachWord(null);
+      setTypedPracticeText("");
+      setQuizAnswers({});
+      setActiveTab("studio");
+      setProgress((prev) => {
+        const next = { ...prev, lastStoryId: storyId };
+        syncProgressRemote(next);
+        return next;
+      });
+    };
+    promptOptionalEmailBeforeStart("English Story & Speaking Studio", startStory);
   };
 
   const sentences = useMemo(() => {

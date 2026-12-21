@@ -509,7 +509,9 @@ test("JeeMainsPractice enforces acknowledgement, supports Learning & Timed Test 
   ).toBeInTheDocument();
 
   // Acknowledge and start Timed test (all 15 or subset 5 questions)
-  fireEvent.click(screen.getByRole("checkbox"));
+  fireEvent.click(
+    screen.getByLabelText(/I understand this tool is strictly for self-study and practice/i)
+  );
   fireEvent.change(screen.getByLabelText(/Questions/i), {
     target: { value: "5" },
   });

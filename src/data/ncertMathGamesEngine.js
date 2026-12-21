@@ -340,14 +340,14 @@ export const NCERT_TOPICS = [
         name: "4. Closest Ten Detective",
         mechanic: "Estimation",
         gen(rng, l) {
-          const a = l === 1 ? 19 : pick(rng, [29, 38, 49, 58, 69]);
-          const b = l === 1 ? 11 : pick(rng, [21, 32, 41, 19, 29]);
+          const a = l === 1 ? pick(rng, [9, 11, 18, 19, 21, 28, 29, 31, 39]) : pick(rng, [29, 38, 49, 58, 69, 78, 89, 41, 52, 61]);
+          const b = l === 1 ? pick(rng, [8, 11, 12, 19, 21, 22, 29, 18, 9]) : pick(rng, [19, 21, 29, 32, 41, 48, 52, 61, 28, 39]);
           const ans = Math.round((a + b) / 10) * 10;
           return {
             type: "c",
             p: `Without counting every digit slowly, ${a} + ${b} is closest to which round ten?`,
             vis: "",
-            o: buildStringOptions(rng, ans, [ans - 10, ans + 10, ans + 20]),
+            o: buildStringOptions(rng, ans, [Math.max(10, ans - 10), ans + 10, ans + 20]),
             a: String(ans),
             h: `${a} is close to ${Math.round(a / 10) * 10}, and ${b} is close to ${Math.round(b / 10) * 10}.`,
             e: `${a} + ${b} = ${a + b}, which is closest to ${ans}.`,
@@ -425,6 +425,14 @@ export const NCERT_TOPICS = [
             { q: "How many edges does a cuboid (matchbox) have?", a: 12, h: "4 on top + 4 on bottom + 4 standing edges.", e: "A cuboid has 12 edges." },
             { q: "How many flat circular faces does a closed cylinder have?", a: 2, h: "One flat circle at the top and one at the bottom.", e: "A cylinder has 2 flat circular faces." },
             { q: "How many corners (vertices) does a cube have?", a: 8, h: "4 corners at the top + 4 at the bottom.", e: "A cube has 8 corners." },
+            { q: "How many flat circular faces does a cone (birthday cap) have?", a: 1, h: "Look at its flat base only.", e: "A cone has 1 flat circular face and 1 curved surface." },
+            { q: "How many vertices (sharp tips) does a cone have?", a: 1, h: "Only the pointy tip at the top!", e: "A cone has 1 vertex." },
+            { q: "How many flat faces does a sphere (football) have?", a: 0, h: "A ball is curved all around.", e: "A sphere has 0 flat faces." },
+            { q: "How many edges does a triangular prism (tent) have?", a: 9, h: "3 on front triangle + 3 on back triangle + 3 connecting edges.", e: "A triangular prism has 9 edges." },
+            { q: "How many faces does a square pyramid have (base + 4 sides)?", a: 5, h: "1 square base + 4 triangular side faces.", e: "A square pyramid has 5 faces." },
+            { q: "How many vertices (corners) does a cuboid (brick) have?", a: 8, h: "4 top corners + 4 bottom corners.", e: "A cuboid has 8 vertices." },
+            { q: "How many flat faces does a triangular pyramid (tetrahedron) have?", a: 4, h: "All faces are triangles: 1 base + 3 sides.", e: "A tetrahedron has 4 triangular faces." },
+            { q: "How many straight edges does a closed cylinder have?", a: 0, h: "The rims of a cylinder are curved circles, not straight edges.", e: "A cylinder has 0 straight edges (2 curved edges)." },
           ];
           const it = items[(ri(rng, 0, items.length - 1) + l) % items.length];
           return { type: "n", p: it.q, vis: "", a: it.a, h: it.h, e: it.e };
@@ -440,6 +448,14 @@ export const NCERT_TOPICS = [
             { obj: "Birthday cap (Cone) lit from the side", sh: "Triangle", dist: ["Square", "Pentagon", "Oval"] },
             { obj: "Book (Cuboid) flat on a table", sh: "Rectangle", dist: ["Circle", "Triangle", "Cone"] },
             { obj: "Dice (Cube) straight ahead", sh: "Square", dist: ["Circle", "Triangle", "Oval"] },
+            { obj: "Steel glass (Cylinder) lit from straight above", sh: "Circle", dist: ["Rectangle", "Triangle", "Square"] },
+            { obj: "Steel glass (Cylinder) lit from the side", sh: "Rectangle", dist: ["Circle", "Triangle", "Pentagon"] },
+            { obj: "Coin lit straight from above", sh: "Circle", dist: ["Square", "Triangle", "Hexagon"] },
+            { obj: "Birthday cap (Cone) lit straight from below its base", sh: "Circle", dist: ["Triangle", "Square", "Rectangle"] },
+            { obj: "Brick (Cuboid) lit from its narrow end", sh: "Rectangle", dist: ["Circle", "Triangle", "Oval"] },
+            { obj: "Carrom striker (flat disc) straight from above", sh: "Circle", dist: ["Square", "Triangle", "Diamond"] },
+            { obj: "Set-square ruler (flat triangle) lit from above", sh: "Triangle", dist: ["Circle", "Square", "Rectangle"] },
+            { obj: "Square tabletop lit straight from above", sh: "Square", dist: ["Circle", "Triangle", "Pentagon"] },
           ];
           const p = pick(rng, bank);
           return {
@@ -462,6 +478,14 @@ export const NCERT_TOPICS = [
             { obj: "Wooden duster (cuboid)", ans: "Slides only", dist: ["Rolls only", "Both rolls and slides", "Neither"] },
             { obj: "Football (sphere)", ans: "Rolls only", dist: ["Slides only", "Has flat edges", "Stays cubed"] },
             { obj: "Coin (flat cylinder)", ans: "Both rolls and slides", dist: ["Never rolls", "Has 8 corners", "Triangle only"] },
+            { obj: "Marble (glass sphere)", ans: "Rolls only", dist: ["Slides only", "Both rolls and slides", "Neither"] },
+            { obj: "Notebook (flat cuboid)", ans: "Slides only", dist: ["Rolls only", "Both rolls and slides", "Bounces flat"] },
+            { obj: "Chalk stick (cylinder)", ans: "Both rolls and slides", dist: ["Slides only", "Never moves", "Square only"] },
+            { obj: "Dice (cube)", ans: "Slides only", dist: ["Rolls only", "Both rolls and slides", "Floats"] },
+            { obj: "Water bottle (cylinder)", ans: "Both rolls and slides", dist: ["Slides only", "Rolls only", "Neither"] },
+            { obj: "Orange (nearly a sphere)", ans: "Rolls only", dist: ["Slides only", "Both rolls and slides", "Neither"] },
+            { obj: "Matchbox (cuboid)", ans: "Slides only", dist: ["Rolls only", "Both rolls and slides", "Neither"] },
+            { obj: "Rolling pin (belan)", ans: "Both rolls and slides", dist: ["Slides only", "Rolls only", "Has 6 faces"] },
           ];
           const p = pick(rng, bank);
           return {
@@ -556,6 +580,14 @@ export const NCERT_TOPICS = [
             { q: "Medicine in a small spoon is best measured in:", a: "millilitres (ml)", d: ["kilograms (kg)", "kilometres (km)", "metres (m)"] },
             { q: "Distance between Hyderabad and Warangal is measured in:", a: "kilometres (km)", d: ["centimetres (cm)", "grams (g)", "millilitres (ml)"] },
             { q: "Mass of a pencil is best measured in:", a: "grams (g)", d: ["kilolitres (kL)", "kilometres (km)", "hours (hr)"] },
+            { q: "Water inside a school overhead tank is measured in:", a: "litres (L)", d: ["grams (g)", "centimetres (cm)", "minutes (min)"] },
+            { q: "Mass of a sack of wheat is best measured in:", a: "kilograms (kg)", d: ["millilitres (ml)", "centimetres (cm)", "degrees (°)"] },
+            { q: "Length of your thumb nail is best measured in:", a: "centimetres (cm) or mm", d: ["kilometres (km)", "litres (L)", "kilograms (kg)"] },
+            { q: "Milk in a family daily packet is measured in:", a: "litres (L) or ml", d: ["metres (m)", "kilograms (kg)", "kilometres (km)"] },
+            { q: "Height of a school building is best measured in:", a: "metres (m)", d: ["millilitres (ml)", "grams (g)", "kilometres (km)"] },
+            { q: "Length of a highway between Delhi and Jaipur is measured in:", a: "kilometres (km)", d: ["centimetres (cm)", "millilitres (ml)", "grams (g)"] },
+            { q: "Weight of a small gold ring is measured in:", a: "grams (g)", d: ["kilometres (km)", "litres (L)", "metres (m)"] },
+            { q: "Juice in a small tetra-pack box is measured in:", a: "millilitres (ml)", d: ["metres (m)", "kilograms (kg)", "kilometres (km)"] },
           ];
           const p = pick(rng, items);
           return { type: "c", p: p.q, vis: "", o: buildStringOptions(rng, p.a, p.d), a: p.a, h: "Think about how big or heavy the real object is.", e: `Best unit: ${p.a}.` };
@@ -566,22 +598,16 @@ export const NCERT_TOPICS = [
         name: "4. Weighing Pan Balance",
         mechanic: "Error Detective",
         gen(rng, l) {
-          const target = l === 1 ? 500 : 1000;
-          const onPan = ri(rng, 2, 7) * 100;
-          const ans = Math.abs(target - onPan);
-          if (onPan >= target) {
-            return {
-              type: "n",
-              p: `We need ${target} g of dal. One pan already has ${onPan + 150} g — Wait! On pan is 400 g. To make ${target} g, how many more grams?`,
-              vis: "",
-              a: target - 400,
-              h: `Subtract 400 g from ${target} g.`,
-              e: `${target} − 400 = ${target - 400} g.`,
-            };
-          }
+          const target = l === 1 ? pick(rng, [500, 600, 750]) : l === 2 ? 1000 : pick(rng, [1500, 2000, 2500]);
+          const step = 50;
+          const minUnits = 2;
+          const maxUnits = Math.floor((target - 100) / step);
+          const onPan = ri(rng, minUnits, Math.max(minUnits, maxUnits)) * step;
+          const ans = target - onPan;
+          const item = pick(rng, ["rice", "dal", "sugar", "flour", "peanuts", "oats"]);
           return {
             type: "n",
-            p: `A shopkeeper wants ${target} g of rice. The pan shows ${onPan} g. How many more grams are needed?`,
+            p: `A shopkeeper wants ${target} g of ${item}. The pan shows ${onPan} g. How many more grams are needed?`,
             vis: svgScale(`${onPan} g + ?`, `${target} g`),
             a: ans,
             h: `Subtract ${onPan} from ${target}.`,
@@ -1007,19 +1033,22 @@ export const NCERT_TOPICS = [
         mechanic: "Choice Matcher",
         gen(rng, l) {
           if (l === 1) {
+            const dBig = pick(rng, [2, 3, 4, 5]);
+            const dSmall = pick(rng, [6, 8, 10, 12].filter((x) => x > dBig));
+            const food = pick(rng, ["roti", "chapati", "paratha", "pizza", "cake", "chocolate bar", "dosa", "apple"]);
             return {
               type: "c",
-              p: "Two identical rotis are shared. Which piece is BIGGER?",
+              p: `Two identical ${food}s are shared equally. Which single piece is BIGGER: 1/${dBig} or 1/${dSmall}?`,
               vis: "",
-              o: buildStringOptions(rng, "1/2", ["1/4", "1/8", "1/6"]),
-              a: "1/2",
-              h: "Fewer pieces means each piece is bigger!",
-              e: "Sharing into 2 halves gives larger pieces than 4, 6, or 8 pieces.",
+              o: buildStringOptions(rng, `1/${dBig}`, [`1/${dSmall}`, `1/${dSmall + 2}`, `1/${dBig + dSmall}`]),
+              a: `1/${dBig}`,
+              h: `Sharing into ${dBig} pieces gives larger pieces than sharing into ${dSmall} pieces!`,
+              e: `1/${dBig} > 1/${dSmall} because fewer equal cuts mean bigger slices.`,
             };
           }
-          const d = pick(rng, [5, 7, 8, 9]);
+          const d = pick(rng, [5, 6, 7, 8, 9, 10, 12]);
           const a = ri(rng, 1, d - 3);
-          const b = a + 2;
+          const b = a + ri(rng, 1, Math.min(3, d - 1 - a));
           return {
             type: "c",
             p: `Which fraction is GREATER: ${a}/${d} or ${b}/${d}?`,
@@ -1105,17 +1134,25 @@ export const NCERT_TOPICS = [
         id: "dp_paise",
         name: "2. Rupee & Paise Converter",
         mechanic: "Choice Matcher",
-        gen(rng) {
-          const p = pick(rng, [5, 25, 50, 75, 10]);
-          const ans = `₹${(p / 100).toFixed(2)}`;
+        gen(rng, l) {
+          const p = l === 1 ? ri(rng, 1, 9) * 5 : ri(rng, 1, 19) * 5;
+          const r = l === 3 ? ri(rng, 1, 9) : 0;
+          const ans = `₹${(r + p / 100).toFixed(2)}`;
+          const prompt = r
+            ? `Express ${r} rupees and ${p} paise in decimal rupees:`
+            : `Express ${p} paise in decimal rupees (100 paise = ₹1):`;
           return {
             type: "c",
-            p: `Express ${p} paise in decimal rupees (100 paise = ₹1):`,
+            p: prompt,
             vis: "",
-            o: buildStringOptions(rng, ans, [`₹${p}.00`, `₹${(p / 10).toFixed(1)}`, `₹0.00${p}`]),
+            o: buildStringOptions(rng, ans, [
+              `₹${r + p}.00`,
+              `₹${(r + p / 10).toFixed(1)}`,
+              `₹${r}.00${p}`,
+            ]),
             a: ans,
             h: "Since 1 rupee = 100 paise, divide paise by 100 (2 decimal places).",
-            e: `${p} paise = ${p}/100 rupee = ${ans}.`,
+            e: `${r ? `${r} + ` : ""}${p}/100 rupee = ${ans}.`,
           };
         },
       },
@@ -1142,14 +1179,20 @@ export const NCERT_TOPICS = [
         name: "4. Decimal Comparison Detective",
         mechanic: "Error Detective",
         gen(rng) {
+          const d1 = ri(rng, 2, 9);
+          const d2 = ri(rng, 1, d1 - 1);
+          const extra = ri(rng, 1, 9);
+          const name = pick(rng, ["Neha", "Aarav", "Riya", "Kabir", "Sana", "Vihaan", "Meera", "Arjun"]);
+          const big = `0.${d1}`;
+          const small = `0.${d2}${extra}`;
           return {
             type: "c",
-            p: `Neha compares 0.5 and 0.25 and says "0.25 is bigger because 25 > 5!" Which is actually larger?`,
+            p: `${name} compares ${big} and ${small} and says "${small} is bigger because ${d2}${extra} > ${d1}!" Which is actually larger?`,
             vis: "",
-            o: buildStringOptions(rng, "0.5 (which equals 0.50)", ["0.25", "Both equal", "Cannot compare"]),
-            a: "0.5 (which equals 0.50)",
-            h: "Compare tenths first: 0.50 has 5 tenths while 0.25 has only 2 tenths.",
-            e: `0.5 = 0.50 = 50 hundredths, which is double 0.25!`,
+            o: buildStringOptions(rng, `${big} (equals ${big}0)`, [small, "Both equal", "Cannot compare"]),
+            a: `${big} (equals ${big}0)`,
+            h: `Compare tenths first: ${big}0 has ${d1} tenths while ${small} has only ${d2} tenths.`,
+            e: `${big} = ${big}0 (${d1}0 hundredths), which is greater than ${small} (${d2}${extra} hundredths)!`,
           };
         },
       },
@@ -1210,7 +1253,10 @@ export const NCERT_TOPICS = [
         name: "2. HCF Ribbon Cutter",
         mechanic: "Numeric Input",
         gen(rng, l) {
-          const pairs = l === 1 ? [[8, 12], [10, 15], [6, 9]] : [[18, 24], [16, 24], [20, 30], [28, 35]];
+          const pairs =
+            l === 1
+              ? [[6, 9], [8, 12], [10, 15], [4, 10], [6, 10], [9, 12], [12, 16], [8, 14], [10, 20], [6, 15]]
+              : [[12, 18], [16, 24], [18, 24], [20, 30], [28, 35], [14, 21], [24, 36], [15, 25], [21, 28], [18, 27], [30, 45], [32, 48]];
           const [a, b] = pick(rng, pairs);
           const ans = gcd(a, b);
           return {
@@ -1228,7 +1274,10 @@ export const NCERT_TOPICS = [
         name: "3. Traffic Lights Sync (LCM)",
         mechanic: "Numeric Input",
         gen(rng, l) {
-          const pairs = l === 1 ? [[3, 4], [4, 6], [2, 5]] : [[6, 8], [8, 12], [9, 12], [10, 15]];
+          const pairs =
+            l === 1
+              ? [[2, 3], [2, 5], [3, 4], [3, 5], [4, 6], [4, 5], [2, 7], [5, 6], [3, 6], [4, 8]]
+              : [[6, 8], [6, 9], [8, 12], [9, 12], [10, 15], [4, 10], [6, 10], [8, 10], [12, 15], [12, 18], [5, 8], [7, 10]];
           const [a, b] = pick(rng, pairs);
           const ans = lcm(a, b);
           return {
@@ -1271,9 +1320,9 @@ export const NCERT_TOPICS = [
         name: "5. Ganita Prakash Idli-Vada Game",
         mechanic: "NCERT Story Transfer",
         gen(rng) {
-          const a = pick(rng, [3, 4]);
-          const b = pick(rng, [5, 7]);
-          const ans = a * b;
+          const pairs = [[2, 5], [2, 7], [3, 4], [3, 5], [3, 7], [3, 8], [4, 5], [4, 7], [4, 9], [5, 6], [5, 7], [6, 7]];
+          const [a, b] = pick(rng, pairs);
+          const ans = lcm(a, b);
           return {
             type: "n",
             p: `In the NCERT "Idli-Vada" counting game, say "Idli" on multiples of ${a}, "Vada" on multiples of ${b}, and "Idli-Vada" on multiples of BOTH. What is the FIRST number where you say "Idli-Vada"?`,
@@ -1308,6 +1357,13 @@ export const NCERT_TOPICS = [
             { name: "Rectangle (not a square)", ans: 2, d: [1, 4, 8] },
             { name: "Square", ans: 4, d: [1, 2, 8] },
             { name: "Isosceles Triangle (2 equal sides)", ans: 1, d: [2, 3, 4] },
+            { name: "Regular Pentagon (5 equal sides)", ans: 5, d: [2, 3, 4] },
+            { name: "Regular Hexagon (6 equal sides)", ans: 6, d: [2, 3, 4] },
+            { name: "Scalene Triangle (all sides different)", ans: 0, d: [1, 2, 3] },
+            { name: "Rhombus (not a square)", ans: 2, d: [1, 4, 3] },
+            { name: "Capital letter A", ans: 1, d: [0, 2, 4] },
+            { name: "Capital letter H", ans: 2, d: [1, 3, 4] },
+            { name: "Capital letter F", ans: 0, d: [1, 2, 4] },
           ];
           const it = pick(rng, bank);
           return {
@@ -1327,27 +1383,38 @@ export const NCERT_TOPICS = [
         mechanic: "Numeric Sequence",
         gen(rng, l) {
           if (l === 1) {
-            const k = ri(rng, 4, 7);
-            const seq = [1, 4, 9, 16, 25, 36, 49].slice(k - 4, k);
+            const sqs = [1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144];
+            const idx = ri(rng, 3, sqs.length - 1);
             return {
               type: "n",
-              p: `Continue the Square Numbers pattern: ${seq.slice(0, 3).join(", ")}, ?`,
+              p: `Continue the Square Numbers pattern: ${sqs.slice(idx - 3, idx).join(", ")}, ?`,
               vis: "",
-              a: seq[3],
-              h: "Look at 1×1, 2×2, 3×3, 4×4...",
-              e: `The next square number is ${seq[3]}.`,
+              a: sqs[idx],
+              h: `Check the square roots: ${idx - 2}², ${idx - 1}², ${idx}²...`,
+              e: `The next square number is ${idx + 1}² = ${sqs[idx]}.`,
             };
           }
-          // Triangular numbers: 1, 3, 6, 10, 15, 21, 28
-          const tri = [1, 3, 6, 10, 15, 21, 28];
-          const idx = ri(rng, 3, 6);
+          if (l === 2) {
+            const tri = [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78];
+            const idx = ri(rng, 3, tri.length - 1);
+            return {
+              type: "n",
+              p: `Find the next Triangular Number: ${tri.slice(idx - 3, idx).join(", ")}, ?`,
+              vis: "",
+              a: tri[idx],
+              h: `Differences increase by 1 each step (+2, +3, +4, +5...).`,
+              e: `Adding ${idx + 1} to ${tri[idx - 1]} gives ${tri[idx]}.`,
+            };
+          }
+          const cubes = [1, 8, 27, 64, 125, 216, 343, 512, 729];
+          const idx = ri(rng, 3, cubes.length - 1);
           return {
             type: "n",
-            p: `Find the next Triangular Number: ${tri.slice(idx - 3, idx).join(", ")}, ?`,
+            p: `Continue the Cube Numbers pattern: ${cubes.slice(idx - 3, idx).join(", ")}, ?`,
             vis: "",
-            a: tri[idx],
-            h: `Differences increase by 1 each step (+2, +3, +4, +5...).`,
-            e: `Adding ${idx + 1} to ${tri[idx - 1]} gives ${tri[idx]}.`,
+            a: cubes[idx],
+            h: `Look at n × n × n: ${idx - 2}³, ${idx - 1}³, ${idx}³...`,
+            e: `The next cube number is ${idx + 1}³ = ${cubes[idx]}.`,
           };
         },
       },
@@ -1356,13 +1423,13 @@ export const NCERT_TOPICS = [
         name: "3. Virahanka (Fibonacci) Rhythm",
         mechanic: "Choice Matcher",
         gen(rng) {
-          const seq = [1, 2, 3, 5, 8, 13, 21, 34];
-          const i = ri(rng, 2, 6);
+          const seq = [1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233];
+          const i = ri(rng, 2, seq.length - 2);
           return {
             type: "c",
             p: `In India's classic Virahanka rhythm sequence (${seq.slice(i - 2, i + 1).join(", ")}, ?), each term is the sum of the previous two. What comes next?`,
             vis: "",
-            o: buildIntOptions(rng, seq[i + 1], 4, 1),
+            o: buildIntOptions(rng, seq[i + 1], Math.max(4, Math.floor(seq[i + 1] * 0.15)), 1),
             a: seq[i + 1],
             h: `Add ${seq[i - 1]} + ${seq[i]}.`,
             e: `${seq[i - 1]} + ${seq[i]} = ${seq[i + 1]}.`,
@@ -1378,6 +1445,13 @@ export const NCERT_TOPICS = [
             { q: "The letter H turned upside down by 180° looks like:", a: "H (identical!)", d: ["M", "W", "Sideways E"] },
             { q: "A clock hand turns from 12 to 3. What fraction of a full turn is that?", a: "1/4 turn (90°)", d: ["1/2 turn", "3/4 turn", "Full turn"] },
             { q: "How many 90° quarter-turns bring a wheel back to its starting mark?", a: "4 turns", d: ["2 turns", "3 turns", "6 turns"] },
+            { q: "A clock hand turns from 12 to 6. What fraction of a full turn is that?", a: "1/2 turn (180°)", d: ["1/4 turn", "3/4 turn", "Full turn"] },
+            { q: "A clock hand turns clockwise from 12 to 9. What fraction of a full turn is that?", a: "3/4 turn (270°)", d: ["1/4 turn", "1/2 turn", "Full turn"] },
+            { q: "The capital letter M rotated by 180° upside down looks like:", a: "W", d: ["N", "E", "H"] },
+            { q: "The capital letter N rotated by 180° looks like:", a: "N (identical!)", d: ["Z", "W", "M"] },
+            { q: "How many 60° turns complete one full 360° circle?", a: "6 turns", d: ["3 turns", "4 turns", "8 turns"] },
+            { q: "A fan blade turning 180° makes what fraction of a full circle?", a: "Half turn (1/2)", d: ["Quarter turn (1/4)", "Full turn (1)", "Third turn (1/3)"] },
+            { q: "The letter S turned upside down by 180° looks like:", a: "S (identical!)", d: ["2", "Z", "C"] },
           ];
           const p = pick(rng, bank);
           return { type: "c", p: p.q, vis: "", o: buildStringOptions(rng, p.a, p.d), a: p.a, h: "A full circle is 360°, which is four 90° quarters.", e: p.a };
@@ -1628,18 +1702,20 @@ export const NCERT_TOPICS = [
         mechanic: "Visual Angle Diagram",
         gen(rng) {
           const bank = [
-            { deg: 45, type: "Acute Angle (< 90°)" },
+            { deg: pick(rng, [15, 25, 30, 35, 45, 55, 60, 72, 80, 85]), type: "Acute Angle (< 90°)" },
             { deg: 90, type: "Right Angle (= 90°)" },
-            { deg: 135, type: "Obtuse Angle (between 90° and 180°)" },
+            { deg: pick(rng, [95, 105, 110, 120, 135, 145, 150, 165, 170]), type: "Obtuse Angle (between 90° and 180°)" },
+            { deg: 180, type: "Straight Angle (= 180°)" },
+            { deg: pick(rng, [210, 225, 240, 270, 300, 315]), type: "Reflex Angle (between 180° and 360°)" },
           ];
           const p = pick(rng, bank);
           return {
             type: "c",
             p: `Classify this ${p.deg}° angle:`,
             vis: svgAngle(p.deg),
-            o: buildStringOptions(rng, p.type, ["Acute Angle (< 90°)", "Right Angle (= 90°)", "Obtuse Angle (between 90° and 180°)", "Straight Angle (= 180°)"]),
+            o: buildStringOptions(rng, p.type, ["Acute Angle (< 90°)", "Right Angle (= 90°)", "Obtuse Angle (between 90° and 180°)", "Straight Angle (= 180°)", "Reflex Angle (between 180° and 360°)"]),
             a: p.type,
-            h: "Compare with the 90° L-corner of a book.",
+            h: "Compare with the 90° L-corner of a book and a 180° straight line.",
             e: `${p.deg}° is a ${p.type}.`,
           };
         },
@@ -1686,18 +1762,35 @@ export const NCERT_TOPICS = [
         name: "4. Can This Triangle Exist? (Triangle Inequality)",
         mechanic: "Error Detective",
         gen(rng) {
+          const triples = [
+            { s: [2, 3, 10], ok: false },
+            { s: [3, 4, 8], ok: false },
+            { s: [1, 4, 6], ok: false },
+            { s: [2, 5, 7], ok: false },
+            { s: [3, 4, 5], ok: true },
+            { s: [4, 5, 6], ok: true },
+            { s: [5, 6, 8], ok: true },
+            { s: [2, 6, 11], ok: false },
+            { s: [6, 7, 10], ok: true },
+            { s: [4, 4, 9], ok: false },
+          ];
+          const name = pick(rng, ["Sana", "Rohan", "Anaya", "Kabir", "Priya", "Dev"]);
+          const t = pick(rng, triples);
+          const [a, b, c] = t.s;
+          const ans = t.ok
+            ? `Yes — ${a} + ${b} = ${a + b} > ${c}!`
+            : `No — ${a} + ${b} = ${a + b} is not greater than ${c}!`;
           return {
             type: "c",
-            p: `Sana tries building a triangle from sticks of length 2 cm, 3 cm, and 10 cm. Can these 3 sticks form a closed triangle?`,
+            p: `${name} tries building a triangle from sticks of length ${a} cm, ${b} cm, and ${c} cm. Can these 3 sticks form a closed triangle?`,
             vis: "",
-            o: buildStringOptions(rng, "No — 2 + 3 is shorter than 10!", [
-              "Yes — any 3 lengths work",
-              "Yes — it makes an equilateral triangle",
-              "Only if turned upside down",
-            ]),
-            a: "No — 2 + 3 is shorter than 10!",
+            o: buildStringOptions(rng, ans, t.ok
+              ? [`No — ${a} + ${b} is less than ${c}`, "Only if sticks are curved", "Triangles need 4 sticks"]
+              : ["Yes — any 3 lengths work", "Yes — it makes an equilateral triangle", "Only if turned upside down"]
+            ),
+            a: ans,
             h: "The sum of the two shorter sticks must be strictly GREATER than the longest stick.",
-            e: `Since 2 + 3 = 5 < 10, the short sticks cannot meet across the 10 cm base!`,
+            e: t.ok ? `Since ${a} + ${b} = ${a + b} > ${c}, the sticks close neatly into a triangle!` : `Since ${a} + ${b} = ${a + b} ≤ ${c}, the short sticks cannot span across ${c} cm!`,
           };
         },
       },
@@ -1706,15 +1799,16 @@ export const NCERT_TOPICS = [
         name: "5. Clock-Hand Angle Challenge",
         mechanic: "NCERT Story Transfer",
         gen(rng) {
-          const hr = pick(rng, [2, 3, 4, 5]);
-          const ans = hr * 30;
+          const hr = ri(rng, 1, 11);
+          const smallSteps = Math.min(hr, 12 - hr);
+          const ans = smallSteps * 30;
           return {
             type: "n",
-            p: `At ${hr}:00, the hour hand is at ${hr} and the minute hand is at 12. Since each hour mark is 30° apart (360° ÷ 12), what angle (degrees) is between the hands?`,
+            p: `At ${hr}:00, the hour hand is at ${hr} and the minute hand is at 12. Since each hour mark is 30° apart (360° ÷ 12), what is the SMALLER angle (degrees) between the hands?`,
             vis: svgClock(hr, 0),
             a: ans,
-            h: `Multiply ${hr} steps × 30° per step.`,
-            e: `${hr} × 30° = ${ans}°.`,
+            h: `Count the shorter gap of ${smallSteps} hour step(s) × 30°.`,
+            e: `${smallSteps} × 30° = ${ans}°.`,
           };
         },
       },
@@ -1926,14 +2020,18 @@ export const NCERT_TOPICS = [
         name: "4. Spot the Impossible Probability",
         mechanic: "Error Detective",
         gen(rng) {
+          const red = ri(rng, 2, 7);
+          const blue = ri(rng, 2, 6);
+          const total = red + blue;
+          const badVal = pick(rng, ["1.4 (more than 100%!)", "−0.3 (negative!)", "1.25 (above 1!)", "−2/5 (below 0!)", "150% (over 100%!)", "1.8 (greater than 1!)"]);
           return {
             type: "c",
-            p: `A bag has only 5 red marbles and 3 blue marbles. Which probability value is IMPOSSIBLE for any real event?`,
+            p: `A bag has only ${red} red marbles and ${blue} blue marbles (${total} total). Which probability value is IMPOSSIBLE for any real event?`,
             vis: "",
-            o: buildStringOptions(rng, "1.4 (more than 100%!)", ["5/8", "0 (zero chance)", "3/8"]),
-            a: "1.4 (more than 100%!)",
+            o: buildStringOptions(rng, badVal, [`${red}/${total}`, "0 (zero chance)", `${blue}/${total}`]),
+            a: badVal,
             h: "Every valid probability always lies between 0 and 1 (0% to 100%).",
-            e: `1.4 is greater than 1 (140%), which is impossible!`,
+            e: `${badVal} falls outside [0, 1], which is impossible for any probability!`,
           };
         },
       },
@@ -1958,6 +2056,125 @@ export const NCERT_TOPICS = [
     ],
   },
 ];
+
+/**
+ * Canonical deduplication key for any generated Math Game question
+ */
+export function getQuestionSignature(q) {
+  const prompt = String(q?.p || "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+  const ans = q?.type === "z" ? `${q.k}/${q.n}` : String(q?.a ?? "");
+  return `${prompt}|${ans}`;
+}
+
+/**
+ * Generates ONE strictly non-repeating question for a topic/game.
+ * Tries the requested level first, then rotates across other difficulty levels,
+ * and finally borrows from sibling games in the same NCERT topic before ever repeating.
+ */
+export function generateUniqueQuestion(
+  topic,
+  gameIdx,
+  level,
+  rng,
+  usedSignatures = new Set(),
+  isTransfer = false
+) {
+  const safeGameIdx = Math.max(0, Math.min(topic.games.length - 1, gameIdx));
+  const primaryGame = topic.games[safeGameIdx] || topic.games[0];
+  const levelOrder = [level, ...[1, 2, 3].filter((lv) => lv !== level)];
+
+  // Pass 1: same game across preferred level, then other levels
+  for (const lv of levelOrder) {
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      const candidate = primaryGame.gen(rng, lv, isTransfer);
+      const sig = getQuestionSignature(candidate);
+      if (!usedSignatures.has(sig)) {
+        usedSignatures.add(sig);
+        return {
+          ...candidate,
+          level: lv,
+          transfer: isTransfer,
+          sig,
+          gameName: primaryGame.name,
+        };
+      }
+    }
+  }
+
+  // Pass 2: sibling games in the same NCERT topic so player never sees a repeat in-round
+  for (let offset = 1; offset < topic.games.length; offset += 1) {
+    const sibling = topic.games[(safeGameIdx + offset) % topic.games.length];
+    for (const lv of levelOrder) {
+      for (let attempt = 0; attempt < 25; attempt += 1) {
+        const candidate = sibling.gen(rng, lv, isTransfer);
+        const sig = getQuestionSignature(candidate);
+        if (!usedSignatures.has(sig)) {
+          usedSignatures.add(sig);
+          return {
+            ...candidate,
+            level: lv,
+            transfer: isTransfer,
+            sig,
+            gameName: sibling.name,
+          };
+        }
+      }
+    }
+  }
+
+  // Ultra-rare fallback
+  const fallback = primaryGame.gen(rng, level, isTransfer);
+  return {
+    ...fallback,
+    level,
+    transfer: isTransfer,
+    sig: getQuestionSignature(fallback),
+    gameName: primaryGame.name,
+  };
+}
+
+/**
+ * Generates a full round of NON-REPEATING questions with progressive/mixed difficulty.
+ * difficultyMode: "mixed" (cycles/progresses 1 -> 2 -> 3) | 1 | 2 | 3
+ */
+export function generateUniqueQuestionSequence(
+  topic,
+  gameIdx,
+  difficultyMode = "mixed",
+  count = 8,
+  rng = createRng(Date.now()),
+  allowTransfer = true,
+  seenHistory = []
+) {
+  const usedSignatures = new Set(seenHistory || []);
+  const roundSignatures = new Set();
+  const qs = [];
+
+  for (let i = 0; i < count; i += 1) {
+    const isTransfer = allowTransfer && i === count - 1;
+    let targetLevel = Number(difficultyMode);
+    if (difficultyMode === "mixed" || ![1, 2, 3].includes(targetLevel)) {
+      // Smooth progression across Level 1 -> Level 2 -> Level 3 inside every round
+      const ratio = count <= 1 ? 0 : i / (count - 1);
+      targetLevel = ratio < 0.34 ? 1 : ratio < 0.67 ? 2 : 3;
+    }
+
+    // First try strictly unseen across both current round AND previous rounds
+    let q = generateUniqueQuestion(topic, gameIdx, targetLevel, rng, usedSignatures, isTransfer);
+
+    // Ensure strict uniqueness inside the active round even if history filled up
+    if (roundSignatures.has(q.sig)) {
+      q = generateUniqueQuestion(topic, gameIdx, targetLevel, rng, roundSignatures, isTransfer);
+    } else {
+      roundSignatures.add(q.sig);
+    }
+    qs.push(q);
+  }
+  return qs;
+}
 
 /**
  * Automated Question Generator Validation Suite (like prototype's 3,000-check)

@@ -2,6 +2,7 @@ import React, { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { generatePaperFromBlueprint } from "../utils/mathBlueprintEngine";
 import { buildDocumentWatermarkHtml } from "../utils/printWatermark";
+import { promptOptionalEmailBeforeStart } from "../utils/learnerSession";
 import "./MathBlueprintGenerator.css";
 
 const DIFFS = ["Easy", "Moderate", "Difficult"];
@@ -353,17 +354,19 @@ function MathBlueprintGenerator() {
   );
 
   const handleGeneratePaper = () => {
-    const generatedPlan = generatePaperFromBlueprint(
-      plan,
-      secs,
-      selectedChapters,
-      Number(cls)
-    );
-    setPlan(generatedPlan);
-    setPaperVisible(true);
-    setStatus({
-      text: "Paper ready. Read every question and answer before using it.",
-      bad: false,
+    promptOptionalEmailBeforeStart("Math Blueprint Paper Generator", () => {
+      const generatedPlan = generatePaperFromBlueprint(
+        plan,
+        secs,
+        selectedChapters,
+        Number(cls)
+      );
+      setPlan(generatedPlan);
+      setPaperVisible(true);
+      setStatus({
+        text: "Paper ready. Read every question and answer before using it.",
+        bad: false,
+      });
     });
   };
 

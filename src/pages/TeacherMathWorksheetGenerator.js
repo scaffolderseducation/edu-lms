@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { generateWorksheetLocally } from "../utils/mathWorksheetEngine";
 import { buildDocumentWatermarkHtml } from "../utils/printWatermark";
+import { promptOptionalEmailBeforeStart } from "../utils/learnerSession";
 import "./TeacherMathWorksheetGenerator.css";
 
 const DEFAULT_TEACHER_WS_WARNING =
@@ -250,16 +251,18 @@ function TeacherMathWorksheetGenerator() {
       neg,
     };
 
-    const generated = generateWorksheetLocally(cfg);
-    setWorksheet(generated);
-    setMode("s");
-    setStatusMsg(null);
+    promptOptionalEmailBeforeStart("Teacher Math Worksheet Generator", () => {
+      const generated = generateWorksheetLocally(cfg);
+      setWorksheet(generated);
+      setMode("s");
+      setStatusMsg(null);
 
-    setTimeout(() => {
-      if (paperRef.current) {
-        paperRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
-    }, 60);
+      setTimeout(() => {
+        if (paperRef.current) {
+          paperRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 60);
+    });
   };
 
   const questions = worksheet?.questions || [];

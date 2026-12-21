@@ -340,9 +340,6 @@ button.jmp-opt.bad {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
   gap: 10px;
-  max-height: 410px;
-  overflow-y: auto;
-  padding-right: 4px;
 }
 
 .jmp-cbt-30-card {

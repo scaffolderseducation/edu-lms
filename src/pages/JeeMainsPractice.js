@@ -3,10 +3,14 @@ import { Link } from "react-router-dom";
 import {
   JEE_2027_UNITS,
   JEE_30_CBTS,
+  JEE_2026_PYQ_WEIGHTAGE,
   buildFull3HourCbtPaper,
   buildJeeCustomSession,
 } from "../data/jeePracticeEngine";
-import { recordLearnerProgress } from "../utils/learnerSession";
+import {
+  promptOptionalEmailBeforeStart,
+  recordLearnerProgress,
+} from "../utils/learnerSession";
 import "./JeeMainsPractice.css";
 
 const LS_CBT_DONE_KEY = "scaffolders_jee_30cbts_done_v1";
@@ -55,12 +59,15 @@ function formatHms(secs) {
 
 export default function JeeMainsPractice() {
   const [ack, setAck] = useState(() => store("jmp_ack") === "1");
-  const [homeTab, setHomeTab] = useState("cbt"); // "cbt" | "custom" | "syllabus"
+  const [homeTab, setHomeTab] = useState("cbt"); // "cbt" | "weightage" | "syllabus"
   const [subFilter, setSubFilter] = useState("All");
   const [unitFilter, setUnitFilter] = useState("ALL");
   const [cnt, setCnt] = useState(15);
   const [warnMsg, setWarnMsg] = useState("");
   const [cbtMix, setCbtMix] = useState("ALL_MPC"); // ALL_MPC | MP | PC | MC | SINGLE
+  const [cbtRange, setCbtRange] = useState("ALL"); // ALL | 1-10 | 11-20 | 21-30
+  const [usePyqWeightage, setUsePyqWeightage] = useState(true);
+  const [pyqSubjectTab, setPyqSubjectTab] = useState("Mathematics");
   const [completedCbts, setCompletedCbts] = useState(loadCompletedCbts);
 
   // Active exam / practice session
@@ -133,45 +140,59 @@ export default function JeeMainsPractice() {
     }
   }, [completedCbts]);
 
+  const visibleCbts = useMemo(() => {
+    if (cbtRange === "1-10") return JEE_30_CBTS.filter((c) => c.cbtNumber <= 10);
+    if (cbtRange === "11-20") return JEE_30_CBTS.filter((c) => c.cbtNumber >= 11 && c.cbtNumber <= 20);
+    if (cbtRange === "21-30") return JEE_30_CBTS.filter((c) => c.cbtNumber >= 21);
+    return JEE_30_CBTS;
+  }, [cbtRange]);
+
   // Start Authentic 3-Hour Full Paper 1 CBT (75 Questions, 300 Marks, 180:00)
   const startFull3HourCbt = ({
-    seed = Date.now(),
+    seed = Date.now() + Math.floor(Math.random() * 900000),
     title = "JEE (Main) 2027 Paper 1 — Full 3-Hour Free CBT Mock",
     cbtNumber = null,
     subjectsOverride = null,
     unitOverride = "ALL",
   } = {}) => {
     if (!ensureAck()) return;
-    let subjects = subjectsOverride;
-    if (!subjects) {
-      if (cbtMix === "MP") subjects = ["Mathematics", "Physics"];
-      else if (cbtMix === "PC") subjects = ["Physics", "Chemistry"];
-      else if (cbtMix === "MC") subjects = ["Mathematics", "Chemistry"];
-      else if (cbtMix === "SINGLE" && subFilter !== "All") subjects = [subFilter];
-      else subjects = ["Mathematics", "Physics", "Chemistry"];
-    }
-    const qs = buildFull3HourCbtPaper(seed, { subjects, unitId: unitOverride });
-    const durationMs = PATTERN.fullCbtDurationMs;
-    setSession({
-      mode: "cbt",
-      cbtNumber,
-      cbtSubjects: subjects,
-      title,
-      qs,
-      ans: {},
-      vis: { 0: true },
-      rev: {},
-      cur: 0,
-      done: false,
-      auto: false,
-      checked: {},
-      end: Date.now() + durationMs,
-      t0: Date.now(),
-      took: 0,
-      confirmSubmit: false,
-    });
-    setSecondsLeft(Math.floor(durationMs / 1000));
-    setReviewFilter("all");
+    const launch = () => {
+      let subjects = subjectsOverride;
+      if (!subjects) {
+        if (cbtMix === "MP") subjects = ["Mathematics", "Physics"];
+        else if (cbtMix === "PC") subjects = ["Physics", "Chemistry"];
+        else if (cbtMix === "MC") subjects = ["Mathematics", "Chemistry"];
+        else if (cbtMix === "SINGLE" && subFilter !== "All") subjects = [subFilter];
+        else subjects = ["Mathematics", "Physics", "Chemistry"];
+      }
+      const qs = buildFull3HourCbtPaper(seed, {
+        subjects,
+        unitId: unitOverride,
+        usePyqWeightage,
+      });
+      const durationMs = PATTERN.fullCbtDurationMs;
+      setSession({
+        mode: "cbt",
+        cbtNumber,
+        cbtSubjects: subjects,
+        title,
+        qs,
+        ans: {},
+        vis: { 0: true },
+        rev: {},
+        cur: 0,
+        done: false,
+        auto: false,
+        checked: {},
+        end: Date.now() + durationMs,
+        t0: Date.now(),
+        took: 0,
+        confirmSubmit: false,
+      });
+      setSecondsLeft(Math.floor(durationMs / 1000));
+      setReviewFilter("all");
+    };
+    promptOptionalEmailBeforeStart(title, launch);
   };
 
   // Start Chapter / Unit / Subject Learning or Quick Timed Session
@@ -182,40 +203,47 @@ export default function JeeMainsPractice() {
     overrideCnt = cnt
   ) => {
     if (!ensureAck()) return;
-    const qs = buildJeeCustomSession({
-      subject: overrideSub,
-      unitId: overrideUnit,
-      count: Number(overrideCnt) || 15,
-      seed: Date.now(),
-    });
-    if (!qs.length) {
-      setWarnMsg("No questions matched this unit filter. Try selecting a broader subject or mixed units.");
-      return;
-    }
-    const durationMs = Math.round(qs.length * PATTERN.minutesPerQuestion * 60000);
-    setSession({
-      mode,
-      title:
-        overrideUnit === "ALL"
-          ? `JEE Main Practice — ${overrideSub} (${qs.length} Qs)`
-          : `Unit Focus: ${overrideUnit} (${qs.length} Qs)`,
-      qs,
-      ans: {},
-      vis: { 0: true },
-      rev: {},
-      cur: 0,
-      done: false,
-      auto: false,
-      checked: {},
-      end: mode === "test" ? Date.now() + durationMs : 0,
-      t0: Date.now(),
-      took: 0,
-      confirmSubmit: false,
-    });
-    if (mode === "test") {
-      setSecondsLeft(Math.floor(durationMs / 1000));
-    }
-    setReviewFilter("all");
+    const sessionTitle =
+      overrideUnit === "ALL"
+        ? `JEE Main Practice — ${overrideSub} (${overrideCnt} Qs)`
+        : `Unit Focus: ${overrideUnit} (${overrideCnt} Qs)`;
+    const launch = () => {
+      const qs = buildJeeCustomSession({
+        subject: overrideSub,
+        unitId: overrideUnit,
+        count: Number(overrideCnt) || 15,
+        seed: Date.now() + Math.floor(Math.random() * 500000),
+      });
+      if (!qs.length) {
+        setWarnMsg("No questions matched this unit filter. Try selecting a broader subject or mixed units.");
+        return;
+      }
+      const durationMs = Math.round(qs.length * PATTERN.minutesPerQuestion * 60000);
+      setSession({
+        mode,
+        title:
+          overrideUnit === "ALL"
+            ? `JEE Main Practice — ${overrideSub} (${qs.length} Qs)`
+            : `Unit Focus: ${overrideUnit} (${qs.length} Qs)`,
+        qs,
+        ans: {},
+        vis: { 0: true },
+        rev: {},
+        cur: 0,
+        done: false,
+        auto: false,
+        checked: {},
+        end: mode === "test" ? Date.now() + durationMs : 0,
+        t0: Date.now(),
+        took: 0,
+        confirmSubmit: false,
+      });
+      if (mode === "test") {
+        setSecondsLeft(Math.floor(durationMs / 1000));
+      }
+      setReviewFilter("all");
+    };
+    promptOptionalEmailBeforeStart(sessionTitle, launch);
   };
 
   const goIndex = (nextIdx) => {
@@ -350,7 +378,7 @@ export default function JeeMainsPractice() {
                 diagnostic feedback &amp; worked solutions.
               </p>
 
-              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center", marginBottom: "12px" }}>
+              <div style={{ display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center", marginBottom: "12px" }}>
                 <label style={{ fontSize: "0.9rem", fontWeight: 700, color: "#e0e7ff" }}>
                   CBT Subject Mix:{" "}
                   <select
@@ -363,6 +391,14 @@ export default function JeeMainsPractice() {
                     <option value="PC">Mixed: Physics + Chemistry (75 Qs · 3 Hrs)</option>
                     <option value="MC">Mixed: Mathematics + Chemistry (75 Qs · 3 Hrs)</option>
                   </select>
+                </label>
+                <label style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "0.88rem", color: "#fde68a", fontWeight: 700, cursor: "pointer" }}>
+                  <input
+                    type="checkbox"
+                    checked={usePyqWeightage}
+                    onChange={(e) => setUsePyqWeightage(e.target.checked)}
+                  />
+                  Use 2026 PYQ Chapter-wise Weightage
                 </label>
               </div>
 
@@ -383,14 +419,21 @@ export default function JeeMainsPractice() {
               </button>
             </section>
 
-            {/* MODE TABS: 30 MIXED 3-HR CBTs + TOPIC PRACTICE vs COMPLETE 54-UNIT SYLLABUS */}
+            {/* MODE TABS: 30 MIXED 3-HR CBTs | 2026 PYQ WEIGHTAGE | COMPLETE 54-UNIT SYLLABUS */}
             <div className="jmp-tabs" role="tablist">
               <button
                 type="button"
-                className={`jmp-tab-btn ${homeTab !== "syllabus" ? "active" : ""}`}
+                className={`jmp-tab-btn ${homeTab === "cbt" ? "active" : ""}`}
                 onClick={() => setHomeTab("cbt")}
               >
                 30 Full 3-Hour Mixed CBTs &amp; Topic Drills
+              </button>
+              <button
+                type="button"
+                className={`jmp-tab-btn ${homeTab === "weightage" ? "active" : ""}`}
+                onClick={() => setHomeTab("weightage")}
+              >
+                2026 PYQ Chapter-wise Weightage
               </button>
               <button
                 type="button"
@@ -401,7 +444,7 @@ export default function JeeMainsPractice() {
               </button>
             </div>
 
-            {homeTab !== "syllabus" && (
+            {homeTab === "cbt" && (
               <>
                 {/* 30 DISTINCT MIXED-SUBJECT 3-HOUR CBTs */}
                 <section className="jmp-card">
@@ -409,13 +452,32 @@ export default function JeeMainsPractice() {
                     <div>
                       <h2 style={{ margin: 0 }}>30 Full-Syllabus Mixed 3-Hour CBTs (CBT #1 – #30)</h2>
                       <p className="jmp-mu" style={{ margin: "2px 0 0" }}>
-                        Every test mixes Mathematics, Physics &amp; Chemistry (75 Qs · 300 Marks · 180 Min) with unique paper sets.
+                        Every CBT generates <strong>75 unique questions</strong> (25 Maths + 25 Physics + 25 Chemistry · 300 Marks · 180 Min) weighted by your 2026 Jan &amp; April PYQ analysis.
                       </p>
                     </div>
                     <span className="jmp-pill">{completedCbts.length}/30 Completed</span>
                   </div>
+
+                  <div className="jmp-tabs" style={{ marginBottom: "12px" }}>
+                    {[
+                      { id: "ALL", label: "All 30 CBTs" },
+                      { id: "1-10", label: "Set 1–10" },
+                      { id: "11-20", label: "Set 11–20" },
+                      { id: "21-30", label: "Set 21–30" },
+                    ].map((rngBtn) => (
+                      <button
+                        key={rngBtn.id}
+                        type="button"
+                        className={`jmp-tab-btn ${cbtRange === rngBtn.id ? "active" : ""}`}
+                        onClick={() => setCbtRange(rngBtn.id)}
+                      >
+                        {rngBtn.label}
+                      </button>
+                    ))}
+                  </div>
+
                   <div className="jmp-cbt-30-grid">
-                    {JEE_30_CBTS.map((cbt) => {
+                    {visibleCbts.map((cbt) => {
                       const isDone = completedCbts.includes(cbt.cbtNumber);
                       return (
                         <div
@@ -423,7 +485,10 @@ export default function JeeMainsPractice() {
                           className={`jmp-cbt-30-card ${isDone ? "done" : ""}`}
                         >
                           <div>
-                            <span className="jmp-tag">Mixed MPC · 3 Hrs</span>
+                            <span className="jmp-tag" style={{ background: "#eef2ff", color: "#3730a3", borderColor: "#c7d2fe" }}>
+                              PYQ Weighted
+                            </span>
+                            <span className="jmp-tag">{cbt.difficulty}</span>
                             {isDone && <span className="jmp-tag" style={{ color: "#15803d", borderColor: "#16a34a" }}>Done ✓</span>}
                             <h4 style={{ margin: "6px 0 4px" }}>{cbt.title}</h4>
                             <p className="jmp-mu" style={{ margin: 0, fontSize: "0.78rem" }}>
@@ -530,6 +595,93 @@ export default function JeeMainsPractice() {
               </>
             )}
 
+            {homeTab === "weightage" && (() => {
+              const subData = JEE_2026_PYQ_WEIGHTAGE[pyqSubjectTab];
+              const combinedTotal = subData.janTotal + subData.aprTotal;
+              return (
+                <section className="jmp-card">
+                  <h2 style={{ marginTop: 0 }}>
+                    JEE Main 2026 Chapter-wise PYQ Weightage Analysis (Jan + April)
+                  </h2>
+                  <p className="jmp-mu">
+                    Based on <strong>{combinedTotal} PYQ questions per subject</strong> ({subData.janTotal} Jan + {subData.aprTotal} April). All 30 CBTs prioritize these high-yield chapters automatically.
+                  </p>
+                  <div className="jmp-tabs">
+                    {["Mathematics", "Physics", "Chemistry"].map((sub) => (
+                      <button
+                        key={sub}
+                        type="button"
+                        className={`jmp-tab-btn ${pyqSubjectTab === sub ? "active" : ""}`}
+                        onClick={() => setPyqSubjectTab(sub)}
+                      >
+                        {sub}
+                      </button>
+                    ))}
+                  </div>
+                  <div
+                    className="jmp-card"
+                    style={{ background: "#eef2ff", borderColor: "#c7d2fe", padding: "10px 14px", marginBottom: "12px" }}
+                  >
+                    <strong>{subData.topHighlightLabel}</strong> in {pyqSubjectTab} (highlighted below)
+                  </div>
+                  <div className="jmp-sc">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Chapter Name</th>
+                          <th>Unit</th>
+                          <th>Jan</th>
+                          <th>April</th>
+                          <th>Total</th>
+                          <th>Weight %</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {subData.chapters.map((row, idx) => {
+                          const total = row.jan + row.apr;
+                          const pct = ((total / combinedTotal) * 100).toFixed(1);
+                          return (
+                            <tr
+                              key={row.chapter}
+                              style={row.highYield ? { background: "#f0fdf4" } : undefined}
+                            >
+                              <td>{idx + 1}</td>
+                              <td>
+                                <strong>{row.chapter}</strong>{" "}
+                                {row.highYield && (
+                                  <span
+                                    className="jmp-tag"
+                                    style={{ background: "#dcfce7", color: "#166534", borderColor: "#86efac", marginLeft: "4px" }}
+                                  >
+                                    High Yield
+                                  </span>
+                                )}
+                              </td>
+                              <td>{row.unitId}</td>
+                              <td>{row.jan}</td>
+                              <td>{row.apr}</td>
+                              <td><strong>{total}</strong></td>
+                              <td>{pct}%</td>
+                              <td>
+                                <button
+                                  type="button"
+                                  onClick={() => startCustomSession("learn", pyqSubjectTab, row.unitId, 10)}
+                                >
+                                  Practise
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              );
+            })()}
+
             {homeTab === "syllabus" && (
               <section className="jmp-card">
                 <h2 style={{ marginTop: 0 }}>Syllabus for JEE (Main) 2027 — All 54 Units</h2>
@@ -628,6 +780,11 @@ export default function JeeMainsPractice() {
                     <span className="jmp-tag">{q.s}</span>
                     <span className="jmp-tag">{q.unitId ? `${q.unitId}: ${q.ch}` : q.ch}</span>
                     <span className="jmp-tag">{q.t === "mcq" ? "Single Correct MCQ" : "Numerical Value"}</span>
+                    {q.highYield && (
+                      <span className="jmp-tag" style={{ background: "#dcfce7", color: "#166534", borderColor: "#86efac" }}>
+                        High-Yield PYQ ({q.pyqWeightPct}%)
+                      </span>
+                    )}
                     <span className="jmp-tag">{q.sourceKind}</span>
                   </div>
 
