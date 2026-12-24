@@ -135,6 +135,16 @@ export default function OwnerAnalytics() {
       }
       const marketingOptInCount = learnerProfiles.filter((p) => Boolean(p.marketingConsent)).length;
 
+      let feedbackList = [];
+      try {
+        const feedbackSnap = await getDocs(
+          query(collection(db, "userFeedback"), orderBy("createdAt", "desc"), limit(200))
+        );
+        feedbackList = (feedbackSnap?.docs || []).map((d) => ({ id: d.id, ...d.data() }));
+      } catch (e) {
+        feedbackList = [];
+      }
+
       // 3. Server-verified visitor session logs (last 1000 records)
       const visitsSnap = await getDocs(
         query(collection(db, "visitLogs"), orderBy("date", "desc"), limit(1000))
@@ -175,6 +185,7 @@ export default function OwnerAnalytics() {
         totalUsers,
         usersList,
         learnerProfiles,
+        feedbackList,
         marketingOptInCount,
         totalUniqueVisitors: uniqueVisitorIds.size,
         totalDailyVisits: visitRows.length,
@@ -801,6 +812,73 @@ export default function OwnerAnalytics() {
                       <tr>
                         <td colSpan={7} style={{ color: "#64748b" }}>
                           No passwordless email study sessions recorded yet.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="oa-card" style={{ marginTop: "20px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "10px",
+                  marginBottom: "10px",
+                }}
+              >
+                <h2 style={{ margin: 0, fontSize: "18px" }}>
+                  Suggestions &amp; Feature Requests ({(metrics.feedbackList || []).length})
+                </h2>
+                <button
+                  type="button"
+                  className="oa-btn-sec"
+                  onClick={() =>
+                    downloadCsv("scaffolders-suggestions-feedback.csv", [
+                      ["Category", "Message", "Email", "Tool / Page", "Submitted"],
+                      ...(metrics.feedbackList || []).map((f) => [
+                        f.category || "Suggestion",
+                        f.message || "",
+                        f.email || "",
+                        f.pagePath || "/",
+                        formatDate(f.createdAt),
+                      ]),
+                    ])
+                  }
+                >
+                  Export Suggestions CSV
+                </button>
+              </div>
+              <div className="oa-table-wrap">
+                <table className="oa-table">
+                  <thead>
+                    <tr>
+                      <th>Type</th>
+                      <th>Suggestion / Feedback</th>
+                      <th>Tool / Page</th>
+                      <th>Email</th>
+                      <th>Date</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {(metrics.feedbackList || []).length ? (
+                      metrics.feedbackList.map((f) => (
+                        <tr key={f.id}>
+                          <td><strong>{f.category || "Suggestion"}</strong></td>
+                          <td style={{ maxWidth: "360px", whiteSpace: "normal" }}>{f.message || "—"}</td>
+                          <td>{f.pagePath || "/"}</td>
+                          <td>{f.email || "—"}</td>
+                          <td>{formatDate(f.createdAt)}</td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan={5} style={{ color: "#64748b" }}>
+                          No user suggestions submitted yet.
                         </td>
                       </tr>
                     )}

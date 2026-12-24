@@ -170,6 +170,29 @@ service cloud.firestore {
     }
 
     /* =========================================
+       USER FEEDBACK & FEATURE REQUESTS
+       (Public write-only create; Owner-only read/delete)
+    ========================================= */
+    match /userFeedback/{feedbackId} {
+      allow create:
+        if request.resource.data.keys().hasOnly(["category", "message", "email", "pagePath", "pageTitle", "createdAt"]) &&
+           request.resource.data.category is string &&
+           request.resource.data.category.size() >= 2 &&
+           request.resource.data.category.size() <= 60 &&
+           request.resource.data.message is string &&
+           request.resource.data.message.size() >= 3 &&
+           request.resource.data.message.size() <= 2000 &&
+           request.resource.data.email is string &&
+           request.resource.data.email.size() <= 160 &&
+           request.resource.data.pagePath is string &&
+           request.resource.data.pagePath.size() <= 200 &&
+           request.resource.data.pageTitle is string &&
+           request.resource.data.pageTitle.size() <= 180;
+      allow read, delete: if isOwnerAdmin();
+      allow update: if false;
+    }
+
+    /* =========================================
        DEFAULT DENY EVERYTHING ELSE
     ========================================= */
     match /{document=**} {

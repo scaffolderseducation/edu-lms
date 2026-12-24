@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { jsPDF } from "jspdf";
 import {
@@ -9,7 +9,10 @@ import {
   durLabel,
   generateLessonPlanLocally,
 } from "../utils/lessonPlanEngine";
-import { promptOptionalEmailBeforeStart } from "../utils/learnerSession";
+import {
+  getActiveUserEmail,
+  promptOptionalEmailBeforeStart,
+} from "../utils/learnerSession";
 import "./LessonPlanGenerator.css";
 
 function safeFilename(topic, ext) {
@@ -288,8 +291,22 @@ function LessonPlanGenerator() {
   const [reviewWarning, setReviewWarning] = useState(DEFAULT_LESSON_WARNING);
 
   const [teacherName, setTeacherName] = useState("");
-  const [recipientEmail, setRecipientEmail] = useState("");
+  const [recipientEmail, setRecipientEmail] = useState(() => getActiveUserEmail());
   const [emailFormat, setEmailFormat] = useState("pdf");
+  const [activeEmail, setActiveEmail] = useState(() => getActiveUserEmail());
+
+  useEffect(() => {
+    const syncEmail = () => {
+      const current = getActiveUserEmail();
+      setActiveEmail(current);
+      if (current) {
+        setRecipientEmail((prev) => prev || current);
+      }
+    };
+    syncEmail();
+    window.addEventListener("se-learner-changed", syncEmail);
+    return () => window.removeEventListener("se-learner-changed", syncEmail);
+  }, []);
 
   const resolvedMinutes =
     duration === "custom" ? parseInt(customMinutes, 10) : parseInt(duration, 10);
@@ -428,6 +445,22 @@ function LessonPlanGenerator() {
         </p>
 
         <section className="lpg-card lpg-noprint">
+          {activeEmail && (
+            <div
+              style={{
+                background: "#ecfdf5",
+                border: "1px solid #86efac",
+                color: "#065f46",
+                padding: "8px 12px",
+                borderRadius: "8px",
+                fontSize: "0.88rem",
+                fontWeight: 600,
+                marginBottom: "12px",
+              }}
+            >
+              ✓ Logged in as <strong>{activeEmail}</strong> (email auto-filled for downloads &amp; saving)
+            </div>
+          )}
           <h2>Lesson details</h2>
           <div className="lpg-grid">
             <div>

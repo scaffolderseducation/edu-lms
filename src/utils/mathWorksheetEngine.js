@@ -1350,6 +1350,80 @@ function generateMathProblem(topic, gradeNum, diffLabel, rlMode) {
     };
   }
 
+  // 13b. Integers (Middle School / Grade 6–7)
+  if (/integer|negative number|number line/.test(t)) {
+    const a = -randInt(4, 18);
+    const b = randInt(5, 22);
+    const c = -randInt(2, 12);
+    const val = a + b - c;
+    return {
+      text: realLife
+        ? `A cold room starts at ${a}°C. Its temperature rises by ${b}°C and then a heater reverses a drop of ${Math.abs(c)}°C (subtract ${c}°C). What is the final temperature (in °C)?`
+        : `Evaluate: (${a}) + (${b}) − (${c})`,
+      answer: String(val),
+      verifyEval: () => String(a + b - c),
+      formula: "Subtracting a negative integer equals adding its positive opposite: x − (−y) = x + y",
+      steps: [
+        `First simplify (${a}) + (${b}) = ${a + b}.`,
+        `Then subtract (${c}): ${a + b} + ${Math.abs(c)} = ${val}.`,
+      ],
+      mistakes: ["Treating −(−c) as subtraction instead of addition."],
+      distractors: [String(a + b + c), String(val - 4), String(-val)],
+      subtopic: topic,
+    };
+  }
+
+  // 13c. Symmetry (Grades 4–7)
+  if (/symmetry|mirror|rotational/.test(t)) {
+    const shapes = [
+      ["Equilateral triangle", 3],
+      ["Square", 4],
+      ["Rectangle (not a square)", 2],
+      ["Regular pentagon", 5],
+      ["Regular hexagon", 6],
+      ["Isosceles triangle", 1],
+      ["Rhombus (not a square)", 2],
+      ["Capital letter H", 2],
+      ["Capital letter A", 1],
+      ["Capital letter F", 0],
+    ];
+    const [shapeName, lines] = shapes[randInt(0, shapes.length - 1)];
+    return {
+      text: `How many lines of reflection (mirror) symmetry does a ${shapeName} have?`,
+      answer: String(lines),
+      verifyEval: () => String(lines),
+      formula: "A line of symmetry divides a shape into two identical mirror halves",
+      steps: [
+        `Visualize folding the ${shapeName} along vertical, horizontal, and diagonal axes.`,
+        `Count axes where both halves overlap exactly: ${lines}.`,
+      ],
+      mistakes: ["Counting diagonals of a non-square rectangle as lines of symmetry."],
+      distractors: [String(lines + 1), String(Math.max(0, lines - 1)), String(lines + 2)],
+      subtopic: topic,
+    };
+  }
+
+  // 13d. Simple Interest / Comparing Quantities (Grade 7)
+  if (/simple interest|comparing quantit/.test(t)) {
+    const p = randInt(2, 10) * 500;
+    const r = randInt(4, 12);
+    const time = randInt(2, 4);
+    const si = (p * r * time) / 100;
+    return {
+      text: `Find the simple interest on ₹${p} at ${r}% per annum for ${time} years.`,
+      answer: String(si),
+      verifyEval: () => String((p * r * time) / 100),
+      formula: "SI = (P × R × T) / 100",
+      steps: [
+        `Substitute P = ${p}, R = ${r}, T = ${time} into (P × R × T) / 100.`,
+        `SI = (${p} × ${r} × ${time}) / 100 = ₹${si}.`,
+      ],
+      mistakes: ["Forgetting to divide by 100 or returning the total Amount instead of SI."],
+      distractors: [String(p + si), String(si + 100), String(Math.round(si / time))],
+      subtopic: topic,
+    };
+  }
+
   // 14. Grade-Appropriate Senior Secondary Fallback (NEVER primary arithmetic for Grades 11–12!)
   if (grade >= 11) {
     // Rotate cleanly among Grade 11–12 Calculus / Determinant / GP challenges

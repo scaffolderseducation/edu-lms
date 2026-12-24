@@ -25,6 +25,41 @@ function isExcludedPath(pathname) {
   return EXCLUDED_PREFIXES.some((prefix) => path.startsWith(prefix));
 }
 
+const TOOL_PATH_PREFIXES = [
+  "/teachers/lesson-plan-generator",
+  "/lesson-plan-generator",
+  "/teachers/worksheet-generator",
+  "/teacher-math-worksheet-generator",
+  "/students/mathematics",
+  "/math-worksheet-generator",
+  "/teachers/math-lab-generator",
+  "/math-lab-generator",
+  "/teachers/blueprint-generator",
+  "/math-blueprint-generator",
+  "/jee-mains-practice",
+  "/students/jee-mains",
+  "/neet-practice",
+  "/students/neet-practice",
+  "/math-games",
+  "/students/math-games",
+  "/math-mastery",
+  "/students/math-mastery",
+  "/science-mastery",
+  "/students/science",
+  "/english-story-studio",
+  "/student/english-story-studio",
+  "/ctet-mastery",
+  "/sainik-school-mastery",
+  "/career-compass",
+  "/indian-gk",
+  "/english-omr-master",
+];
+
+function isToolPath(pathname) {
+  const path = String(pathname || "/").toLowerCase();
+  return TOOL_PATH_PREFIXES.some((prefix) => path.startsWith(prefix));
+}
+
 export default function EmailAccessBar({ forceInTest = false }) {
   const location = useLocation();
   const [firebaseUser, setFirebaseUser] = useState(() => auth?.currentUser || null);
@@ -84,6 +119,15 @@ export default function EmailAccessBar({ forceInTest = false }) {
     };
   }, []);
 
+  // Automatically greet/flash "Logged in as <email>" when clicking into any generation/practice tool
+  useEffect(() => {
+    const activeEmail = firebaseUser?.email || learner?.email || "";
+    if (!activeEmail || !isToolPath(location.pathname)) return undefined;
+    setToast(`Logged in as ${activeEmail}`);
+    const t = window.setTimeout(() => setToast(""), 4200);
+    return () => window.clearTimeout(t);
+  }, [location.pathname, firebaseUser, learner]);
+
   if (process.env.NODE_ENV === "test" && !forceInTest) {
     return null;
   }
@@ -93,9 +137,9 @@ export default function EmailAccessBar({ forceInTest = false }) {
     return null;
   }
 
-  // Signed in with full Firebase account: no email prompt needed
+  // Signed in with full Firebase account: no email prompt needed, still flash tool login toast
   if (firebaseUser) {
-    return null;
+    return toast ? <div className="se-eab-toast" role="status">{toast}</div> : null;
   }
 
   // Never block initial website browsing — only open when user clicks to save email

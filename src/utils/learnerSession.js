@@ -45,6 +45,20 @@ export function getLearnerSession() {
   }
 }
 
+/**
+ * Returns the currently active signed-in email from Firebase Auth or passwordless learner session.
+ */
+export function getActiveUserEmail() {
+  try {
+    if (auth?.currentUser?.email) return String(auth.currentUser.email).trim();
+    const learner = getLearnerSession();
+    if (learner?.email) return String(learner.email).trim();
+    return "";
+  } catch (e) {
+    return "";
+  }
+}
+
 export function clearLearnerSession() {
   try {
     window.localStorage.removeItem(LS_LEARNER_KEY);

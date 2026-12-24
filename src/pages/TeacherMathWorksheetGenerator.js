@@ -3,6 +3,11 @@ import { Link } from "react-router-dom";
 import { generateWorksheetLocally } from "../utils/mathWorksheetEngine";
 import { buildDocumentWatermarkHtml } from "../utils/printWatermark";
 import { promptOptionalEmailBeforeStart } from "../utils/learnerSession";
+import {
+  getTopicsForGrade,
+  isTopicSelected,
+  toggleTopicInList,
+} from "../data/mathTopicsByGrade";
 import "./TeacherMathWorksheetGenerator.css";
 
 const DEFAULT_TEACHER_WS_WARNING =
@@ -66,78 +71,6 @@ const TYPES = [
   "HOTS",
 ];
 
-const TOPICS_BY_BAND = {
-  p: [
-    "Numbers and place value",
-    "Addition and subtraction",
-    "Multiplication and division",
-    "Factors and multiples",
-    "Fractions",
-    "Decimals",
-    "Perimeter and area",
-    "Time and money",
-    "Data handling",
-    "Patterns",
-  ],
-  m: [
-    "Integers",
-    "Fractions and decimals",
-    "Rational numbers",
-    "Exponents and powers",
-    "Ratio and proportion",
-    "Percentage",
-    "Profit and loss",
-    "Algebraic expressions",
-    "Linear equations",
-    "Lines and angles",
-    "Triangles",
-    "Mensuration",
-    "Probability",
-  ],
-  s: [
-    "Real numbers",
-    "Polynomials",
-    "Linear equations in two variables",
-    "Quadratic equations",
-    "Arithmetic progressions",
-    "Coordinate geometry",
-    "Triangles",
-    "Circles",
-    "Trigonometry",
-    "Surface areas and volumes",
-    "Statistics",
-    "Probability",
-  ],
-  h: [
-    "Sets",
-    "Relations and functions",
-    "Inverse trigonometric functions",
-    "Trigonometric functions",
-    "Complex numbers",
-    "Permutations and combinations",
-    "Binomial theorem",
-    "Sequences and series",
-    "Straight lines",
-    "Conic sections",
-    "Limits",
-    "Derivatives",
-    "Application of derivatives",
-    "Integrals",
-    "Differential equations",
-    "Matrices and determinants",
-    "Vectors and 3D geometry",
-    "Linear programming",
-    "Conditional probability",
-  ],
-};
-
-function getBand(gradeNum) {
-  if (gradeNum <= 5) return "p";
-  if (gradeNum <= 8) return "m";
-  if (gradeNum <= 10) return "s";
-  return "h";
-}
-
 function TeacherMathWorksheetGenerator() {
   const paperRef = useRef(null);
 
@@ -186,7 +119,7 @@ function TeacherMathWorksheetGenerator() {
   );
 
   const suggestedTopics = useMemo(
-    () => TOPICS_BY_BAND[getBand(gradeNum)],
+    () => getTopicsForGrade(gradeNum),
     [gradeNum]
   );
 
@@ -537,7 +470,15 @@ function TeacherMathWorksheetGenerator() {
                 <select
                   id="tmwg-grade"
                   value={grade}
-                  onChange={(e) => setGrade(e.target.value)}
+                  onChange={(e) => {
+                    const nextGrade = e.target.value;
+                    setGrade(nextGrade);
+                    const nextNum = Number(nextGrade.replace(/\D/g, "")) || 6;
+                    const nextTopics = getTopicsForGrade(nextNum);
+                    if (nextTopics.length > 0) {
+                      setTopic(nextTopics[0]);
+                    }
+                  }}
                 >
                   {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((g) => (
                     <option key={g} value={`Grade ${g}`}>
@@ -639,6 +580,59 @@ function TeacherMathWorksheetGenerator() {
                 ))}
               </div>
             )}
+
+            <div style={{ marginTop: "12px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "6px",
+                  marginBottom: "6px",
+                }}
+              >
+                <span style={{ fontSize: "0.86rem", fontWeight: 700, color: "#1e3a8a" }}>
+                  Topics for Grade {gradeNum} ({suggestedTopics.length} available — click to select/toggle):
+                </span>
+                <button
+                  type="button"
+                  className="tmwg-sec"
+                  onClick={() => setTopic("")}
+                  style={{
+                    borderRadius: "999px",
+                    padding: "2px 10px",
+                    fontSize: "0.78rem",
+                  }}
+                >
+                  Clear topics
+                </button>
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                {suggestedTopics.map((t) => {
+                  const selected = isTopicSelected(topic, t);
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setTopic((prev) => toggleTopicInList(prev, t))}
+                      style={{
+                        background: selected ? "#2d4fd6" : "#eef2ff",
+                        color: selected ? "#ffffff" : "#1e3a8a",
+                        border: `1px solid ${selected ? "#2d4fd6" : "#c7d2fe"}`,
+                        borderRadius: "999px",
+                        padding: "4px 10px",
+                        fontSize: "0.8rem",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {selected ? `✓ ${t}` : `+ ${t}`}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
             <label className="tmwg-lbl" style={{ marginTop: "12px" }}>
               Question Types

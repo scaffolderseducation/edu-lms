@@ -1,7 +1,13 @@
 import React, { useState, useMemo, useRef } from "react";
 import { Link } from "react-router-dom";
 import { generateWorksheetLocally } from "../utils/mathWorksheetEngine";
+import { buildDocumentWatermarkHtml } from "../utils/printWatermark";
 import { promptOptionalEmailBeforeStart } from "../utils/learnerSession";
+import {
+  getTopicsForGrade,
+  isTopicSelected,
+  toggleTopicInList,
+} from "../data/mathTopicsByGrade";
 import "./MathWorksheetGenerator.css";
 
 const LETTERS = "ABCD";
@@ -40,83 +46,6 @@ const DIFFS = [
   "Mixed Difficulty",
 ];
 
-const TOPICS_BY_BAND = {
-  p: [
-    "Place value",
-    "Addition",
-    "Subtraction",
-    "Multiplication",
-    "Division",
-    "Factors and multiples",
-    "Fractions",
-    "Decimals",
-    "Perimeter and area",
-    "Time",
-    "Money",
-    "Data handling",
-    "Patterns",
-  ],
-  m: [
-    "Integers",
-    "Fractions and decimals",
-    "Rational numbers",
-    "Exponents and powers",
-    "Ratio and proportion",
-    "Percentage",
-    "Profit and loss",
-    "Algebraic expressions",
-    "Linear equations",
-    "Lines and angles",
-    "Triangles",
-    "Mensuration",
-    "Data handling",
-    "Probability",
-  ],
-  s: [
-    "Real numbers",
-    "Polynomials",
-    "Linear equations in two variables",
-    "Quadratic equations",
-    "Arithmetic progressions",
-    "Coordinate geometry",
-    "Similar triangles",
-    "Circles",
-    "Trigonometry",
-    "Surface areas and volumes",
-    "Statistics",
-    "Probability",
-  ],
-  h: [
-    "Sets",
-    "Relations and functions",
-    "Inverse trigonometric functions",
-    "Trigonometric functions",
-    "Complex numbers",
-    "Permutations and combinations",
-    "Binomial theorem",
-    "Sequences and series",
-    "Straight lines",
-    "Conic sections",
-    "Limits",
-    "Derivatives",
-    "Application of derivatives",
-    "Integrals",
-    "Differential equations",
-    "Matrices",
-    "Determinants",
-    "Vectors and 3D geometry",
-    "Linear programming",
-    "Conditional probability",
-  ],
-};
-
-function getBand(gradeNum) {
-  if (gradeNum <= 5) return "p";
-  if (gradeNum <= 8) return "m";
-  if (gradeNum <= 10) return "s";
-  return "h";
-}
-
 function MathWorksheetGenerator() {
   const paperRef = useRef(null);
 
@@ -139,7 +68,7 @@ function MathWorksheetGenerator() {
   );
 
   const suggestedTopics = useMemo(
-    () => TOPICS_BY_BAND[getBand(gradeNum)],
+    () => getTopicsForGrade(gradeNum),
     [gradeNum]
   );
 
@@ -221,6 +150,88 @@ function MathWorksheetGenerator() {
 
     return { correctCount, earnedMarks, pct, bySubtopic, reviseTopics };
   }, [questions, selectedAnswers]);
+
+  const downloadWordDoc = (includeAnswers = false) => {
+    if (!worksheet) return;
+    const esc = (s) =>
+      String(s == null ? "" : s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/\n/g, "<br/>");
+
+    let qsHtml = "";
+    questions.forEach((q, idx) => {
+      qsHtml += `<p><b>${idx + 1}.</b> ${esc(q.text)} <span style="float:right;"><b>[${
+        q.marks || 1
+      } ${(q.marks || 1) === 1 ? "mark" : "marks"}]</b></span></p>`;
+      if (q.options && q.options.length > 0) {
+        qsHtml += `<p style="margin-left:18px;">${q.options
+          .map(
+            (optText, j) =>
+              `(${"ABCD"[j]}) ${esc(
+                String(optText).replace(/^\(?[a-dA-D][).]\s*/, "")
+              )}`
+          )
+          .join(" &nbsp;&nbsp; ")}</p>`;
+      }
+      if (includeAnswers) {
+        qsHtml += `<div style="background:#f0faf4;border-left:3px solid #127a46;padding:6px 10px;margin:4px 0 10px 18px;">
+          <b>Answer:</b> ${esc(q.answer)}<br/>
+          ${q.formula ? `<b>Formula:</b> ${esc(q.formula)}<br/>` : ""}
+          ${
+            q.steps && q.steps.length
+              ? `<b>Worked Solution:</b><ol>${q.steps
+                  .map((st) => `<li>${esc(st)}</li>`)
+                  .join("")}</ol>`
+              : ""
+          }
+        </div>`;
+      }
+    });
+
+    const html = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office"
+          xmlns:w="urn:schemas-microsoft-com:office:word"
+          xmlns="http://www.w3.org/TR/REC-html40">
+    <head><meta charset="utf-8"><title>${esc(worksheet.title)}</title>
+    <style>
+      body { font-family: Georgia, serif; color: #111; line-height: 1.5; }
+      h2, p.center { text-align: center; margin: 4px 0; }
+      table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+      td { border: 1px solid #444; padding: 5px 8px; }
+    </style>
+    </head>
+    <body>
+      <h2>SCAFFOLDERS EDUCATION</h2>
+      <p class="center"><b>${esc(worksheet.title)}${
+      includeAnswers ? " – With Answer Key & Worked Solutions" : ""
+    }</b></p>
+      <table>
+        <tr><td><b>Student:</b> ${esc(studentName.trim() || "____________________")}</td><td><b>Board:</b> ${esc(worksheet.cfg.board)}</td></tr>
+        <tr><td><b>Grade:</b> Grade ${worksheet.cfg.grade}</td><td><b>Total Marks:</b> ${totalMarks} (${questions.length} Qs)</td></tr>
+        <tr><td colspan="2"><b>Topics:</b> ${esc(worksheet.cfg.topic)}</td></tr>
+      </table>
+      <hr/>
+      ${qsHtml}
+      ${buildDocumentWatermarkHtml("Mathematics OMR Worksheet")}
+    </body>
+    </html>`;
+
+    const safeGrade = `grade-${worksheet.cfg.grade}`;
+    const filename = includeAnswers
+      ? `${safeGrade}-math-worksheet-answer-key.doc`
+      : `${safeGrade}-math-worksheet.doc`;
+    const blob = new Blob([html], { type: "application/msword" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   const handleChooseBubble = (qIdx, optVal) => {
     if (selectedAnswers[qIdx] !== undefined) return;
@@ -307,7 +318,15 @@ function MathWorksheetGenerator() {
                 <select
                   id="mwg-grade"
                   value={grade}
-                  onChange={(e) => setGrade(e.target.value)}
+                  onChange={(e) => {
+                    const nextGrade = e.target.value;
+                    setGrade(nextGrade);
+                    const nextNum = Number(nextGrade.replace(/\D/g, "")) || 6;
+                    const nextTopics = getTopicsForGrade(nextNum);
+                    if (nextTopics.length > 0) {
+                      setTopic(nextTopics[0]);
+                    }
+                  }}
                 >
                   {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((g) => (
                     <option key={g} value={`Grade ${g}`}>
@@ -368,6 +387,63 @@ function MathWorksheetGenerator() {
                     </option>
                   ))}
                 </select>
+              </div>
+            </div>
+
+            <div style={{ marginTop: "12px" }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "6px",
+                  marginBottom: "6px",
+                }}
+              >
+                <span style={{ fontSize: "0.86rem", fontWeight: 700, color: "#1e3a8a" }}>
+                  Topics for Grade {gradeNum} ({suggestedTopics.length} available — click to select/toggle):
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setTopic("")}
+                  style={{
+                    background: "#f1f5f9",
+                    color: "#334155",
+                    border: "1px solid #cbd5e1",
+                    borderRadius: "999px",
+                    padding: "2px 10px",
+                    fontSize: "0.78rem",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  Clear topics
+                </button>
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                {suggestedTopics.map((t) => {
+                  const selected = isTopicSelected(topic, t);
+                  return (
+                    <button
+                      key={t}
+                      type="button"
+                      onClick={() => setTopic((prev) => toggleTopicInList(prev, t))}
+                      style={{
+                        background: selected ? "#2d4fd6" : "#eef2ff",
+                        color: selected ? "#ffffff" : "#1e3a8a",
+                        border: `1px solid ${selected ? "#2d4fd6" : "#c7d2fe"}`,
+                        borderRadius: "999px",
+                        padding: "4px 10px",
+                        fontSize: "0.8rem",
+                        fontWeight: 600,
+                        cursor: "pointer",
+                      }}
+                    >
+                      {selected ? `✓ ${t}` : `+ ${t}`}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
@@ -450,6 +526,30 @@ function MathWorksheetGenerator() {
                   }}
                 >
                   Reset OMR
+                </button>
+                <button
+                  type="button"
+                  onClick={() => downloadWordDoc(false)}
+                  style={{
+                    background: "#ffffff",
+                    color: "#16213e",
+                    borderColor: "#ffffff",
+                    padding: "6px 12px",
+                  }}
+                >
+                  Download Word (.doc)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => downloadWordDoc(true)}
+                  style={{
+                    background: "#dcfce7",
+                    color: "#166534",
+                    borderColor: "#86efac",
+                    padding: "6px 12px",
+                  }}
+                >
+                  Download Word + Key (.doc)
                 </button>
                 <button
                   type="button"

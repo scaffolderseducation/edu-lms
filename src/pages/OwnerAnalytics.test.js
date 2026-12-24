@@ -129,6 +129,20 @@ test("displays visitor & registered user metrics exclusively to verified owner",
     .mockResolvedValueOnce({
       docs: [
         {
+          id: "fb_1",
+          data: () => ({
+            category: "Missing Topic / Feature",
+            message: "Please add Grade 7 Symmetry worksheets",
+            pagePath: "/students/mathematics",
+            email: "teacher@school.edu",
+            createdAt: "2026-12-24",
+          }),
+        },
+      ],
+    })
+    .mockResolvedValueOnce({
+      docs: [
+        {
           data: () => ({
             date: today,
             visitorId: "v_11111111",
